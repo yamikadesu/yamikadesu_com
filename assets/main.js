@@ -415,6 +415,33 @@
 		
 						}
 		
+				// Deferred script tags.
+		
+					// Get list of deferred script tags.
+						a = parent.querySelectorAll('deferred-script');
+		
+					// Step through list.
+						for (i=0; i < a.length; i++) {
+		
+							// Create replacement script tag.
+								x = document.createElement('script');
+		
+							// Set deferred data attribute (so we can unload this element later).
+								x.setAttribute('data-deferred', '');
+		
+							// Set "src" attribute (if present).
+								if (a[i].getAttribute('src'))
+									x.setAttribute('src', a[i].getAttribute('src'));
+		
+							// Set text content (if present).
+								if (a[i].textContent)
+									x.textContent = a[i].textContent;
+		
+							// Replace.
+								a[i].replaceWith(x);
+		
+						}
+		
 			},
 			unloadElements = function(parent) {
 		
@@ -470,6 +497,33 @@
 						if (e)
 							e.blur();
 		
+				// Deferred script tags.
+				// NOTE: Disabled for now. May want to bring this back later.
+				/*
+		
+					// Get list of (previously deferred) script tags.
+						a = parent.querySelectorAll('script[data-deferred]');
+		
+					// Step through list.
+						for (i=0; i < a.length; i++) {
+		
+							// Create replacement deferred-script tag.
+								x = document.createElement('deferred-script');
+		
+							// Set "src" attribute (if present).
+								if (a[i].getAttribute('src'))
+									x.setAttribute('src', a[i].getAttribute('src'));
+		
+							// Set text content (if present).
+								if (a[i].textContent)
+									x.textContent = a[i].textContent;
+		
+							// Replace.
+								a[i].replaceWith(x);
+		
+						}
+		
+				*/
 		
 			};
 		
@@ -559,10 +613,6 @@
 		
 					var e, target, id;
 		
-					// Prevent default.
-						event.preventDefault();
-						event.stopPropagation();
-		
 					// Determine parent element.
 						e = scrollPointParent(event.target);
 		
@@ -598,10 +648,6 @@
 				doPreviousScrollPoint = function(e) {
 		
 					var e, target, id;
-		
-					// Prevent default.
-						event.preventDefault();
-						event.stopPropagation();
 		
 					// Determine parent element.
 						e = scrollPointParent(event.target);
@@ -639,10 +685,6 @@
 		
 					var e, target, id;
 		
-					// Prevent default.
-						event.preventDefault();
-						event.stopPropagation();
-		
 					// Determine parent element.
 						e = scrollPointParent(event.target);
 		
@@ -677,10 +719,6 @@
 				doLastScrollPoint = function(e) {
 		
 					var e, target, id;
-		
-					// Prevent default.
-						event.preventDefault();
-						event.stopPropagation();
 		
 					// Determine parent element.
 						e = scrollPointParent(event.target);
@@ -1157,6 +1195,7 @@
 		
 						// Target is an anchor *and* its href is a hash?
 							if (t.tagName == 'A'
+							&&	t.getAttribute('href') !== null
 							&&	t.getAttribute('href').substr(0, 1) == '#') {
 		
 								// Hash matches an invisible scroll point?
@@ -1335,6 +1374,95 @@
 		
 			}
 	
+	// Visibility.
+		(function() {
+		
+			var	elements = $$('[data-visibility]');
+		
+			// Initialize elements.
+				elements.forEach(function(e) {
+		
+					var	p = e.parentElement,
+						state = false,
+						nextSibling = null,
+						ne, query;
+		
+					// Determine next element.
+						for (ne = e.nextSibling; ne; ne = ne.nextSibling) {
+		
+							// Not a node? Skip.
+								if (ne.nodeType != 1)
+									continue;
+		
+							// No visibility setting? Found our next element so bail.
+								if (!ne.dataset.visibility)
+									break;
+		
+						}
+		
+					// Determine media query at which to hide element.
+						switch (e.dataset.visibility) {
+		
+							case 'mobile':
+								query = '(min-width: 737px)';
+								break;
+		
+							case 'desktop':
+								query = '(max-width: 736px)';
+								break;
+		
+							default:
+								return;
+		
+						}
+		
+					// Create handler.
+						f = function() {
+		
+							// Matches media query?
+								if (window.matchMedia(query).matches) {
+		
+									// Hasn't been applied yet?
+										if (!state) {
+		
+											// Mark as applied.
+												state = true;
+		
+											// Hide element (= remove from DOM).
+												p.removeChild(e);
+		
+										}
+		
+								}
+		
+							// Otherwise ...
+								else {
+		
+									// Previously applied?
+										if (state) {
+		
+											// Unmark as applied.
+												state = false;
+		
+											// Show element (= reinsert before next element).
+												p.insertBefore(e, ne);
+		
+										}
+		
+								}
+		
+						};
+		
+					// Add event listeners.
+						on('resize', f);
+						on('orientationchange', f);
+						on('load', f);
+						on('fullscreenchange', f);
+		
+				});
+		
+		})();
+	
 	// Scroll events.
 		var scrollEvents = {
 		
@@ -1355,7 +1483,8 @@
 					triggerElement: (('triggerElement' in o && o.triggerElement) ? o.triggerElement : o.element),
 					enter: ('enter' in o ? o.enter : null),
 					leave: ('leave' in o ? o.leave : null),
-					mode: ('mode' in o ? o.mode : 3),
+					mode: ('mode' in o ? o.mode : 4),
+					threshold: ('threshold' in o ? o.threshold : 0.25),
 					offset: ('offset' in o ? o.offset : 0),
 					initialState: ('initialState' in o ? o.initialState : null),
 					state: false,
@@ -1391,7 +1520,8 @@
 				// Step through items.
 					scrollEvents.items.forEach(function(item) {
 		
-						var bcr, elementTop, elementBottom, state, a, b;
+						var	elementTop, elementBottom, viewportTop, viewportBottom,
+							bcr, pad, state, a, b;
 		
 						// No enter/leave handlers? Bail.
 							if (!item.enter
@@ -1473,19 +1603,55 @@
 											case 3:
 		
 												// Upper limit (25%-).
-													a = top + (height * 0.25);
+													a = top + (height * (item.threshold));
 		
 													if (a - (height * 0.375) <= 0)
 														a = 0;
 		
 												// Lower limit (-75%).
-													b = top + (height * 0.75);
+													b = top + (height * (1 - item.threshold));
 		
 													if (b + (height * 0.375) >= document.body.scrollHeight - scrollPad)
 														b = document.body.scrollHeight + scrollPad;
 		
 												// State.
 													state = (b > (elementTop - item.offset) && a < (elementBottom + item.offset));
+		
+												break;
+		
+										// Viewport intersects with element.
+											case 4:
+		
+												// Calculate pad, viewport top, viewport bottom.
+													pad = height * item.threshold;
+													viewportTop = (top + pad);
+													viewportBottom = (bottom - pad);
+		
+												// Compensate for elements at the very top or bottom of the page.
+													if (Math.floor(top) <= pad)
+														viewportTop = top;
+		
+													if (Math.ceil(bottom) >= (document.body.scrollHeight - pad))
+														viewportBottom = bottom;
+		
+												// Element is smaller than viewport?
+													if ((viewportBottom - viewportTop) >= (elementBottom - elementTop)) {
+		
+														state =	(
+																(elementTop >= viewportTop && elementBottom <= viewportBottom)
+															||	(elementTop >= viewportTop && elementTop <= viewportBottom)
+															||	(elementBottom >= viewportTop && elementBottom <= viewportBottom)
+														);
+		
+													}
+		
+												// Otherwise, viewport is smaller than element.
+													else
+														state =	(
+																(viewportTop >= elementTop && viewportBottom <= elementBottom)
+															||	(elementTop >= viewportTop && elementTop <= viewportBottom)
+															||	(elementBottom >= viewportTop && elementBottom <= viewportBottom)
+														);
 		
 												break;
 		
@@ -1839,6 +2005,96 @@
 						this.style.filter = 'none';
 					},
 				},
+				'wipe-up': {
+					transition: function (speed, delay) {
+						return	'mask-size ' + speed + 's ease' + (delay ? ' ' + delay + 's' : '');
+					},
+					rewind: function(intensity) {
+						this.style.maskComposite = 'exclude';
+						this.style.maskRepeat = 'no-repeat';
+						this.style.maskImage = 'linear-gradient(0deg, black 100%, transparent 100%)';
+						this.style.maskPosition = '0% 100%';
+						this.style.maskSize = '100% 0%';
+					},
+					play: function() {
+						this.style.maskSize = '110% 110%';
+					},
+				},
+				'wipe-down': {
+					transition: function (speed, delay) {
+						return	'mask-size ' + speed + 's ease' + (delay ? ' ' + delay + 's' : '');
+					},
+					rewind: function(intensity) {
+						this.style.maskComposite = 'exclude';
+						this.style.maskRepeat = 'no-repeat';
+						this.style.maskImage = 'linear-gradient(0deg, black 100%, transparent 100%)';
+						this.style.maskPosition = '0% 0%';
+						this.style.maskSize = '100% 0%';
+					},
+					play: function() {
+						this.style.maskSize = '110% 110%';
+					},
+				},
+				'wipe-left': {
+					transition: function (speed, delay) {
+						return	'mask-size ' + speed + 's ease' + (delay ? ' ' + delay + 's' : '');
+					},
+					rewind: function(intensity) {
+						this.style.maskComposite = 'exclude';
+						this.style.maskRepeat = 'no-repeat';
+						this.style.maskImage = 'linear-gradient(90deg, black 100%, transparent 100%)';
+						this.style.maskPosition = '100% 0%';
+						this.style.maskSize = '0% 100%';
+					},
+					play: function() {
+						this.style.maskSize = '110% 110%';
+					},
+				},
+				'wipe-right': {
+					transition: function (speed, delay) {
+						return	'mask-size ' + speed + 's ease' + (delay ? ' ' + delay + 's' : '');
+					},
+					rewind: function(intensity) {
+						this.style.maskComposite = 'exclude';
+						this.style.maskRepeat = 'no-repeat';
+						this.style.maskImage = 'linear-gradient(90deg, black 100%, transparent 100%)';
+						this.style.maskPosition = '0% 0%';
+						this.style.maskSize = '0% 100%';
+					},
+					play: function() {
+						this.style.maskSize = '110% 110%';
+					},
+				},
+				'wipe-diagonal': {
+					transition: function (speed, delay) {
+						return	'mask-size ' + speed + 's ease' + (delay ? ' ' + delay + 's' : '');
+					},
+					rewind: function(intensity) {
+						this.style.maskComposite = 'exclude';
+						this.style.maskRepeat = 'no-repeat';
+						this.style.maskImage = 'linear-gradient(45deg, black 50%, transparent 50%)';
+						this.style.maskPosition = '0% 100%';
+						this.style.maskSize = '0% 0%';
+					},
+					play: function() {
+						this.style.maskSize = '220% 220%';
+					},
+				},
+				'wipe-reverse-diagonal': {
+					transition: function (speed, delay) {
+						return	'mask-size ' + speed + 's ease' + (delay ? ' ' + delay + 's' : '');
+					},
+					rewind: function(intensity) {
+						this.style.maskComposite = 'exclude';
+						this.style.maskRepeat = 'no-repeat';
+						this.style.maskImage = 'linear-gradient(135deg, transparent 50%, black 50%)';
+						this.style.maskPosition = '100% 100%';
+						this.style.maskSize = '0% 0%';
+					},
+					play: function() {
+						this.style.maskSize = '220% 220%';
+					},
+				},
 			},
 		
 			/**
@@ -1863,8 +2119,36 @@
 					stagger = 'stagger' in settings ? (parseInt(settings.stagger) >= 0 ? (parseInt(settings.stagger) / 1000) : false) : false,
 					staggerOrder = 'staggerOrder' in settings ? settings.staggerOrder : 'default',
 					staggerSelector = 'staggerSelector' in settings ? settings.staggerSelector : null,
+					threshold = parseInt('threshold' in settings ? settings.threshold : 3),
 					state = 'state' in settings ? settings.state : null,
-					effect = this.effects[style];
+					effect = this.effects[style],
+					scrollEventThreshold;
+		
+				// Determine scroll event threshold.
+					switch (threshold) {
+		
+						case 1:
+							scrollEventThreshold = 0;
+							break;
+		
+						case 2:
+							scrollEventThreshold = 0.125;
+							break;
+		
+						default:
+						case 3:
+							scrollEventThreshold = 0.25;
+							break;
+		
+						case 4:
+							scrollEventThreshold = 0.375;
+							break;
+		
+						case 5:
+							scrollEventThreshold = 0.475;
+							break;
+		
+					}
 		
 				// Step through selected elements.
 					$$(selector).forEach(function(e) {
@@ -2012,6 +2296,7 @@
 								element: e,
 								triggerElement: triggerElement,
 								initialState: state,
+								threshold: scrollEventThreshold,
 								enter: children ? function() {
 		
 									var staggerDelay = 0,
@@ -2146,19 +2431,15 @@
 		};
 	
 	// Initialize "On Visible" animations.
-		onvisible.add('.image.style2', { style: 'fade-down', speed: 1000, intensity: 0, delay: 0, state: true, replay: false });
-		onvisible.add('h1.style2, h2.style2, h3.style2, p.style2', { style: 'fade-down', speed: 1000, intensity: 0, delay: 0, state: true, replay: false });
-		onvisible.add('h1.style1, h2.style1, h3.style1, p.style1', { style: 'fade-down', speed: 1000, intensity: 0, delay: 0, state: true, replay: false });
-		onvisible.add('h1.style3, h2.style3, h3.style3, p.style3', { style: 'fade-down', speed: 1000, intensity: 0, delay: 0, state: true, replay: false });
-		onvisible.add('.buttons.style1', { style: 'fade-down', speed: 1000, intensity: 0, delay: 0, state: true, replay: false });
-		onvisible.add('#table01', { style: 'fade-down', speed: 1000, intensity: 0, delay: 0, state: true, replay: false });
-		onvisible.add('.icons.style1', { style: 'fade-up', speed: 1000, intensity: 0, delay: 0, state: true, replay: false });
-		onvisible.add('#text12', { style: 'fade-down', speed: 1000, intensity: 0, delay: 0, state: true, replay: false });
-		onvisible.add('#text14', { style: 'fade-down', speed: 1000, intensity: 0, delay: 0, state: true, replay: false });
-		onvisible.add('#list01', { style: 'fade-down', speed: 1000, intensity: 0, delay: 0, state: true, replay: false });
-		onvisible.add('#text11', { style: 'fade-down', speed: 1000, intensity: 0, delay: 0, state: true, replay: false });
-		onvisible.add('#text13', { style: 'fade-down', speed: 1000, intensity: 0, delay: 0, state: true, replay: false });
-		onvisible.add('#text10', { style: 'fade-down', speed: 1000, intensity: 0, delay: 0, state: true, replay: false });
-		onvisible.add('#text08', { style: 'fade-down', speed: 1000, intensity: 0, delay: 0, state: true, replay: false });
+		onvisible.add('.image.style2', { style: 'fade-down', speed: 1000, intensity: 0, threshold: 3, delay: 0, state: true, replay: false });
+		onvisible.add('h1.style2, h2.style2, h3.style2, p.style2', { style: 'fade-down', speed: 1000, intensity: 0, threshold: 3, delay: 0, state: true, replay: false });
+		onvisible.add('h1.style1, h2.style1, h3.style1, p.style1', { style: 'fade-down', speed: 1000, intensity: 0, threshold: 3, delay: 0, state: true, replay: false });
+		onvisible.add('h1.style3, h2.style3, h3.style3, p.style3', { style: 'fade-down', speed: 1000, intensity: 0, threshold: 3, delay: 0, state: true, replay: false });
+		onvisible.add('.buttons.style1', { style: 'fade-down', speed: 1000, intensity: 0, threshold: 3, delay: 0, state: true, replay: false });
+		onvisible.add('#table01', { style: 'fade-down', speed: 1000, intensity: 0, threshold: 3, delay: 0, state: true, replay: false });
+		onvisible.add('.icons.style1', { style: 'fade-up', speed: 1000, intensity: 0, threshold: 3, delay: 0, state: true, replay: false });
+		onvisible.add('h1.style4, h2.style4, h3.style4, p.style4', { style: 'fade-down', speed: 1000, intensity: 0, threshold: 3, delay: 0, state: true, replay: false });
+		onvisible.add('#video01', { style: 'fade-down', speed: 1000, intensity: 0, threshold: 3, delay: 0, state: true, replay: false });
+		onvisible.add('#list02', { style: 'fade-down', speed: 1000, intensity: 0, threshold: 3, delay: 0, state: true, replay: false });
 
 })();
