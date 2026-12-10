@@ -38,7 +38,7 @@ const prefetchData = [
 	"assets/js/characters.js",
 	"assets/js/project.js",
 	"assets/images/hero.jpg",
-	"assets/images/lucia.webp",
+	"assets/images/yami-badge.webp",
 	"assets/images/hearts/pink.png",
 ];
 
