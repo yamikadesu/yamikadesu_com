@@ -1,0 +1,13 @@
+[data-reveal],
+[data-stagger] > * {
+	opacity: 1;
+	transform: none;
+}
+
+.sky {
+	display: none;
+}
+
+.preview-volume {
+	display: none;
+}

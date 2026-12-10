@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title data-text="aboutTitle">About · YamikaDesu</title>
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="description" content="Hi! I'm Yami, a Spanish music producer and programmer who loves to create cute songs." />
+		<meta property="og:site_name" content="YamikaDesu" />
+		<meta property="og:title" content="About YamikaDesu" />
+		<meta property="og:type" content="website" />
+		<meta property="og:description" content="Hi! I'm Yami, a Spanish music producer and programmer who loves to create cute songs." />
+		<meta property="og:image" content="https://yamikadesu.com/assets/images/share.jpg" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500..700&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Nothing+You+Could+Do&family=Petrona:ital,wght@0,300..600;1,300..500&display=swap" rel="stylesheet" />
+		<link rel="icon" type="image/png" href="assets/images/favicon.png" />
+		<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/about.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<script src="assets/js/theme.js"></script>
+		<script src="assets/js/language.js"></script>
+	</head>
+	<body>
+		<div id="page">
+			<canvas id="sky" class="sky" aria-hidden="true"></canvas>
+			<div class="preview-volume">
+				<button id="preview-speaker" class="preview-speaker" type="button" aria-label="Mute"><svg viewBox="0 0 24 24"></svg></button>
+				<div class="preview-volume-panel">
+					<div class="preview-volume-slider">
+						<input type="range" id="preview-volume-range" class="preview-volume-range" aria-label="Volume" data-label="volume" min="0" max="100" value="100" />
+					</div>
+					<button id="preview-mute" class="preview-panel-button preview-mute" type="button" aria-label="Mute"><svg viewBox="0 0 24 24"></svg></button>
+					<button id="preview-effects" class="preview-panel-button preview-effects" type="button" aria-label="Sound effects" data-label="effects" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z"/><path class="effects-slash" d="M5 19L19 5"/></svg></button>
+					<button id="preview-stop" class="preview-panel-button preview-stop" type="button" aria-label="Stop the song" data-label="stopMusic"><svg viewBox="0 0 24 24"><path d="M7 6h3.5v12H7zM13.5 6H17v12h-3.5z"/></svg></button>
+				</div>
+			</div>
+			<header class="site-header">
+				<a href="index.html" class="site-logo"><img src="assets/images/logo.png" alt="YamikaDesu" width="1400" height="357" /></a>
+				<nav class="site-nav">
+					<a href="index.html" data-text="home">Home</a>
+					<a href="about.html" class="is-active" data-text="about">About</a>
+					<a href="music.html" data-text="music">Music</a>
+					<a href="yamiproject.html">Yami's Project</a>
+					<div class="site-tools">
+						<button id="language-toggle" class="language-toggle" type="button" aria-label="Change language" data-label="changeLanguage"><span lang="en">EN</span><span lang="es">ES</span></button>
+						<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" data-label="toggleTheme">
+							<svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+							<svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+						</button>
+					</div>
+				</nav>
+			</header>
+			<main>
+				<section class="section about">
+					<div class="about-info">
+						<h1 class="section-title" data-reveal="fade-left" data-text="about">About</h1>
+						<div class="about-text" data-stagger="fade-left" data-delay="250">
+							<p data-text="aboutIntro">Hi! I'm Yami, a Spanish music producer and programmer who loves to create cute songs.</p>
+							<p data-html="aboutMusic">Since 2020 I have been producing music, exploring different genres to keep improving. Some of my notable tracks are <a href="https://www.youtube.com/watch?v=dbTAHNilLw0" target="_blank" rel="noopener">Parasites</a>, <a href="https://www.youtube.com/watch?v=C6lXttGfy2k" target="_blank" rel="noopener">Collapsed Palace</a> and <a href="https://www.youtube.com/watch?v=zidZRMA4XK4" target="_blank" rel="noopener">Estrellita Radiante</a>. My dream is to create music that touches people's hearts and conveys a variety of emotions.</p>
+							<p data-html="aboutAlbum">I also took part in <a href="https://en.wikifur.com/wiki/Our_Summer_Dreams_(album)" target="_blank" rel="noopener">Our Summer Dreams</a>, a collaborative album with <a href="https://en.wikifur.com/wiki/YonKaGor" target="_blank" rel="noopener">YonKaGor</a> and other furry musicians, with my song <a href="https://www.youtube.com/watch?v=eJ_QEjIQ-0E" target="_blank" rel="noopener">Driving Into Starlight</a>.</p>
+							<p data-html="aboutProject">Most of my songs are part of <a href="yamiproject.html">Yami's Project</a>, a mini-universe of characters where the deadly sins clash with the light and darkness, with stories told through music.</p>
+							<p data-text="aboutCode">With over 10 years of experience, I specialize in engine, VR and multiplatform programming. I have developed VR technology and worked on games for different video game companies.</p>
+						</div>
+					</div>
+					<figure class="about-art" data-reveal="fade-up" data-delay="250">
+						<img src="assets/images/lucia.webp" alt="Lucía" width="1011" height="1200" fetchpriority="high" />
+						<span class="sparkle"></span>
+					</figure>
+				</section>
+			</main>
+			<footer class="site-footer">
+				<div class="link-groups" data-stagger="fade-up">
+					<div class="link-group">
+						<p class="link-group-title" data-text="myMusic">My Music</p>
+						<ul class="social-icons" data-social="youtube spotify apple"></ul>
+						<ul class="social-icons" data-social="bandcamp soundcloud"></ul>
+					</div>
+					<div class="link-group">
+						<p class="link-group-title" data-text="mySocial">My Social Media</p>
+						<ul class="social-icons" data-social="twitter bluesky telegram"></ul>
+						<ul class="social-icons" data-social="instagram tiktok"></ul>
+					</div>
+					<div class="link-group">
+						<p class="link-group-title" data-text="supportMe">Support Me</p>
+						<ul class="social-icons" data-social="patreon kofi"></ul>
+					</div>
+				</div>
+			</footer>
+		</div>
+		<script src="assets/js/main.js"></script>
+		<script src="assets/js/sky.js"></script>
+		<script src="assets/js/sound.js"></script>
+		<script src="assets/js/player.js"></script>
+	</body>
+</html>

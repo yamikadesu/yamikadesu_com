@@ -1,0 +1,165 @@
+const heartKey = "yamikadesu-heart";
+const heartData = [
+	{ name: "pink", color: "" },
+	{ name: "magenta", color: "#ff4fe2" },
+	{ name: "purple", color: "#d657fe" },
+	{ name: "blue", color: "#696eff" },
+	{ name: "sky", color: "#84b5ff" },
+	{ name: "cyan", color: "#55fffe" },
+	{ name: "green", color: "#52ff7e" },
+	{ name: "yellow", color: "#feff51" },
+	{ name: "orange", color: "#ffa851" },
+	{ name: "red", color: "#ff6a50" },
+	{ name: "rose", color: "#fec8fe" },
+];
+
+const heartButton = document.getElementById("heart-button");
+const heartImage = heartButton.querySelector("img");
+
+const releaseData = timelineData.concat(musicOnlyData).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+const releasedData = releaseData.filter((item) => Date.parse(item.date) <= Date.now());
+const upcomingData = releaseData.filter((item) => Date.parse(item.date) > Date.now());
+
+function createCover(item, canPreview) {
+	const cover = createElement(canPreview ? "button" : "div", "cover");
+	const image = createElement("img");
+
+	image.src = item.cover || item.image;
+	image.alt = item.name;
+	image.decoding = "async";
+	cover.appendChild(image);
+
+	if (canPreview) {
+		const badge = createElement("span", "cover-badge");
+		badge.appendChild(createIcon("media-play"));
+		cover.appendChild(badge);
+		cover.type = "button";
+		cover.setAttribute("aria-label", getText("listenTo", { name: item.name }));
+		cover.setAttribute("aria-pressed", false);
+		cover.addEventListener("click", () => togglePreview(item, cover));
+		attachPreviewButton(item, cover);
+	}
+
+	return cover;
+}
+
+function createPlatformList(item, showNames) {
+	const list = createElement("ul", showNames ? "platform-links" : "platform-icons");
+
+	platformKeys.filter((key) => item[key]).forEach((key) => {
+		const listItem = createElement("li");
+		const link = createSocialLink(key, item[key]);
+
+		if (showNames) link.appendChild(createElement("span", "", socialData[key].name));
+		listItem.appendChild(link);
+		list.appendChild(listItem);
+	});
+
+	return list;
+}
+
+function renderLatestRelease() {
+	const container = document.getElementById("latest-release");
+	const isUpcoming = upcomingData.length > 0;
+	const item = isUpcoming ? upcomingData[0] : releasedData[releasedData.length - 1];
+	const cover = createCover(item, !isUpcoming);
+	const info = createElement("div", "latest-info");
+	const label = createElement("p", "eyebrow", getText(isUpcoming ? "comingSoon" : "latestRelease"));
+	const title = createElement("h2", "latest-title", item.name);
+	const date = createElement("p", "latest-date", isUpcoming ? getText("outOn", { date: formatDate(item.date) }) : formatDate(item.date));
+
+	cover.firstChild.fetchPriority = "high";
+	cover.dataset.reveal = "fade-in";
+	label.dataset.reveal = "fade-left";
+	title.dataset.reveal = "fade-left";
+	title.dataset.delay = "250";
+	date.dataset.reveal = "fade-left";
+	date.dataset.delay = "500";
+	info.append(label, title, date);
+
+	if (!isUpcoming) {
+		const links = createPlatformList(item, true);
+		links.dataset.stagger = "fade-up";
+		links.dataset.delay = "750";
+		info.appendChild(links);
+	}
+
+	container.innerHTML = "";
+	container.append(cover, info);
+	observeReveal(container);
+}
+
+function renderDiscography() {
+	const container = document.getElementById("discography");
+
+	container.innerHTML = "";
+	releasedData.slice().reverse().forEach((item) => {
+		const card = createElement("li", "release-card");
+		card.append(
+			createCover(item, true),
+			createElement("p", "release-name", item.name),
+			createElement("p", "release-date", formatDate(item.date)),
+			createPlatformList(item, false),
+		);
+		container.appendChild(card);
+	});
+
+	observeReveal(container);
+}
+
+function loadHeart() {
+	try {
+		return Math.max(0, heartData.findIndex((heart) => heart.name === localStorage.getItem(heartKey)));
+	} catch (error) {
+		return 0;
+	}
+}
+
+function saveHeart(index) {
+	try {
+		if (index === 0) {
+			localStorage.removeItem(heartKey);
+		} else {
+			localStorage.setItem(heartKey, heartData[index].name);
+		}
+	} catch (error) {
+		return;
+	}
+}
+
+function showHeart(index) {
+	const heart = heartData[index];
+	heartImage.src = `assets/images/hearts/${heart.name}.png`;
+	if (heart.color) {
+		heartButton.parentElement.style.setProperty("--divider-color", heart.color);
+	} else {
+		heartButton.parentElement.style.removeProperty("--divider-color");
+	}
+}
+
+function changeHeart() {
+	const index = (heartData.findIndex((heart) => heartImage.src.endsWith(`/${heart.name}.png`)) + 1) % heartData.length;
+	showHeart(index);
+	saveHeart(index);
+	heartButton.classList.remove("is-popping");
+	void heartButton.offsetWidth;
+	heartButton.classList.add("is-popping");
+}
+
+function refreshReleases() {
+	renderLatestRelease();
+	renderDiscography();
+	revealInstantly(document.getElementById("latest-release"));
+	revealInstantly(document.getElementById("discography"));
+}
+
+document.addEventListener("translate", refreshReleases);
+window.addEventListener("pageshow", (event) => {
+	if (event.persisted) refreshReleases();
+});
+
+heartButton.addEventListener("click", changeHeart);
+showHeart(loadHeart());
+renderLatestRelease();
+renderDiscography();
+afterLoad(() => warmImages(heartData.map((heart) => `assets/images/hearts/${heart.name}.png`)));

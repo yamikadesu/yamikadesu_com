@@ -1,0 +1,626 @@
+.fade-out {
+	animation: fadeOut 1s forwards;
+}
+
+.release-control {
+	position: fixed;
+	top: 2%;
+	z-index: 9999;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 2s ease, visibility 2s ease;
+}
+
+.release-control.is-visible {
+	opacity: 1;
+	visibility: visible;
+}
+
+.reload-control {
+	left: 30px;
+}
+
+.volume-control {
+	right: 0;
+}
+
+.reload-icon,
+.speaker-icon {
+	width: 40px;
+	height: 40px;
+	cursor: pointer;
+}
+
+.speaker-icon svg {
+	fill: #fff;
+}
+
+.volume-slider {
+	margin-top: 10px;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.7s ease;
+}
+
+.volume-control:hover .volume-slider {
+	opacity: 1;
+	visibility: visible;
+}
+
+.volume-range {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 100px;
+	height: 5px;
+	margin-top: 40%;
+	margin-left: -2%;
+	border-radius: 10px;
+	background: #444;
+	transform: rotate(-90deg);
+	transform-origin: center;
+	cursor: pointer;
+}
+
+.volume-range::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: #fff;
+	cursor: pointer;
+}
+
+.countdown-container {
+	position: relative;
+	isolation: isolate;
+	display: none;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+	min-width: 100%;
+	height: 100vh;
+	height: 100dvh;
+	padding-top: env(safe-area-inset-top, 0px);
+	overflow: hidden;
+	background: #000;
+	color: #fff;
+	font-family: "Roboto Mono", monospace;
+	font-size: 8vw;
+	font-weight: bold;
+	letter-spacing: 0.1em;
+	line-height: 1;
+	text-align: center;
+	user-select: none;
+	opacity: 0;
+	animation: fadeIn 2s forwards;
+}
+
+#countdown {
+	padding-top: 10%;
+	padding-bottom: 5%;
+	opacity: 0;
+	transform: scale(0.6);
+}
+
+.countdown-image {
+	display: inline;
+	width: 500px;
+	margin-bottom: -10%;
+}
+
+.start-animation {
+	animation: fadeAndScaleIn 5s forwards cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#background-container {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+	z-index: -1;
+}
+
+#background-image {
+	--from-scale: 1;
+	--to-scale: 1;
+	--from-x-offset: -1600px;
+	--to-x-offset: -800px;
+	--from-y-offset: -1600px;
+	--to-y-offset: -800px;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	max-width: none;
+	min-width: 100%;
+	min-height: 100%;
+	opacity: 0;
+	transform: translate(-1600px, -800px) scale(var(--from-scale));
+	transition: transform 2s ease, width 2s ease, height 2s ease;
+}
+
+.animated-background {
+	animation: animateBackground 2s ease-out forwards;
+}
+
+.start-animation-background {
+	animation: fadeInOpacityBackground 3s forwards ease-out;
+}
+
+.timeline-container {
+	position: relative;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	width: 55%;
+	margin-top: 10%;
+	margin-bottom: 25%;
+	opacity: 0;
+	user-select: none;
+}
+
+.timeline-content {
+	position: relative;
+	flex: 1;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	margin: 8px;
+}
+
+.timeline-line {
+	position: absolute;
+	left: 0;
+	width: 100%;
+	height: 4px;
+	background-color: #fff;
+}
+
+.timeline-point {
+	--from-center: 0;
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: row;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background-color: #fff;
+	box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+	letter-spacing: normal;
+	cursor: pointer;
+	opacity: 0;
+	transform: scale(0) translateX(var(--from-center));
+}
+
+.timeline-point-only {
+	top: 10%;
+	left: calc(50% - 20px);
+}
+
+.timeline-arrow {
+	display: flex;
+	flex: 0 0 50px;
+	justify-content: center;
+	align-items: center;
+	width: 50px;
+	height: 50px;
+	opacity: 0;
+}
+
+.timeline-date {
+	position: relative;
+	top: -10px;
+	min-width: 350px;
+	color: #fff;
+	font-family: "Roboto Mono", monospace;
+	font-size: 22px;
+	text-align: center;
+	white-space: normal;
+	animation: slideDownDate 0.5s cubic-bezier(0, 0, 0, 1) forwards, fadeInOpacity 0.5s cubic-bezier(0, 0, 0.68, 0.3) forwards;
+}
+
+.timeline-inner-name {
+	position: relative;
+	left: -45%;
+}
+
+.timeline-inner-date {
+	position: relative;
+	left: -45%;
+	margin-top: 5px;
+	font-weight: normal;
+}
+
+.icons-container {
+	position: relative;
+	left: -45%;
+	display: flex;
+	justify-content: center;
+	gap: 5px;
+	margin-top: 5px;
+}
+
+.icons-container .icon {
+	width: 30px;
+	height: 30px;
+	color: #fff;
+	transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.icons-container a:hover .icon {
+	color: var(--brand);
+	transform: scale(1.2);
+}
+
+.timeline-info {
+	position: absolute;
+	top: -375%;
+	left: -115%;
+	display: block;
+	max-width: 100px;
+	max-height: 100px;
+	border-radius: 8px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+	transition: all 0.5s ease-out;
+	animation: slideUpInfo 0.5s cubic-bezier(0, 0, 0, 1) forwards, fadeInOpacity 0.5s cubic-bezier(0, 0, 0.68, 0.3) forwards;
+}
+
+.timeline-info-audio {
+	box-shadow: 0 0 4px 3px #fff;
+}
+
+@keyframes fadeOut {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+		pointer-events: none;
+	}
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes fadeAndScaleIn {
+	from {
+		opacity: 0;
+		transform: scale(0.6);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes animateBackground {
+	0% {
+		transform: translate(var(--from-x-offset), var(--from-y-offset)) scale(var(--from-scale));
+	}
+	100% {
+		transform: translate(var(--to-x-offset), var(--to-y-offset)) scale(var(--to-scale));
+	}
+}
+
+@keyframes fadeInOpacityBackground {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 0.8;
+	}
+}
+
+@keyframes fadeInOpacity {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes fadeOutOpacity {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes slideUpInfo {
+	from {
+		transform: translateY(50px);
+	}
+	to {
+		transform: translateY(0);
+	}
+}
+
+@keyframes slideDownInfo {
+	from {
+		transform: translateY(0);
+	}
+	to {
+		transform: translateY(50px);
+	}
+}
+
+@keyframes slideUpDate {
+	from {
+		transform: translateY(50px);
+	}
+	to {
+		transform: translateY(0);
+	}
+}
+
+@keyframes slideDownDate {
+	from {
+		transform: translateY(0);
+	}
+	to {
+		transform: translateY(50px);
+	}
+}
+
+@keyframes lineExpandCenter {
+	from {
+		left: 50%;
+		width: 0%;
+	}
+	to {
+		left: 0%;
+		width: 100%;
+	}
+}
+
+@keyframes lineExpandCenterOne {
+	from {
+		left: 50%;
+		width: 0%;
+	}
+	to {
+		left: 0%;
+		width: 50%;
+	}
+}
+
+@keyframes pointAppearFromCenter {
+	from {
+		opacity: 0;
+		transform: scale(0) translateX(var(--from-center));
+	}
+	to {
+		opacity: 1;
+		transform: scale(1) translateX(0);
+	}
+}
+
+@keyframes fadeInArrowLeft {
+	0%,
+	60% {
+		opacity: 0;
+		transform: translateX(45px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@keyframes fadeInArrowRight {
+	0%,
+	60% {
+		opacity: 0;
+		transform: translateX(-45px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@media (max-width: 1080px) {
+	.countdown-container {
+		font-size: 52pt;
+	}
+
+	#countdown {
+		padding-top: 25%;
+	}
+
+	.countdown-image {
+		width: 300px;
+		margin-top: 10%;
+		margin-bottom: -30%;
+	}
+
+	.timeline-container {
+		flex-direction: column;
+		height: 100%;
+		min-height: 60vh;
+		margin-top: 5%;
+	}
+
+	.timeline-content {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.timeline-line {
+		left: calc(50% - 2px);
+		width: 4px;
+		height: 0;
+	}
+
+	.timeline-point {
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.timeline-point-only {
+		top: 40%;
+		left: 0%;
+	}
+
+	.timeline-arrow-left svg,
+	.timeline-arrow-right svg {
+		transform: rotate(90deg);
+	}
+
+	.timeline-date {
+		top: 0;
+		left: 80%;
+		text-align: left;
+	}
+
+	.timeline-inner-name,
+	.timeline-inner-date {
+		left: 0;
+	}
+
+	.icons-container {
+		left: 0;
+		justify-content: left;
+	}
+
+	.timeline-info {
+		top: -100%;
+	}
+
+	@keyframes slideUpInfo {
+		from {
+			transform: translateX(20px);
+		}
+		to {
+			transform: translateX(-75px);
+		}
+	}
+
+	@keyframes slideDownInfo {
+		from {
+			transform: translateX(-75px);
+		}
+		to {
+			transform: translateX(20px);
+		}
+	}
+
+	@keyframes slideUpDate {
+		from {
+			transform: translateX(20px);
+		}
+		to {
+			transform: translateX(-75px);
+		}
+	}
+
+	@keyframes slideDownDate {
+		from {
+			transform: translateX(-75px);
+		}
+		to {
+			transform: translateX(20px);
+		}
+	}
+
+	@keyframes lineExpandCenter {
+		from {
+			bottom: 50%;
+			height: 0%;
+		}
+		to {
+			bottom: 3%;
+			height: 97%;
+		}
+	}
+
+	@keyframes lineExpandCenterOne {
+		from {
+			bottom: 57%;
+			height: 0%;
+		}
+		to {
+			bottom: 57%;
+			height: 43%;
+		}
+	}
+
+	@keyframes pointAppearFromCenter {
+		from {
+			opacity: 0;
+			transform: scale(0) translateY(var(--from-center));
+		}
+		to {
+			opacity: 1;
+			transform: scale(1) translateY(0);
+		}
+	}
+
+	@keyframes fadeInArrowLeft {
+		0%,
+		60% {
+			opacity: 0;
+			transform: translateY(45px);
+		}
+		100% {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes fadeInArrowRight {
+		0%,
+		60% {
+			opacity: 0;
+			transform: translateY(-45px);
+		}
+		100% {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+}
+
+@media (max-width: 980px) {
+	.countdown-container {
+		font-size: 44pt;
+	}
+}
+
+@media (max-width: 736px) {
+	.countdown-container {
+		font-size: 48pt;
+	}
+}
+
+@media (max-width: 580px) {
+	.countdown-container {
+		font-size: 36pt;
+	}
+
+	.timeline-container {
+		margin-top: 15%;
+	}
+
+	.timeline-date {
+		min-width: 150px;
+		max-width: 150px;
+	}
+}

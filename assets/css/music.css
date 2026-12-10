@@ -1,0 +1,273 @@
+.section:first-child {
+	padding-top: 2.5rem;
+}
+
+.discography {
+	padding-top: 2.5rem;
+}
+
+@property --divider-color {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: transparent;
+}
+
+.divider {
+	--divider-color: var(--color-pink-soft);
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	width: 80%;
+	max-width: var(--page-width);
+	margin: 3rem auto 0;
+	transition: opacity var(--reveal-speed) ease var(--delay, 0ms), transform var(--reveal-speed) ease var(--delay, 0ms), --divider-color 0.6s ease;
+}
+
+.divider::before,
+.divider::after {
+	content: "";
+	flex: 1;
+	height: 1px;
+	background: linear-gradient(to right, transparent, var(--divider-color));
+}
+
+.divider::after {
+	background: linear-gradient(to left, transparent, var(--divider-color));
+}
+
+.heart-button {
+	display: grid;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.heart-button.is-popping {
+	animation: heart-pop 0.45s ease;
+}
+
+@keyframes heart-pop {
+	0%,
+	100% {
+		transform: scale(1);
+	}
+	35% {
+		transform: scale(1.3);
+	}
+}
+
+.divider img {
+	width: 2rem;
+	animation: heartbeat 3.4s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+	0%,
+	34%,
+	100% {
+		transform: scale(1);
+	}
+	16% {
+		transform: scale(1.12);
+	}
+}
+
+.latest-release {
+	display: grid;
+	grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+	align-items: center;
+	gap: 3.5rem;
+	margin-top: 1.5rem;
+}
+
+.latest-title {
+	margin: 0.9rem 0 0.2rem;
+	font-family: var(--font-display);
+	font-size: clamp(2rem, 4vw, 2.9rem);
+	font-weight: 600;
+	line-height: 1.15;
+}
+
+.latest-date {
+	color: var(--color-muted);
+}
+
+.platform-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 2rem;
+}
+
+.platform-links a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	padding: 0.7rem 1.15rem;
+	border: 1px solid var(--color-line);
+	border-radius: 999px;
+	background: var(--color-bg);
+	font-size: 0.9rem;
+	transition: background-color 0.4s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.platform-links a:hover {
+	border-color: var(--brand, var(--color-pink));
+	color: var(--brand, var(--color-pink));
+}
+
+.platform-links .icon {
+	width: 1.15rem;
+	height: 1.15rem;
+}
+
+.cover {
+	position: relative;
+	isolation: isolate;
+	display: block;
+	width: 100%;
+	aspect-ratio: 1;
+	padding: 0;
+	border: 0;
+	border-radius: 0.5rem;
+	overflow: hidden;
+	background: var(--color-soft);
+	-webkit-tap-highlight-color: transparent;
+	user-select: none;
+}
+
+button.cover {
+	cursor: pointer;
+}
+
+.cover img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	pointer-events: none;
+	-webkit-user-drag: none;
+	will-change: transform;
+	transition: transform 0.5s ease;
+}
+
+.cover-badge {
+	position: absolute;
+	right: 0.75rem;
+	bottom: 0.75rem;
+	display: grid;
+	place-items: center;
+	width: 2.6rem;
+	height: 2.6rem;
+	border-radius: 50%;
+	background: var(--color-surface);
+	box-shadow: 0 0.25rem 1rem var(--color-shadow);
+	color: var(--color-text);
+	opacity: 0;
+	transform: translateY(0.4rem);
+	transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.cover-badge .icon {
+	width: 0.9rem;
+	height: 0.9rem;
+}
+
+.cover:hover .cover-badge,
+.cover:focus-visible .cover-badge,
+.cover.is-playing .cover-badge {
+	opacity: 1;
+	transform: none;
+}
+
+.cover.is-playing .cover-badge {
+	background: var(--color-pink);
+	color: #fff;
+}
+
+.release-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 2.75rem 1.75rem;
+	margin-top: 2rem;
+}
+
+.release-name {
+	margin-top: 0.85rem;
+	font-family: var(--font-display);
+	font-size: 1.1rem;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.release-date {
+	margin-top: 0.15rem;
+	color: var(--color-muted);
+	font-size: 0.85rem;
+}
+
+.platform-icons {
+	display: flex;
+	gap: 0.9rem;
+	margin-top: 0.6rem;
+}
+
+.platform-icons a {
+	display: flex;
+	color: var(--color-muted);
+	transition: color 0.3s ease;
+}
+
+.platform-icons a:hover {
+	color: var(--brand, var(--color-pink));
+}
+
+.platform-icons .icon {
+	width: 1.05rem;
+	height: 1.05rem;
+}
+
+@media (hover: hover) {
+	button.cover:hover img {
+		transform: scale(1.04);
+	}
+
+}
+
+@media (hover: none) {
+	.cover-badge {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (max-width: 960px), (max-width: 1200px) and (orientation: portrait) {
+	.latest-release {
+		grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+		gap: 2.5rem;
+	}
+
+	.release-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 640px) {
+	.latest-release {
+		grid-template-columns: 1fr;
+		gap: 1.75rem;
+	}
+
+	.release-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 2rem 1rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.divider img,
+	.heart-button.is-popping {
+		animation: none;
+	}
+}
