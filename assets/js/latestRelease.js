@@ -11,8 +11,6 @@ const arrowIcons = {
 let currentPage = 0;
 let countdownRunning = true;
 let countdownInterval = null;
-let currentVolume = 1;
-let isMuted = false;
 let currentScale = 1;
 let currentXOffset = -1600;
 let currentYOffset = -800;
@@ -25,8 +23,6 @@ let backgroundImage = null;
 let countdownContainer = null;
 let countdownElement = null;
 let timelineContainer = null;
-let volumeRange = null;
-let speakerSvg = null;
 
 function paginateData(data) {
 	const pages = [];
@@ -51,20 +47,11 @@ function paginateData(data) {
 }
 
 function updateAllVolumes() {
-	backgroundMusic.volume = currentVolume;
-	backgroundMusic.muted = isMuted;
-	if (activeAudio) {
-		activeAudio.volume = currentVolume;
-		activeAudio.muted = isMuted;
-	}
-}
-
-function updateSliderBackground(value) {
-	volumeRange.style.background = `linear-gradient(to right, white 0%, white ${value}%, #444 ${value}%, #444 100%)`;
-}
-
-function updateSpeakerIcon() {
-	speakerSvg.innerHTML = getSpeakerIcon(isMuted ? 0 : currentVolume);
+	[backgroundMusic, activeAudio].forEach((audio) => {
+		if (!audio) return;
+		audio.volume = masterLevel / 100;
+		audio.muted = getMasterVolume() === 0;
+	});
 }
 
 function manualPause() {
@@ -237,8 +224,7 @@ function toggleTimelineAudio(item, imageElement) {
 
 	activeAudio = new Audio(item.audio);
 	activeAudio.loop = true;
-	activeAudio.volume = currentVolume;
-	activeAudio.muted = isMuted;
+	updateAllVolumes();
 	imageElement.classList.add("timeline-info-audio");
 	manualPause();
 	activeAudio.play();
@@ -348,6 +334,8 @@ function startCountdown() {
 }
 
 function showRelease() {
+	document.body.appendChild(previewVolume);
+	previewVolume.classList.add("is-release");
 	page.hidden = true;
 	stopSky();
 	countdownContainer.style.display = "flex";
@@ -356,18 +344,9 @@ function showRelease() {
 	countdownContainer.addEventListener("animationend", startCountdown, { once: true });
 }
 
-function loadReleaseVolume() {
-	volumeRange.value = loadVolume();
-	currentVolume = volumeRange.value / 100;
-	isMuted = currentVolume === 0 || getMasterVolume() === 0;
-	updateSliderBackground(volumeRange.value);
-	updateSpeakerIcon();
-	updateAllVolumes();
-}
-
 function startRelease() {
 	stopPreview();
-	loadReleaseVolume();
+	updateAllVolumes();
 	backgroundMusic.src = backgroundMusicURL;
 	backgroundImage.src = backgroundImageURL;
 	backgroundMusic.play();
@@ -383,34 +362,11 @@ function initRelease(signal) {
 	countdownContainer = document.getElementById("countdown-container");
 	countdownElement = document.getElementById("countdown");
 	timelineContainer = document.getElementById("timeline-container");
-	volumeRange = document.getElementById("volume-range");
-	speakerSvg = document.getElementById("speaker-svg");
 
-	loadReleaseVolume();
-
-	document.getElementById("speaker-icon").addEventListener("click", () => {
-		isMuted = !isMuted;
-		isMasterMuted = isMuted;
-		saveSetting(mutedKey, isMuted ? "on" : null);
-		updateSpeakerIcon();
-		updateAllVolumes();
-	});
-
-	volumeRange.addEventListener("input", (event) => {
-		const value = event.target.value;
-		updateSliderBackground(value);
-		currentVolume = value / 100;
-		isMuted = currentVolume === 0;
-		isMasterMuted = false;
-		saveSetting(mutedKey, null);
-		saveVolume(value);
-		updateSpeakerIcon();
-		updateAllVolumes();
-	});
-
+	updateAllVolumes();
 	document.getElementById("reload-icon").addEventListener("click", () => location.reload());
 	document.getElementById("latest-release-button").addEventListener("click", startRelease, { once: true });
-	window.addEventListener("pageshow", loadReleaseVolume, { signal });
+	document.addEventListener("volume", updateAllVolumes, { signal });
 	window.addEventListener("focus", resumeMusic, { signal });
 	document.addEventListener("visibilitychange", resumeMusic, { signal });
 }

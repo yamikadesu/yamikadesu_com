@@ -16,7 +16,6 @@ const previewVolumeRange = document.getElementById("preview-volume-range");
 const canChangeVolume = checkVolumeSupport();
 const usesVolumeSlider = canChangeVolume && window.matchMedia("(hover: hover)").matches;
 
-let previewButton = null;
 let previewSource = "";
 let previewRequest = 0;
 let pendingSeek = null;
@@ -69,6 +68,7 @@ function updatePreviewVolume() {
 	previewEffects.classList.toggle("is-off", !areEffectsOn);
 	previewEffects.setAttribute("aria-pressed", areEffectsOn);
 	previewEffects.dataset.tooltip = getText(areEffectsOn ? "effectsOff" : "effectsOn");
+	document.dispatchEvent(new Event("volume"));
 }
 
 function loadAudioSettings() {
@@ -115,24 +115,21 @@ function updatePreviewState() {
 	previewVolume.classList.toggle("is-paused", hasSong && isPaused);
 	previewPause.querySelector("svg").innerHTML = isPaused ? playerIcons.play : playerIcons.pause;
 	previewPause.setAttribute("aria-label", getText(isPaused ? "playSong" : "pauseSong"));
-	if (previewButton) setPreviewState(previewButton, hasSong && !isPaused);
+	document.querySelectorAll(".cover[data-audio]").forEach((cover) => setPreviewState(cover, hasSong && !isPaused && cover.dataset.audio === previewSource));
 }
 
 function stopPreview() {
 	clearPending();
 	previewRequest++;
 	previewAudio.pause();
-	if (previewButton) setPreviewState(previewButton, false);
-	previewButton = null;
 	previewSource = "";
 	updatePreviewState();
 }
 
-function playPreview(source, button, onBlocked = stopPreview) {
+function playPreview(source, onBlocked = stopPreview) {
 	const request = ++previewRequest;
 	previewAudio.src = source;
 	previewSource = source;
-	previewButton = button;
 	previewAudio.play().catch(() => {
 		if (request === previewRequest) onBlocked();
 	});
@@ -149,14 +146,12 @@ function togglePause() {
 	updatePreviewState();
 }
 
-function togglePreview(item, button) {
+function togglePreview(item) {
 	if (previewSource !== item.audio) {
 		stopPreview();
-		playPreview(item.audio, button);
+		playPreview(item.audio);
 		return;
 	}
-	if (previewButton && previewButton !== button) setPreviewState(previewButton, false);
-	previewButton = button;
 	togglePause();
 }
 
@@ -175,9 +170,8 @@ function waitForGesture() {
 }
 
 function attachPreviewButton(item, button) {
-	if (item.audio !== previewSource || (previewButton && previewButton.isConnected)) return;
-	previewButton = button;
-	setPreviewState(button, !previewAudio.paused);
+	button.dataset.audio = item.audio;
+	setPreviewState(button, item.audio === previewSource && !previewAudio.paused);
 }
 
 function rememberPreview() {
@@ -221,7 +215,7 @@ function resumePreview() {
 		updatePreviewState();
 		return;
 	}
-	playPreview(memory.source, null, waitForGesture);
+	playPreview(memory.source, waitForGesture);
 }
 
 previewVolumeRange.addEventListener("input", () => {

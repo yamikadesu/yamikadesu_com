@@ -1,8 +1,8 @@
 const maxCanvasPixels = 8300000;
 const skyMemoryKey = "yamikadesu-sky";
 const interactiveSelector = ".button, .cover, .social-icons a, .platform-links a, .platform-icons a, .site-nav a, .theme-toggle, .back-link, .song-card a, .character-nav a";
-const skyBlockers = "img, h1, h2, h3, p, a, button, blockquote, .cover, .roles, .song-name";
-const skyTextSelector = "h1, h2, h3, p, a, blockquote, .roles";
+const skyBlockers = "img, h1, h2, h3, p, a, button, blockquote, .cover, .roles, .song-name, .rhythm-number";
+const skyTextSelector = "h1, h2, h3, p, a, blockquote, .roles, .rhythm-number";
 
 const skyPalettes = {
 	light: {
@@ -44,6 +44,25 @@ const skyRhythm = {
 	maxShooting: 26000,
 	coverCheck: 250,
 	textCheck: 300,
+};
+
+const skyStreak = {
+	ambientScale: 0.3,
+	maxAmbient: 3,
+	seeds: 14,
+	reach: 4,
+	retry: 700,
+	beatLight: 0.45,
+	waveBand: 60,
+	waveTime: 500,
+	waveTimeScale: 0.9,
+	wavePush: 7,
+	waveGlow: 10,
+	waveLine: 2,
+	tintReach: 30,
+	tintLife: 3500,
+	tintAmount: 0.85,
+	tintSpread: 28,
 };
 
 const starTwinkle = {
@@ -112,6 +131,9 @@ let nextCoverCheck = 0;
 let nextTextCheck = 0;
 let lastPointerTime = -Infinity;
 let skyAppearStart = performance.now();
+let skyWaves = [];
+let skyBeatLevel = 0;
+let isSkyStreak = false;
 
 const skyCanvas = document.getElementById("sky");
 const skyContext = skyCanvas.getContext("2d");
@@ -149,6 +171,16 @@ function getSkyPalette() {
 function hexToRgb(hex) {
 	const value = parseInt(hex.slice(1), 16);
 	return `${(value >> 16) & 255}, ${(value >> 8) & 255}, ${value & 255}`;
+}
+
+function getHue(hex) {
+	const [red, green, blue] = hexToRgb(hex).split(", ").map((part) => Number(part) / 255);
+	const high = Math.max(red, green, blue);
+	const range = high - Math.min(red, green, blue);
+	if (range === 0) return 0;
+	if (high === red) return (60 * ((green - blue) / range) + 360) % 360;
+	if (high === green) return 60 * ((blue - red) / range) + 120;
+	return 60 * ((red - green) / range) + 240;
 }
 
 function getDistance(a, b) {
@@ -202,6 +234,8 @@ function createStar() {
 		appearDelay: Math.random() * skyField.crossfadeSpread,
 		textLight: 1,
 		isUnderText: false,
+		tint: null,
+		tintStart: -Infinity,
 		isBright,
 		generation: 0,
 	};
@@ -290,6 +324,7 @@ function followSkyScroll() {
 	skyScrollY = window.scrollY;
 	if (reducedMotion) return;
 
+	skyWaves.forEach((pulse) => { pulse.y -= scrollDelta; });
 	stars.forEach((star) => { star.y -= scrollDelta * skyField.starDepth; });
 	stars.forEach(wrapStar);
 	drifters.forEach((drifter) => {
@@ -574,12 +609,13 @@ function addAmbientConstellation() {
 	const anchors = skyAnchors.filter((anchor) => isNodeFree(anchor, used, now));
 
 	if (anchors.length > 2 && Math.random() < 0.5) {
+		const before = constellations.length;
 		addAnchorConstellation(anchors[Math.floor(Math.random() * anchors.length)], "ambient");
-		return;
+		return constellations.length > before;
 	}
 
-	const seeds = shuffle(stars.filter((star) => star.isBright && isNodeFree(star, used, now))).slice(0, 5);
-	addStarShape(seeds, Math.round(randomBetween(4, 6)), getReach(2.5), "ambient");
+	const seeds = shuffle(stars.filter((star) => (star.isBright || (isSkyStreak && isProminent(star))) && isNodeFree(star, used, now)));
+	return addStarShape(isSkyStreak ? seeds.filter(isNodeVisible).slice(0, skyStreak.seeds) : seeds.slice(0, 5), Math.round(randomBetween(4, 6)), getReach(isSkyStreak ? skyStreak.reach : 2.5), "ambient");
 }
 
 function addNearbyConstellation(x, y) {
@@ -631,6 +667,7 @@ function fadeConstellation(constellation, now) {
 function fadeSkyLines() {
 	const now = performance.now();
 	constellations.forEach((constellation) => fadeConstellation(constellation, now));
+	skyWaves = [];
 }
 
 function isStillClear(constellation) {
@@ -699,7 +736,7 @@ function getConstellationSegments(constellation, now, palette) {
 	const breath = 0.88 + 0.12 * Math.sin(now / 900 + constellation.phase);
 	const alpha = palette.lineAlpha * fade * breath;
 	const color = constellation.color || palette.line;
-	const points = constellation.points;
+	const points = constellation.points.map((point, index) => shiftPoint(point, constellation.nodes[index]));
 	const segments = [];
 
 	constellation.edges.forEach((edge) => {
@@ -730,6 +767,11 @@ function getConstellationSegments(constellation, now, palette) {
 	return segments;
 }
 
+function shiftPoint(point, node) {
+	if (!node.wave || !node.wave.light) return point;
+	return { x: point.x + node.wave.x, y: point.y + node.wave.y, gap: point.gap };
+}
+
 function drawSegment(segment, fade) {
 	const gradient = skyContext.createLinearGradient(segment.startX, segment.startY, segment.endX, segment.endY);
 
@@ -748,7 +790,7 @@ function drawConstellation(constellation, now, palette) {
 	getConstellationSegments(constellation, now, palette).forEach((segment) => drawSegment(segment, 1));
 }
 
-function addShootingStar() {
+function addShootingStar(isRainbow = false) {
 	const direction = Math.random() < 0.5 ? -1 : 1;
 	const angle = randomBetween(0.3, 0.55);
 	shootingStars.push({
@@ -759,7 +801,9 @@ function addShootingStar() {
 		speed: 1000 * skyScale,
 		length: 130 * skyScale,
 		start: performance.now(),
-		life: 900,
+		life: isRainbow ? 1300 : 900,
+		hue: Math.random() * 360,
+		isRainbow,
 	});
 }
 
@@ -773,10 +817,16 @@ function drawShootingStar(star, now, palette) {
 	const alpha = Math.min(1, progress * 6) * (1 - progress);
 	const gradient = skyContext.createLinearGradient(headX, headY, tailX, tailY);
 
-	gradient.addColorStop(0, `rgba(${palette.shooting}, ${0.85 * alpha})`);
-	gradient.addColorStop(1, `rgba(${palette.shooting}, 0)`);
+	if (star.isRainbow) {
+		for (let index = 0; index <= 6; index++) {
+			gradient.addColorStop(index / 6, `hsla(${(star.hue + index * 50) % 360}, 100%, ${palette === skyPalettes.dark ? 72 : 58}%, ${alpha * (1 - index / 6) * 0.95})`);
+		}
+	} else {
+		gradient.addColorStop(0, `rgba(${palette.shooting}, ${0.85 * alpha})`);
+		gradient.addColorStop(1, `rgba(${palette.shooting}, 0)`);
+	}
 	skyContext.strokeStyle = gradient;
-	skyContext.lineWidth = 1.6 * skyScale;
+	skyContext.lineWidth = (star.isRainbow ? 2.6 : 1.6) * skyScale;
 	skyContext.beginPath();
 	skyContext.moveTo(headX, headY);
 	skyContext.lineTo(tailX, tailY);
@@ -799,10 +849,61 @@ function getAppear(point, now) {
 	return ease(clamp((now - skyAppearStart - point.appearDelay) / skyField.crossfade));
 }
 
-function getStarBoost(star, now) {
+function getWave(star, now) {
+	const wave = { light: 0, x: 0, y: 0 };
+	skyWaves.forEach((pulse) => {
+		if (now < pulse.start) return;
+		const distance = Math.hypot(star.x - pulse.x, star.y - pulse.y) || 1;
+		const age = (now - pulse.start) / pulse.life;
+		const front = pulse.range * (1 - (1 - age) * (1 - age));
+		const light = Math.max(0, 1 - Math.abs(distance - front) / (skyStreak.waveBand * skyScale)) * (1 - age) * pulse.strength;
+		if (pulse.tintHue !== null && light > 0.5 && star.tintStart < pulse.start && distance < skyStreak.tintReach * 16 * skyScale) {
+			const hue = Math.round(pulse.tintHue + randomBetween(-skyStreak.tintSpread, skyStreak.tintSpread));
+			star.tint = `hsl(${(hue + 360) % 360}, ${Math.round(randomBetween(65, 90))}%, ${getSkyPalette() === skyPalettes.dark ? 74 : 60}%)`;
+			star.tintStart = now;
+		}
+		if (light <= wave.light) return;
+		wave.light = light;
+		wave.x = ((star.x - pulse.x) / distance) * light * skyStreak.wavePush * skyScale;
+		wave.y = ((star.y - pulse.y) / distance) * light * skyStreak.wavePush * skyScale;
+	});
+	return wave;
+}
+
+function getTintAmount(star, now) {
+	if (!star.tint) return 0;
+	const age = (now - star.tintStart) / skyStreak.tintLife;
+	if (age >= 1) {
+		star.tint = null;
+		return 0;
+	}
+	return (age < 0.12 ? age / 0.12 : 1 - (age - 0.12) / 0.88) * skyStreak.tintAmount;
+}
+
+function drawWaves(now) {
+	skyWaves.forEach((pulse) => {
+		const age = (now - pulse.start) / pulse.life;
+		if (age < 0 || age >= 1) return;
+		const radius = pulse.range * (1 - (1 - age) * (1 - age));
+		const fade = (1 - age) * (1 - age) * pulse.strength;
+
+		skyContext.strokeStyle = pulse.color;
+		skyContext.beginPath();
+		skyContext.arc(pulse.x, pulse.y, radius, 0, Math.PI * 2);
+		skyContext.globalAlpha = fade * 0.22;
+		skyContext.lineWidth = skyStreak.waveGlow * skyScale;
+		skyContext.stroke();
+		skyContext.globalAlpha = fade * 0.8;
+		skyContext.lineWidth = skyStreak.waveLine * skyScale;
+		skyContext.stroke();
+	});
+	skyContext.globalAlpha = 1;
+}
+
+function getStarBoost(star, now, wave) {
 	const flare = Math.sin(Math.PI * clamp((now - star.flareStart) / constellationTiming.flare));
 	const near = Math.max(0, 1 - Math.hypot(star.x - pointerX, star.y - pointerY) / (pointerLimits.glowRadius * skyScale)) * pointerGlow;
-	return Math.max(flare, near * near);
+	return Math.max(flare, near * near, wave.light, skyBeatLevel * skyStreak.beatLight);
 }
 
 function getStarAlpha(star, now, palette, boost) {
@@ -862,16 +963,26 @@ function drawSky(now) {
 	skyContext.clearRect(0, 0, skyWidth, skyHeight);
 
 	drawCarriedSky(now, palette);
+	drawWaves(now);
+	stars.forEach((star) => { star.wave = getWave(star, now); });
 	constellations.forEach((constellation) => drawConstellation(constellation, now, palette));
 	shootingStars.forEach((star) => drawShootingStar(star, now, palette));
 
 	stars.forEach((star) => {
 		const radius = getStarRadius(star);
 		if (star.y < -radius * 1.4 || star.y > skyHeight + radius * 1.4) return;
-		const boost = getStarBoost(star, now);
-		skyContext.globalAlpha = getStarAlpha(star, now, palette, boost);
+		const boost = getStarBoost(star, now, star.wave);
+		const alpha = getStarAlpha(star, now, palette, boost);
+		const tint = getTintAmount(star, now);
+		const size = radius * (1 + 0.4 * boost);
+
+		skyContext.globalAlpha = alpha * (1 - tint);
 		skyContext.fillStyle = palette.stars[star.colorIndex];
-		drawPoint(star.x, star.y, radius * (1 + 0.4 * boost), star.isBright);
+		drawPoint(star.x + star.wave.x, star.y + star.wave.y, size, star.isBright);
+		if (tint === 0) return;
+		skyContext.globalAlpha = alpha * tint;
+		skyContext.fillStyle = star.tint;
+		drawPoint(star.x + star.wave.x, star.y + star.wave.y, size, star.isBright);
 	});
 
 	drifters.forEach((drifter) => {
@@ -900,23 +1011,46 @@ function updateSky(now, lastTime) {
 	linkConstellationStars();
 	updateTwinkles(now, delta);
 	shootingStars = shootingStars.filter((star) => now - star.start < star.life);
+	skyWaves = skyWaves.filter((pulse) => now - pulse.start < pulse.life);
 	if (carriedStars.length + carriedLines.length > 0 && !isSkyAppearing(now)) {
 		carriedStars = [];
 		carriedLines = [];
 	}
 
 	if (now > nextAmbientTime) {
-		if (!constellations.some((constellation) => constellation.source === "ambient")) addAmbientConstellation();
-		nextAmbientTime = now + randomBetween(skyRhythm.minAmbient, skyRhythm.maxAmbient);
+		const ambientCount = constellations.filter((constellation) => constellation.source === "ambient").length;
+		const isMade = ambientCount < (isSkyStreak ? skyStreak.maxAmbient : 1) && addAmbientConstellation();
+		nextAmbientTime = now + (isSkyStreak && !isMade ? skyStreak.retry : randomBetween(skyRhythm.minAmbient, skyRhythm.maxAmbient) * (isSkyStreak ? skyStreak.ambientScale : 1));
 	}
 
 	if (now > nextShootingTime) {
-		if (nextShootingTime > 0) addShootingStar();
+		if (nextShootingTime > 0 && !isSkyStreak) addShootingStar();
 		nextShootingTime = now + randomBetween(skyRhythm.minShooting, skyRhythm.maxShooting);
 	}
 
 	drawSky(now);
 	skyFrame = requestAnimationFrame((nextTime) => updateSky(nextTime, now));
+}
+
+function setSkyStreak(isOn) {
+	if (isOn === isSkyStreak) return;
+	isSkyStreak = isOn;
+	if (isOn) nextAmbientTime = Math.min(nextAmbientTime, performance.now() + 300);
+	if (!isOn) skyBeatLevel = 0;
+}
+
+function setSkyBeat(level) {
+	skyBeatLevel = reducedMotion ? 0 : level;
+}
+
+function pulseSky(x, y, strength, range, color, delay = 0, tintHue = null) {
+	if (reducedMotion || !isSkyActive()) return;
+	const life = skyStreak.waveTime + range * skyStreak.waveTimeScale;
+	skyWaves.push({ x, y, strength, range, color, life, tintHue, start: performance.now() + delay });
+}
+
+function launchShootingStar(isRainbow) {
+	if (!reducedMotion && isSkyActive()) addShootingStar(isRainbow);
 }
 
 function pauseSky() {
@@ -945,7 +1079,7 @@ function rememberSky() {
 		const points = stars
 			.filter((star) => star.y > -skyHeight * 0.05 && star.y < skyHeight * 1.05)
 			.map((star) => {
-				const boost = getStarBoost(star, now);
+				const boost = getStarBoost(star, now, getWave(star, now));
 				return {
 					x: star.x,
 					y: star.y,
@@ -1113,7 +1247,7 @@ if (!reducedMotion) {
 	window.addEventListener("pointerdown", handlePointerDown, { passive: true });
 	document.addEventListener("pointerover", handleElementHover, { passive: true });
 	document.documentElement.addEventListener("mouseleave", releasePointer);
-	document.getElementById("theme-toggle").addEventListener("click", addShootingStar);
+	document.getElementById("theme-toggle").addEventListener("click", () => addShootingStar());
 }
 
 document.addEventListener("visibilitychange", () => {

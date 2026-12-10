@@ -62,7 +62,7 @@ const coverNames = [
 const characterNames = ["envy", "gluttony", "greed", "lucero", "lust", "pride", "sloth", "wrath", "lux", "khaos", "yami", "ego"];
 
 const revealStagger = 125;
-const tooltipSelector = ".preview-speaker, .preview-panel-button, .theme-toggle, .language-toggle, .social-icons a, .platform-icons a";
+const tooltipSelector = ".preview-speaker, .preview-panel-button, .cover-stop, .reload-icon, .theme-toggle, .language-toggle, .social-icons a, .platform-icons a";
 const tooltipDelay = 350;
 const tooltipGap = 8;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
