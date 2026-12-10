@@ -38,11 +38,25 @@ function createCover(item, canPreview) {
 		cover.dataset.name = item.name;
 		cover.setAttribute("aria-label", getText("listenTo", { name: item.name }));
 		cover.setAttribute("aria-pressed", false);
-		cover.addEventListener("click", () => togglePreview(item, cover));
+		cover.addEventListener("click", () => togglePreview(item));
 		attachPreviewButton(item, cover);
+		return createCoverFrame(cover);
 	}
 
 	return cover;
+}
+
+function createCoverFrame(cover) {
+	const frame = createElement("div", "cover-frame");
+	const stop = createElement("button", "cover-stop");
+
+	stop.type = "button";
+	stop.dataset.label = "stopSong";
+	stop.setAttribute("aria-label", getText("stopSong"));
+	stop.appendChild(createIcon("media-stop"));
+	stop.addEventListener("click", stopPreview);
+	frame.append(cover, stop);
+	return frame;
 }
 
 function createPlatformList(item, showNames) {
@@ -73,7 +87,7 @@ function renderLatestRelease() {
 	label.dataset.text = isUpcoming ? "comingSoon" : "latestRelease";
 	date.dataset.date = item.date;
 	if (isUpcoming) date.dataset.text = "outOn";
-	cover.firstChild.fetchPriority = "high";
+	cover.querySelector("img").fetchPriority = "high";
 	cover.dataset.reveal = "fade-in";
 	label.dataset.reveal = "fade-left";
 	title.dataset.reveal = "fade-left";
@@ -132,16 +146,29 @@ function saveHeart(index) {
 
 function showHeart(index) {
 	const heart = heartData[index];
+	const divider = heartButton.parentElement;
+
 	heartImage.src = `assets/images/hearts/${heart.name}.png`;
 	if (heart.color) {
-		heartButton.parentElement.style.setProperty("--divider-color", heart.color);
+		divider.style.setProperty("--divider-color", heart.color);
+		divider.style.setProperty("--heart-color", heart.color);
 	} else {
-		heartButton.parentElement.style.removeProperty("--divider-color");
+		divider.style.removeProperty("--divider-color");
+		divider.style.removeProperty("--heart-color");
 	}
 }
 
+function getHeartIndex() {
+	return Math.max(0, heartData.findIndex((heart) => heartImage.src.endsWith(`/${heart.name}.png`)));
+}
+
+function getHeartColor(step) {
+	const heart = heartData[(getHeartIndex() + step) % heartData.length];
+	return heart.color || getComputedStyle(document.documentElement).getPropertyValue("--color-pink").trim();
+}
+
 function changeHeart() {
-	const index = (heartData.findIndex((heart) => heartImage.src.endsWith(`/${heart.name}.png`)) + 1) % heartData.length;
+	const index = (getHeartIndex() + 1) % heartData.length;
 	showHeart(index);
 	saveHeart(index);
 	heartButton.classList.remove("is-popping");
@@ -160,6 +187,7 @@ function initMusic(signal) {
 	heartButton = document.getElementById("heart-button");
 	heartImage = heartButton.querySelector("img");
 	heartButton.addEventListener("click", changeHeart);
+	initRhythm(signal);
 	window.addEventListener("pageshow", (event) => {
 		if (event.persisted) refreshReleases();
 	}, { signal });

@@ -60,7 +60,9 @@ function swapPage(nextDocument, hrefs) {
 	translatePage(nextMain);
 
 	document.querySelectorAll("[data-page-only]").forEach((element) => element.remove());
-	document.getElementById("page").after(...nextDocument.querySelectorAll("[data-page-only]"));
+	const pageOnly = [...nextDocument.querySelectorAll("[data-page-only]")];
+	pageOnly.forEach((element) => translatePage(element));
+	document.getElementById("page").after(...pageOnly);
 	main.replaceWith(nextMain);
 	removeStyles(hrefs);
 
