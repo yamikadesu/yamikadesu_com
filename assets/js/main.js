@@ -61,9 +61,16 @@ const coverNames = [
 const characterNames = ["envy", "gluttony", "greed", "lucero", "lust", "pride", "sloth", "wrath", "lux", "khaos", "yami", "ego"];
 
 const revealStagger = 125;
+const tooltipSelector = ".preview-speaker, .preview-panel-button, .theme-toggle, .language-toggle, .heart-button, .social-icons a, .platform-icons a";
+const tooltipDelay = 350;
+const tooltipGap = 8;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const nextRevealTimes = new WeakMap();
+const tooltip = document.createElement("div");
+
+let tooltipTarget = null;
+let tooltipTimer = null;
 
 const revealObserver = new IntersectionObserver((entries) => {
 	const now = performance.now();
@@ -103,7 +110,7 @@ function createSocialLink(key, link) {
 	element.href = link || social.link;
 	element.target = "_blank";
 	element.rel = "noopener";
-	element.title = social.name;
+	element.setAttribute("aria-label", social.name);
 	element.appendChild(createIcon(social.icon));
 	return element;
 }
@@ -214,6 +221,10 @@ function warmImages(urls) {
 }
 
 function afterLoad(callback) {
+	if (document.readyState === "complete") {
+		setTimeout(callback, 1000);
+		return;
+	}
 	window.addEventListener("load", () => setTimeout(callback, 1000), { once: true });
 }
 
@@ -222,6 +233,70 @@ function prefetchSite() {
 		.concat(coverNames.map((name) => `assets/images/covers/${name}.jpg`))
 		.concat(characterNames.map((name) => `assets/project/characters/${name}.webp`)));
 }
+
+function getTooltipText(element) {
+	return element.dataset.tooltip || element.getAttribute("aria-label") || "";
+}
+
+function placeTooltip() {
+	const target = tooltipTarget.getBoundingClientRect();
+	const box = tooltip.getBoundingClientRect();
+	let x = target.left + (target.width - box.width) / 2;
+	let y = target.bottom + tooltipGap;
+
+	if (tooltipTarget.closest(".preview-volume")) {
+		x = target.left - box.width - tooltipGap;
+		y = target.top + (target.height - box.height) / 2;
+	} else if (y + box.height > window.innerHeight - tooltipGap) {
+		y = target.top - box.height - tooltipGap;
+	}
+
+	tooltip.style.left = `${Math.round(Math.max(tooltipGap, Math.min(x, window.innerWidth - box.width - tooltipGap)))}px`;
+	tooltip.style.top = `${Math.round(y)}px`;
+}
+
+function showTooltip(element) {
+	const text = getTooltipText(element);
+	if (!text) return;
+	tooltipTarget = element;
+	tooltip.textContent = text;
+	tooltip.classList.add("is-visible");
+	placeTooltip();
+}
+
+function hideTooltip() {
+	clearTimeout(tooltipTimer);
+	tooltipTarget = null;
+	tooltip.classList.remove("is-visible");
+}
+
+tooltip.className = "tooltip";
+tooltip.setAttribute("aria-hidden", "true");
+document.body.appendChild(tooltip);
+
+document.addEventListener("pointerover", (event) => {
+	const element = event.target.closest(tooltipSelector);
+	if (event.pointerType !== "mouse" || !element || element === tooltipTarget) return;
+	clearTimeout(tooltipTimer);
+	tooltipTimer = setTimeout(() => showTooltip(element), tooltipDelay);
+});
+
+document.addEventListener("pointerout", (event) => {
+	const element = event.target.closest(tooltipSelector);
+	if (element && !element.contains(event.relatedTarget)) hideTooltip();
+});
+
+document.addEventListener("focusin", (event) => {
+	const element = event.target.closest(tooltipSelector);
+	if (element && element.matches(":focus-visible")) showTooltip(element);
+});
+
+document.addEventListener("focusout", hideTooltip);
+document.addEventListener("pointerdown", hideTooltip);
+window.addEventListener("scroll", hideTooltip, { passive: true });
+document.addEventListener("translate", () => {
+	if (tooltipTarget) showTooltip(tooltipTarget);
+});
 
 document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
 document.getElementById("language-toggle").addEventListener("click", toggleLanguage);

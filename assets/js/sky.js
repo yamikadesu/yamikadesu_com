@@ -620,6 +620,11 @@ function fadeConstellation(constellation, now) {
 	constellation.fadeDuration = constellationTiming.quickFade;
 }
 
+function fadeSkyLines() {
+	const now = performance.now();
+	constellations.forEach((constellation) => fadeConstellation(constellation, now));
+}
+
 function isStillClear(constellation) {
 	if (constellation.nodes[0].element) return Math.abs(window.scrollY - constellation.scrollY) < constellationShape.maxScroll * skyScale;
 	return constellation.nodes.every((node) => !isCovered(node.x, node.y))

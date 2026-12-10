@@ -111,6 +111,11 @@ main {
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
+	transition: opacity 0.15s ease;
+}
+
+main.is-leaving {
+	opacity: 0;
 }
 
 .is-youtube {
@@ -311,18 +316,18 @@ main,
 
 .preview-speaker:hover,
 .preview-panel-button:hover,
-.preview-volume.is-playing .preview-speaker {
+.preview-volume.is-playing:not(.is-paused) .preview-speaker {
 	border-color: var(--color-pink-soft);
 	color: var(--color-pink);
 }
 
 .preview-mute,
-.preview-stop {
+.preview-pause {
 	display: none;
 }
 
-.preview-volume.is-touch .preview-mute,
-.preview-volume.is-playing .preview-stop {
+.preview-volume.no-slider .preview-mute,
+.preview-volume.is-playing .preview-pause {
 	display: grid;
 }
 
@@ -463,6 +468,30 @@ main,
 .site-nav a:hover::after,
 .site-nav a.is-active::after {
 	transform: scaleX(1);
+}
+
+.tooltip {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 40;
+	padding: 0.35rem 0.7rem;
+	border: 1px solid var(--color-line);
+	border-radius: 0.5rem;
+	background: var(--color-surface);
+	box-shadow: 0 0.25rem 1rem var(--color-shadow);
+	color: var(--color-text);
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1.4;
+	white-space: nowrap;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+.tooltip.is-visible {
+	opacity: 1;
 }
 
 .site-tools {

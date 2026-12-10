@@ -13,8 +13,8 @@ const heartData = [
 	{ name: "rose", color: "#fec8fe" },
 ];
 
-const heartButton = document.getElementById("heart-button");
-const heartImage = heartButton.querySelector("img");
+let heartButton = null;
+let heartImage = null;
 
 const releaseData = timelineData.concat(musicOnlyData).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
 const releasedData = releaseData.filter((item) => Date.parse(item.date) <= Date.now());
@@ -34,6 +34,8 @@ function createCover(item, canPreview) {
 		badge.appendChild(createIcon("media-play"));
 		cover.appendChild(badge);
 		cover.type = "button";
+		cover.dataset.label = "listenTo";
+		cover.dataset.name = item.name;
 		cover.setAttribute("aria-label", getText("listenTo", { name: item.name }));
 		cover.setAttribute("aria-pressed", false);
 		cover.addEventListener("click", () => togglePreview(item, cover));
@@ -68,6 +70,9 @@ function renderLatestRelease() {
 	const title = createElement("h2", "latest-title", item.name);
 	const date = createElement("p", "latest-date", isUpcoming ? getText("outOn", { date: formatDate(item.date) }) : formatDate(item.date));
 
+	label.dataset.text = isUpcoming ? "comingSoon" : "latestRelease";
+	date.dataset.date = item.date;
+	if (isUpcoming) date.dataset.text = "outOn";
 	cover.firstChild.fetchPriority = "high";
 	cover.dataset.reveal = "fade-in";
 	label.dataset.reveal = "fade-left";
@@ -95,12 +100,10 @@ function renderDiscography() {
 	container.innerHTML = "";
 	releasedData.slice().reverse().forEach((item) => {
 		const card = createElement("li", "release-card");
-		card.append(
-			createCover(item, true),
-			createElement("p", "release-name", item.name),
-			createElement("p", "release-date", formatDate(item.date)),
-			createPlatformList(item, false),
-		);
+		const date = createElement("p", "release-date", formatDate(item.date));
+
+		date.dataset.date = item.date;
+		card.append(createCover(item, true), createElement("p", "release-name", item.name), date, createPlatformList(item, false));
 		container.appendChild(card);
 	});
 
@@ -153,13 +156,16 @@ function refreshReleases() {
 	revealInstantly(document.getElementById("discography"));
 }
 
-document.addEventListener("translate", refreshReleases);
-window.addEventListener("pageshow", (event) => {
-	if (event.persisted) refreshReleases();
-});
+function initMusic(signal) {
+	heartButton = document.getElementById("heart-button");
+	heartImage = heartButton.querySelector("img");
+	heartButton.addEventListener("click", changeHeart);
+	window.addEventListener("pageshow", (event) => {
+		if (event.persisted) refreshReleases();
+	}, { signal });
 
-heartButton.addEventListener("click", changeHeart);
-showHeart(loadHeart());
-renderLatestRelease();
-renderDiscography();
-afterLoad(() => warmImages(heartData.map((heart) => `assets/images/hearts/${heart.name}.png`)));
+	showHeart(loadHeart());
+	renderLatestRelease();
+	renderDiscography();
+	afterLoad(() => warmImages(heartData.map((heart) => `assets/images/hearts/${heart.name}.png`)));
+}

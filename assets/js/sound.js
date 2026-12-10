@@ -3,7 +3,6 @@ const soundNotes = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5
 
 const soundLevels = {
 	press: 0.015,
-	link: 0.024,
 	chime: 0.014,
 	heart: 0.0085,
 	duck: 0.7,
@@ -13,8 +12,6 @@ const soundTiming = {
 	press: 0.22,
 	chime: 0.35,
 	step: 0.06,
-	link: 0.1,
-	leave: 110,
 };
 
 let soundContext = null;
@@ -75,12 +72,6 @@ function playPress(target) {
 	}
 }
 
-function isPageLink(link, event) {
-	if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false;
-	if (link.target || link.hasAttribute("download") || link.protocol !== location.protocol) return false;
-	return link.origin === location.origin && link.pathname !== location.pathname;
-}
-
 document.addEventListener("pointerdown", startSound, { passive: true });
 document.addEventListener("keydown", startSound);
 
@@ -88,13 +79,5 @@ document.addEventListener("click", (event) => {
 	const target = event.target.closest(soundSelector);
 	if (!target) return;
 	startSound();
-
-	if (target.matches("a[href]") && isPageLink(target, event) && getSoundVolume() > 0 && !isSoundBlocked()) {
-		event.preventDefault();
-		playNotes([5], soundLevels.link, soundTiming.link);
-		setTimeout(() => { location.href = target.href; }, soundTiming.leave);
-		return;
-	}
-
 	playPress(target);
 });
