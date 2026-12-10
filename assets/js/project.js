@@ -1,8 +1,8 @@
-const projectSection = document.getElementById("project");
-const characterSection = document.getElementById("character");
-const characterGrid = document.getElementById("character-grid");
-const characterLayout = document.getElementById("character-layout");
-const characterNav = document.getElementById("character-nav");
+let projectSection = null;
+let characterSection = null;
+let characterGrid = null;
+let characterLayout = null;
+let characterNav = null;
 
 function getCharacterImage(character) {
 	return `assets/project/characters/${character.id}.webp`;
@@ -63,12 +63,15 @@ function renderCharacter(character) {
 	const name = createElement("h1", "character-name", character.name);
 	const quote = createElement("blockquote", "character-quote", `“${getLocalized(character.quote)}”`);
 	const songsTitle = createElement("h2", "eyebrow", getText("songs"));
+
+	songsTitle.dataset.text = "songs";
 	const songList = createElement("ul", "song-grid");
 
 	portrait.src = getCharacterPortrait(character);
 	portrait.alt = character.name;
 	portrait.dataset.reveal = "fade-in";
 	name.dataset.reveal = "fade-left";
+	quote.dataset.localized = "";
 	quote.dataset.reveal = "fade-left";
 	quote.dataset.delay = "250";
 	songsTitle.dataset.reveal = "fade-left";
@@ -107,14 +110,25 @@ function showPageFromHash() {
 	}
 }
 
-characterData.forEach((character) => characterGrid.appendChild(createCharacterLink(character)));
-setSkyAnchors(characterData.map((character, index) => ({ element: characterGrid.children[index].querySelector("img"), color: character.color })));
-window.addEventListener("hashchange", showPageFromHash);
-document.addEventListener("translate", () => {
+function translateCharacter() {
 	const character = getCharacterFromHash();
-	if (!character) return;
-	renderCharacter(character);
-	revealInstantly(characterSection);
-});
-showPageFromHash();
-afterLoad(() => warmImages(characterData.flatMap((character) => [getCharacterPortrait(character)].concat(character.songs.map((song) => song.image)))));
+	const quote = characterLayout.querySelector(".character-quote");
+	if (character && quote) quote.textContent = `“${getLocalized(character.quote)}”`;
+}
+
+function initProject(signal) {
+	projectSection = document.getElementById("project");
+	characterSection = document.getElementById("character");
+	characterGrid = document.getElementById("character-grid");
+	characterLayout = document.getElementById("character-layout");
+	characterNav = document.getElementById("character-nav");
+
+	characterData.forEach((character) => characterGrid.appendChild(createCharacterLink(character)));
+	setSkyAnchors(characterData.map((character, index) => ({ element: characterGrid.children[index].querySelector("img"), color: character.color })));
+	window.addEventListener("hashchange", showPageFromHash, { signal });
+	document.addEventListener("translate", translateCharacter, { signal });
+	signal.addEventListener("abort", () => setSkyAnchors([]));
+
+	showPageFromHash();
+	afterLoad(() => warmImages(characterData.flatMap((character) => [getCharacterPortrait(character)].concat(character.songs.map((song) => song.image)))));
+}

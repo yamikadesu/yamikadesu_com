@@ -1,5 +1,12 @@
 const languageKey = "yamikadesu-language";
 const languageCodes = ["en", "es"];
+const languageMotion = {
+	duration: 600,
+	fade: 380,
+	margin: 120,
+	easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+	selector: ".site-header a, .site-header button, main h1, main h2, main p, main li, main a, main button, main blockquote, main figure, main img, main span, .site-footer p, .site-footer li",
+};
 
 const textData = {
 	en: {
@@ -32,7 +39,10 @@ const textData = {
 		unmute: "Unmute",
 		volume: "Volume",
 		effects: "Sound effects",
-		stopMusic: "Stop the song",
+		effectsOn: "Turn on sound effects",
+		effectsOff: "Turn off sound effects",
+		pauseSong: "Pause the song",
+		playSong: "Play the song",
 		projectText: "Exploring the complexity of human emotions through the music. The deadly sins clash with the light and darkness on a unique story",
 		back: "Back",
 		songs: "Songs",
@@ -69,7 +79,10 @@ const textData = {
 		unmute: "Activar sonido",
 		volume: "Volumen",
 		effects: "Efectos de sonido",
-		stopMusic: "Parar la canción",
+		effectsOn: "Activar efectos de sonido",
+		effectsOff: "Desactivar efectos de sonido",
+		pauseSong: "Pausar la canción",
+		playSong: "Reanudar la canción",
 		projectText: "Explorando la complejidad de las emociones humanas a través de la música. Los pecados capitales chocan con la luz y la oscuridad en una historia única",
 		back: "Volver",
 		songs: "Canciones",
@@ -106,12 +119,59 @@ function getLocalized(value) {
 	return typeof value === "string" ? value : value[document.documentElement.lang] || value.en;
 }
 
-function translatePage() {
-	document.querySelectorAll("[data-text]").forEach((element) => { element.textContent = getText(element.dataset.text); });
-	document.querySelectorAll("[data-html]").forEach((element) => { element.innerHTML = getText(element.dataset.html); });
-	document.querySelectorAll("[data-label]").forEach((element) => element.setAttribute("aria-label", getText(element.dataset.label)));
-	document.querySelectorAll("[data-alt]").forEach((element) => { element.alt = getText(element.dataset.alt); });
-	document.documentElement.classList.remove("is-translating");
+function getTextValues(element) {
+	return {
+		name: element.dataset.name,
+		date: element.dataset.date ? formatDate(element.dataset.date) : "",
+	};
+}
+
+function translatePage(root = document) {
+	root.querySelectorAll("[data-text]").forEach((element) => { element.textContent = getText(element.dataset.text, getTextValues(element)); });
+	root.querySelectorAll("[data-date]:not([data-text])").forEach((element) => { element.textContent = formatDate(element.dataset.date); });
+	root.querySelectorAll("[data-html]").forEach((element) => { element.innerHTML = getText(element.dataset.html); });
+	root.querySelectorAll("[data-label]").forEach((element) => element.setAttribute("aria-label", getText(element.dataset.label, getTextValues(element))));
+	root.querySelectorAll("[data-alt]").forEach((element) => { element.alt = getText(element.dataset.alt); });
+	if (root === document) document.documentElement.classList.remove("is-translating");
+}
+
+function isNearView(rect) {
+	return rect.width > 0 && rect.bottom > -languageMotion.margin && rect.top < window.innerHeight + languageMotion.margin;
+}
+
+function measureLayout() {
+	const layout = new Map();
+	document.querySelectorAll(languageMotion.selector).forEach((element) => {
+		const rect = element.getBoundingClientRect();
+		if (isNearView(rect)) layout.set(element, rect);
+	});
+	return layout;
+}
+
+function animateLayout(layout) {
+	const shifts = new Map();
+	layout.forEach((rect, element) => {
+		const current = element.getBoundingClientRect();
+		shifts.set(element, { x: rect.left - current.left, y: rect.top - current.top });
+	});
+
+	shifts.forEach((shift, element) => {
+		let parent = element.parentElement;
+		while (parent && !shifts.has(parent)) parent = parent.parentElement;
+		const base = parent ? shifts.get(parent) : { x: 0, y: 0 };
+		const x = shift.x - base.x;
+		const y = shift.y - base.y;
+		if (Math.abs(x) < 0.5 && Math.abs(y) < 0.5) return;
+		element.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: "translate(0, 0)" }], {
+			duration: languageMotion.duration,
+			easing: languageMotion.easing,
+		});
+	});
+
+	document.querySelectorAll("[data-text], [data-html], [data-date], [data-localized]").forEach((element) => {
+		if (!isNearView(element.getBoundingClientRect())) return;
+		element.animate([{ opacity: 0 }, { opacity: 1 }], { duration: languageMotion.fade, easing: "ease-out" });
+	});
 }
 
 function syncLanguage(event) {
@@ -136,11 +196,13 @@ function saveLanguage(language) {
 
 function toggleLanguage() {
 	const language = document.documentElement.lang === "es" ? "en" : "es";
+	const layout = reducedMotion ? null : measureLayout();
 
 	saveLanguage(language);
 	document.documentElement.lang = language;
 	translatePage();
 	document.dispatchEvent(new Event("translate"));
+	if (layout) animateLayout(layout);
 }
 
 document.documentElement.lang = getLanguage();

@@ -18,12 +18,12 @@
 		<link rel="icon" type="image/png" href="assets/images/favicon.png" />
 		<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
 		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="stylesheet" href="assets/css/music.css" />
+		<link rel="stylesheet" href="assets/css/music.css" data-page-style />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 		<script src="assets/js/theme.js"></script>
 		<script src="assets/js/language.js"></script>
 	</head>
-	<body>
+	<body data-page="music">
 		<div id="page">
 			<canvas id="sky" class="sky" aria-hidden="true"></canvas>
 			<div class="preview-volume">
@@ -34,7 +34,7 @@
 					</div>
 					<button id="preview-mute" class="preview-panel-button preview-mute" type="button" aria-label="Mute"><svg viewBox="0 0 24 24"></svg></button>
 					<button id="preview-effects" class="preview-panel-button preview-effects" type="button" aria-label="Sound effects" data-label="effects" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z"/><path class="effects-slash" d="M5 19L19 5"/></svg></button>
-					<button id="preview-stop" class="preview-panel-button preview-stop" type="button" aria-label="Stop the song" data-label="stopMusic"><svg viewBox="0 0 24 24"><path d="M7 6h3.5v12H7zM13.5 6H17v12h-3.5z"/></svg></button>
+					<button id="preview-pause" class="preview-panel-button preview-pause" type="button" aria-label="Pause the song"><svg viewBox="0 0 24 24"><path d="M7 6h3.5v12H7zM13.5 6H17v12h-3.5z"/></svg></button>
 				</div>
 			</div>
 			<header class="site-header">
@@ -88,6 +88,10 @@
 		<script src="assets/js/sound.js"></script>
 		<script src="assets/js/player.js"></script>
 		<script src="assets/js/releases.js"></script>
+		<script src="assets/js/characters.js"></script>
+		<script src="assets/js/latestRelease.js"></script>
 		<script src="assets/js/music.js"></script>
+		<script src="assets/js/project.js"></script>
+		<script src="assets/js/router.js"></script>
 	</body>
 </html>
