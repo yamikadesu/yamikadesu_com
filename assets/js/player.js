@@ -6,7 +6,6 @@ const playerMemoryTime = 15000;
 const previewAudio = new Audio();
 const previewVolume = document.querySelector(".preview-volume");
 const previewSpeaker = document.getElementById("preview-speaker");
-const previewMute = document.getElementById("preview-mute");
 const previewEffects = document.getElementById("preview-effects");
 const previewPause = document.getElementById("preview-pause");
 const playerIcons = {
@@ -15,7 +14,7 @@ const playerIcons = {
 };
 const previewVolumeRange = document.getElementById("preview-volume-range");
 const canChangeVolume = checkVolumeSupport();
-const opensVolumePanel = !window.matchMedia("(hover: hover)").matches;
+const usesVolumeSlider = canChangeVolume && window.matchMedia("(hover: hover)").matches;
 
 let previewButton = null;
 let previewSource = "";
@@ -66,9 +65,7 @@ function updatePreviewVolume() {
 	previewVolumeRange.value = shownLevel;
 	previewVolumeRange.style.setProperty("--value", `${shownLevel}%`);
 	previewSpeaker.querySelector("svg").innerHTML = icon;
-	previewMute.querySelector("svg").innerHTML = icon;
-	previewSpeaker.setAttribute("aria-label", getText(opensVolumePanel ? "volume" : isSilent ? "unmute" : "mute"));
-	previewMute.setAttribute("aria-label", getText(isSilent ? "unmute" : "mute"));
+	previewSpeaker.setAttribute("aria-label", getText(isSilent ? "unmute" : "mute"));
 	previewEffects.classList.toggle("is-off", !areEffectsOn);
 	previewEffects.setAttribute("aria-pressed", areEffectsOn);
 	previewEffects.dataset.tooltip = getText(areEffectsOn ? "effectsOff" : "effectsOn");
@@ -235,21 +232,9 @@ previewVolumeRange.addEventListener("input", () => {
 	updatePreviewVolume();
 });
 
-previewSpeaker.addEventListener("click", () => {
-	if (opensVolumePanel) {
-		previewVolume.classList.toggle("is-open");
-	} else {
-		toggleMasterMute();
-	}
-});
-
-previewMute.addEventListener("click", toggleMasterMute);
+previewSpeaker.addEventListener("click", toggleMasterMute);
 previewEffects.addEventListener("click", toggleEffects);
 previewPause.addEventListener("click", togglePause);
-
-document.addEventListener("click", (event) => {
-	if (!previewVolume.contains(event.target)) previewVolume.classList.remove("is-open");
-});
 
 previewAudio.addEventListener("play", updatePreviewState);
 previewAudio.addEventListener("pause", updatePreviewState);
@@ -261,7 +246,7 @@ window.addEventListener("pageshow", (event) => {
 	if (!event.persisted) return;
 	stopPreview();
 	loadAudioSettings();
-	masterLevel = canChangeVolume ? loadVolume() : 100;
+	masterLevel = usesVolumeSlider ? loadVolume() : 100;
 	updatePreviewVolume();
 	resumePreview();
 });
@@ -271,10 +256,10 @@ document.addEventListener("translate", () => {
 	updatePreviewState();
 });
 
-previewVolume.classList.toggle("no-slider", !canChangeVolume);
+previewVolume.classList.toggle("no-slider", !usesVolumeSlider);
 loadAudioSettings();
-if (!canChangeVolume) previewVolume.querySelector(".preview-volume-slider").remove();
-masterLevel = canChangeVolume ? loadVolume() : 100;
+if (!usesVolumeSlider) previewVolume.querySelector(".preview-volume-slider").remove();
+masterLevel = usesVolumeSlider ? loadVolume() : 100;
 updatePreviewVolume();
 updatePreviewState();
 resumePreview();
