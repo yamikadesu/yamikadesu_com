@@ -1,0 +1,133 @@
+.hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+	align-items: stretch;
+	gap: 4rem;
+	width: 100%;
+	max-width: var(--page-width);
+	margin: 0 auto;
+	padding: 1rem var(--gutter) 0;
+}
+
+.hero-art {
+	position: relative;
+	align-self: center;
+}
+
+.hero-art img {
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	border-radius: 0.5rem;
+}
+
+.hero-art .sparkle-top {
+	--size: 1.6rem;
+	top: -0.9rem;
+	right: -0.9rem;
+}
+
+.hero-art .sparkle-bottom {
+	--size: 1rem;
+	bottom: -0.6rem;
+	left: 1.5rem;
+	background: var(--color-cyan);
+	animation-delay: -1.8s;
+}
+
+.hero-info {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 1.25rem;
+}
+
+.hero-title img {
+	width: 100%;
+	max-width: 30rem;
+}
+
+.hero-info .motto {
+	margin-top: 1.25rem;
+}
+
+.roles {
+	display: flex;
+	align-items: center;
+	font-family: var(--font-display);
+	font-size: clamp(0.85rem, 1.35vw, 1.2rem);
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.roles span + span::before {
+	content: "";
+	display: inline-block;
+	width: 0.7rem;
+	height: 0.7rem;
+	margin: 0 0.8rem;
+	background: var(--color-pink);
+	-webkit-mask: var(--sparkle-mask) center / contain no-repeat;
+	mask: var(--sparkle-mask) center / contain no-repeat;
+	vertical-align: 0.05rem;
+}
+
+.roles span:nth-child(3)::before {
+	background: var(--color-cyan);
+}
+
+.hero-info .buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.9rem;
+}
+
+.hero-hint {
+	margin-top: 1rem;
+	color: var(--color-muted);
+	font-size: 0.85rem;
+}
+
+@media (max-width: 960px), (max-width: 1200px) and (orientation: portrait) {
+	.hero {
+		grid-template-columns: 1fr;
+		gap: 2.5rem;
+		text-align: center;
+	}
+
+	.hero-info {
+		gap: 1.75rem;
+	}
+
+	.hero-art {
+		max-width: 40rem;
+		margin: 0 auto;
+	}
+
+	.hero-title img {
+		max-width: 24rem;
+		margin: 0 auto;
+	}
+
+	.roles,
+	.hero-info .buttons {
+		justify-content: center;
+	}
+}
+
+@media (max-width: 640px) {
+	.hero {
+		padding-top: 1rem;
+	}
+}
+
+@media (max-width: 480px) {
+	.roles {
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+
+	.roles span + span::before {
+		display: none;
+	}
+}
