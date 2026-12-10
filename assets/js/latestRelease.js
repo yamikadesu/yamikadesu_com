@@ -64,7 +64,7 @@ function updateSliderBackground(value) {
 }
 
 function updateSpeakerIcon() {
-	speakerSvg.innerHTML = isMuted ? speakerIcons.muted : speakerIcons.normal;
+	speakerSvg.innerHTML = getSpeakerIcon(isMuted ? 0 : currentVolume);
 }
 
 function manualPause() {

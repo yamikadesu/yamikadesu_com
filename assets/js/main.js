@@ -16,8 +16,9 @@ const socialData = {
 const platformKeys = ["youtube", "spotify", "apple"];
 
 const speakerIcons = {
+	full: `<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>`,
 	normal: `<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03zM3 9v6h4l5 5V4L7 9H3z"/>`,
-	muted: `<path d="M3 9v6h4l5 5V4L7 9H3z"/>`,
+	muted: `<path d="M3 9v6h4l5 5V4L7 9H3zM16.34 8.56l5.6 5.6-1.28 1.28-5.6-5.6zM15.06 14.16l5.6-5.6 1.28 1.28-5.6 5.6z"/>`,
 };
 
 const volumeKey = "yamikadesu-volume";
@@ -61,7 +62,7 @@ const coverNames = [
 const characterNames = ["envy", "gluttony", "greed", "lucero", "lust", "pride", "sloth", "wrath", "lux", "khaos", "yami", "ego"];
 
 const revealStagger = 125;
-const tooltipSelector = ".preview-speaker, .preview-panel-button, .theme-toggle, .language-toggle, .heart-button, .social-icons a, .platform-icons a";
+const tooltipSelector = ".preview-speaker, .preview-panel-button, .theme-toggle, .language-toggle, .social-icons a, .platform-icons a";
 const tooltipDelay = 350;
 const tooltipGap = 8;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -123,6 +124,11 @@ function renderSocialIcons() {
 			list.appendChild(listItem);
 		});
 	});
+}
+
+function getSpeakerIcon(volume) {
+	if (volume <= 0) return speakerIcons.muted;
+	return volume >= 1 ? speakerIcons.full : speakerIcons.normal;
 }
 
 function loadVolume() {

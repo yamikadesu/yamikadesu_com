@@ -2,6 +2,7 @@ const maxCanvasPixels = 8300000;
 const skyMemoryKey = "yamikadesu-sky";
 const interactiveSelector = ".button, .cover, .social-icons a, .platform-links a, .platform-icons a, .site-nav a, .theme-toggle, .back-link, .song-card a, .character-nav a";
 const skyBlockers = "img, h1, h2, h3, p, a, button, blockquote, .cover, .roles, .song-name";
+const skyTextSelector = "h1, h2, h3, p, a, blockquote, .roles";
 
 const skyPalettes = {
 	light: {
@@ -23,6 +24,7 @@ const skyPalettes = {
 const skyField = {
 	padding: 0.25,
 	starGap: 30,
+	textLight: 0.35,
 	edgeGap: 16,
 	starDepth: 0.5,
 	sparkleScale: 2.6,
@@ -41,6 +43,7 @@ const skyRhythm = {
 	minShooting: 11000,
 	maxShooting: 26000,
 	coverCheck: 250,
+	textCheck: 300,
 };
 
 const starTwinkle = {
@@ -106,6 +109,7 @@ let pointerTarget = 0;
 let nextAmbientTime = performance.now() + skyRhythm.firstAmbient;
 let nextShootingTime = 0;
 let nextCoverCheck = 0;
+let nextTextCheck = 0;
 let lastPointerTime = -Infinity;
 let skyAppearStart = performance.now();
 
@@ -196,6 +200,8 @@ function createStar() {
 		restUntil: 0,
 		colorIndex: Math.floor(Math.random() * 5),
 		appearDelay: Math.random() * skyField.crossfadeSpread,
+		textLight: 1,
+		isUnderText: false,
 		isBright,
 		generation: 0,
 	};
@@ -215,6 +221,8 @@ function createDrifter() {
 		depth: randomBetween(0.8, 1),
 		colorIndex: Math.floor(Math.random() * 5),
 		appearDelay: Math.random() * skyField.crossfadeSpread,
+		textLight: 1,
+		isUnderText: false,
 	};
 }
 
@@ -798,7 +806,27 @@ function getStarBoost(star, now) {
 }
 
 function getStarAlpha(star, now, palette, boost) {
-	return Math.min(1, star.alpha * palette.alpha * getStarLight(star, now) + 0.35 * boost) * getAppear(star, now);
+	return Math.min(1, star.alpha * palette.alpha * getStarLight(star, now) + 0.35 * boost) * getAppear(star, now) * star.textLight;
+}
+
+function isUnderText(x, y) {
+	if (x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight) return false;
+	const target = document.elementFromPoint(x, y);
+	return Boolean(target && target.closest(skyTextSelector));
+}
+
+function markTextPoints(now) {
+	if (now < nextTextCheck) return;
+	nextTextCheck = now + skyRhythm.textCheck;
+	stars.forEach((star) => { star.isUnderText = isUnderText(star.x, star.y); });
+	drifters.forEach((drifter) => { drifter.isUnderText = isUnderText(getDrifterX(drifter, now), drifter.y); });
+}
+
+function fadeTextPoints(delta) {
+	stars.concat(drifters).forEach((point) => {
+		const target = point.isUnderText ? skyField.textLight : 1;
+		point.textLight += (target - point.textLight) * Math.min(1, delta * 6);
+	});
 }
 
 function getDrifterX(drifter, now) {
@@ -847,7 +875,7 @@ function drawSky(now) {
 	});
 
 	drifters.forEach((drifter) => {
-		skyContext.globalAlpha = drifter.alpha * palette.alpha * getAppear(drifter, now);
+		skyContext.globalAlpha = drifter.alpha * palette.alpha * getAppear(drifter, now) * drifter.textLight;
 		skyContext.fillStyle = palette.stars[drifter.colorIndex];
 		drawPoint(getDrifterX(drifter, now), drifter.y, drifter.size * skyScale, false);
 	});
@@ -867,6 +895,8 @@ function updateSky(now, lastTime) {
 	retireConstellations(now);
 	constellations.forEach((constellation) => updateConstellation(constellation, now));
 	checkConstellationCover(now);
+	markTextPoints(now);
+	fadeTextPoints(delta);
 	linkConstellationStars();
 	updateTwinkles(now, delta);
 	shootingStars = shootingStars.filter((star) => now - star.start < star.life);

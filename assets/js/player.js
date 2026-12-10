@@ -59,7 +59,7 @@ function getMasterVolume() {
 function updatePreviewVolume() {
 	const isSilent = getMasterVolume() === 0;
 	const shownLevel = isMasterMuted ? 0 : masterLevel;
-	const icon = isSilent ? speakerIcons.muted : speakerIcons.normal;
+	const icon = getSpeakerIcon(getMasterVolume());
 
 	previewAudio.volume = masterLevel / 100;
 	previewAudio.muted = isSilent;
