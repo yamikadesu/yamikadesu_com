@@ -71,7 +71,6 @@ function renderCharacter(character) {
 	portrait.alt = character.name;
 	portrait.dataset.reveal = "fade-in";
 	name.dataset.reveal = "fade-left";
-	quote.dataset.localized = "";
 	quote.dataset.reveal = "fade-left";
 	quote.dataset.delay = "250";
 	songsTitle.dataset.reveal = "fade-left";

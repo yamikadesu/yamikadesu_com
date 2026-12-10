@@ -470,6 +470,48 @@ main,
 	transform: scaleX(1);
 }
 
+:root.is-switching::view-transition-group(*) {
+	animation-duration: 0.6s;
+	animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root.is-switching::view-transition-old(*),
+:root.is-switching::view-transition-new(*) {
+	width: auto;
+	height: auto;
+}
+
+:root.is-switching::view-transition-old(*.language-text) {
+	animation: language-out 0.3s ease-in-out both;
+}
+
+:root.is-switching::view-transition-new(*.language-text) {
+	animation: language-in 0.36s ease-out 0.06s both;
+}
+
+:root.is-switching::view-transition-old(*.language-move),
+:root.is-switching::view-transition-old(root) {
+	animation: none;
+	opacity: 0;
+}
+
+:root.is-switching::view-transition-new(*.language-move),
+:root.is-switching::view-transition-new(root) {
+	animation: none;
+}
+
+@keyframes language-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes language-in {
+	from {
+		opacity: 0;
+	}
+}
+
 .tooltip {
 	position: fixed;
 	top: 0;
