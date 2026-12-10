@@ -332,24 +332,29 @@ main,
 }
 
 .preview-effects svg {
-	width: 1.05rem;
-	height: 1.05rem;
+	width: 1.2rem;
+	height: 1.2rem;
 }
 
-.effects-slash {
+.effects-wave,
+.effects-off {
 	fill: none;
 	stroke: currentColor;
-	stroke-width: 2.2;
+	stroke-width: 1.8;
 	stroke-linecap: round;
-	opacity: 0;
 	transition: opacity 0.3s ease;
+}
+
+.effects-off,
+.preview-effects.is-off .effects-wave {
+	opacity: 0;
 }
 
 .preview-effects.is-off {
 	color: var(--color-muted);
 }
 
-.preview-effects.is-off .effects-slash {
+.preview-effects.is-off .effects-off {
 	opacity: 1;
 }
 

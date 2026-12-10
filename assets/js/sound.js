@@ -2,9 +2,9 @@ const soundSelector = ".button, button.cover, .site-nav a, .theme-toggle, .langu
 const soundNotes = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98];
 
 const soundLevels = {
-	press: 0.015,
-	chime: 0.014,
-	heart: 0.0085,
+	press: 0.095,
+	chime: 0.09,
+	heart: 0.053,
 	duck: 0.7,
 };
 
