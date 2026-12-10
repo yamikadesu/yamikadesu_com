@@ -2,8 +2,9 @@ const languageKey = "yamikadesu-language";
 const languageCodes = ["en", "es"];
 const languageMotion = {
 	duration: 600,
-	fade: 380,
 	margin: 120,
+	named: ".site-nav > a, .site-tools, main h1, main h2, main p, main li, main figure, main .button, main .back-link, .roles span, .link-group-title, .site-footer li",
+	texts: "[data-text], [data-html], [data-date], .character-quote",
 	easing: "cubic-bezier(0.22, 1, 0.36, 1)",
 	selector: ".site-header a, .site-header button, main h1, main h2, main p, main li, main a, main button, main blockquote, main figure, main img, main span, .site-footer p, .site-footer li",
 };
@@ -64,7 +65,7 @@ const textData = {
 		mySocial: "Mis redes",
 		supportMe: "Apóyame",
 		aboutTitle: "Sobre mí · YamikaDesu",
-		aboutIntro: "¡Hola! Soy Yami: me dedico a la producción musical y a la programación desde España, y me encanta crear canciones bonitas.",
+		aboutIntro: "¡Hola! Soy Yami y me dedico a la producción musical y a la programación desde España, y me encanta crear canciones bonitas.",
 		aboutMusic: "Produzco música desde 2020 y exploro distintos géneros para seguir mejorando. Algunos de mis temas más destacados son <a href=\"https://www.youtube.com/watch?v=dbTAHNilLw0\" target=\"_blank\" rel=\"noopener\">Parasites</a>, <a href=\"https://www.youtube.com/watch?v=C6lXttGfy2k\" target=\"_blank\" rel=\"noopener\">Collapsed Palace</a> y <a href=\"https://www.youtube.com/watch?v=zidZRMA4XK4\" target=\"_blank\" rel=\"noopener\">Estrellita Radiante</a>. Mi sueño es crear música que llegue al corazón de la gente y transmita todo tipo de emociones.",
 		aboutAlbum: "También participé en <a href=\"https://en.wikifur.com/wiki/Our_Summer_Dreams_(album)\" target=\"_blank\" rel=\"noopener\">Our Summer Dreams</a>, un álbum colaborativo junto a <a href=\"https://en.wikifur.com/wiki/YonKaGor\" target=\"_blank\" rel=\"noopener\">YonKaGor</a> y otros artistas furry, con mi canción <a href=\"https://www.youtube.com/watch?v=eJ_QEjIQ-0E\" target=\"_blank\" rel=\"noopener\">Driving Into Starlight</a>.",
 		aboutProject: "La mayoría de mis canciones forman parte de <a href=\"yamiproject.html\">Yami's Project</a>, un pequeño universo de personajes donde los pecados capitales chocan con la luz y la oscuridad, con historias contadas a través de la música.",
@@ -167,11 +168,17 @@ function animateLayout(layout) {
 			easing: languageMotion.easing,
 		});
 	});
+}
 
-	document.querySelectorAll("[data-text], [data-html], [data-date], [data-localized]").forEach((element) => {
-		if (!isNearView(element.getBoundingClientRect())) return;
-		element.animate([{ opacity: 0 }, { opacity: 1 }], { duration: languageMotion.fade, easing: "ease-out" });
+function nameMovingElements() {
+	const elements = Array.from(document.querySelectorAll(`${languageMotion.named}, ${languageMotion.texts}`))
+		.filter((element) => isNearView(element.getBoundingClientRect()));
+
+	elements.forEach((element, index) => {
+		element.style.viewTransitionName = `language-${index}`;
+		element.style.viewTransitionClass = element.matches(languageMotion.texts) ? "language-text" : "language-move";
 	});
+	return elements;
 }
 
 function syncLanguage(event) {
@@ -194,15 +201,37 @@ function saveLanguage(language) {
 	}
 }
 
-function toggleLanguage() {
-	const language = document.documentElement.lang === "es" ? "en" : "es";
-	const layout = reducedMotion ? null : measureLayout();
-
+function applyLanguage(language) {
 	saveLanguage(language);
 	document.documentElement.lang = language;
 	translatePage();
 	document.dispatchEvent(new Event("translate"));
-	if (layout) animateLayout(layout);
+}
+
+function toggleLanguage() {
+	const language = document.documentElement.lang === "es" ? "en" : "es";
+
+	if (reducedMotion) {
+		applyLanguage(language);
+		return;
+	}
+
+	if (!document.startViewTransition) {
+		const layout = measureLayout();
+		applyLanguage(language);
+		animateLayout(layout);
+		return;
+	}
+
+	const named = nameMovingElements();
+	document.documentElement.classList.add("is-switching");
+	document.startViewTransition(() => applyLanguage(language)).finished.finally(() => {
+		named.forEach((element) => {
+			element.style.viewTransitionName = "";
+			element.style.viewTransitionClass = "";
+		});
+		document.documentElement.classList.remove("is-switching");
+	});
 }
 
 document.documentElement.lang = getLanguage();
