@@ -13,6 +13,8 @@ const heartData = [
 	{ name: "rose", color: "#fec8fe" },
 ];
 
+const crownIcon = `<svg viewBox="0 -0.5 40 22.5" aria-hidden="true"><path d="M0 22V3.2Q0 1.6 1.5 1.8L11.3 8.1L18.7 0.6Q19.9-0.4 21.1 0.6L28.7 8.1L38.5 1.8Q40 1.6 40 3.2V22Z"/></svg>`;
+
 let heartButton = null;
 let heartImage = null;
 
@@ -57,6 +59,24 @@ function createCoverFrame(cover) {
 	stop.addEventListener("click", stopPreview);
 	frame.append(cover, stop);
 	return frame;
+}
+
+function createCrown() {
+	const crown = createElement("span", "cover-crown");
+	crown.innerHTML = crownIcon;
+	return crown;
+}
+
+function showCrowns() {
+	document.querySelectorAll(".cover-frame").forEach((frame) => {
+		const cover = frame.querySelector(".cover[data-audio]");
+		const item = cover && releaseData.find((entry) => entry.audio === cover.dataset.audio);
+		const crown = frame.querySelector(".cover-crown");
+		const isPerfect = isPerfectSong(item);
+
+		if (isPerfect && !crown) frame.appendChild(createCrown());
+		if (!isPerfect && crown) crown.remove();
+	});
 }
 
 function createPlatformList(item, showNames) {
@@ -179,6 +199,7 @@ function changeHeart() {
 function refreshReleases() {
 	renderLatestRelease();
 	renderDiscography();
+	showCrowns();
 	revealInstantly(document.getElementById("latest-release"));
 	revealInstantly(document.getElementById("discography"));
 }
@@ -195,5 +216,6 @@ function initMusic(signal) {
 	showHeart(loadHeart());
 	renderLatestRelease();
 	renderDiscography();
+	showCrowns();
 	afterLoad(() => warmImages(heartData.map((heart) => `assets/images/hearts/${heart.name}.png`)));
 }

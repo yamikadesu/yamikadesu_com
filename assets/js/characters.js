@@ -9,11 +9,6 @@ const songData = {
 		image: "assets/project/songs/gluttony-theme.jpg",
 		link: "https://www.youtube.com/watch?v=rGPToPRomTA",
 	},
-	greedTheme: {
-		name: "Greed's Theme",
-		image: "assets/project/songs/greed-theme.jpg",
-		link: "https://www.youtube.com/watch?v=Y-KvkWj53p8",
-	},
 	lustTheme: {
 		name: "Lust's Theme",
 		image: "assets/project/songs/lust-theme.jpg",
@@ -135,7 +130,7 @@ const characterData = [
 			en: "There are thousands of stars up there, it's sad that we couldn't visit them all",
 			es: "Hay miles de estrellas ahí arriba, es triste que no pudiéramos visitarlas todas",
 		},
-		songs: [songData.greedTheme],
+		songs: [],
 	},
 	{
 		id: "lucero",
@@ -205,7 +200,7 @@ const characterData = [
 			en: "Life is a book with countless pages. Will I ever discover the page I'm looking for?",
 			es: "La vida es un libro de innumerables páginas. ¿Llegaré a descubrir algún día la página que busco?",
 		},
-		songs: [songData.estrellitaRadiante, songData.nanaDeLosLirios, songData.limitlessSkies],
+		songs: [songData.limitlessSkies],
 	},
 	{
 		id: "khaos",
