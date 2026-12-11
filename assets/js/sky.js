@@ -63,6 +63,21 @@ const skyStreak = {
 	tintLife: 3500,
 	tintAmount: 0.85,
 	tintSpread: 28,
+	linesLife: 280,
+	cometLife: 1100,
+	cometFall: 0.6,
+	boltLife: 300,
+	beamLife: 1000,
+	haloLife: 820,
+	lineRays: 44,
+	reticleLife: 520,
+	sparkLife: 300,
+	sparkRays: 12,
+	washLife: 1400,
+	washCount: 3,
+	washAlpha: 0.16,
+	washCenter: 0.1,
+	washEdge: 0.32,
 };
 
 const starTwinkle = {
@@ -132,6 +147,8 @@ let nextTextCheck = 0;
 let lastPointerTime = -Infinity;
 let skyAppearStart = performance.now();
 let skyWaves = [];
+let skyWash = null;
+let skyShapes = [];
 let skyBeatLevel = 0;
 let isSkyStreak = false;
 
@@ -171,6 +188,16 @@ function getSkyPalette() {
 function hexToRgb(hex) {
 	const value = parseInt(hex.slice(1), 16);
 	return `${(value >> 16) & 255}, ${(value >> 8) & 255}, ${value & 255}`;
+}
+
+function hslToHex(hue, saturation, lightness) {
+	const level = lightness / 100;
+	const amount = (saturation / 100) * Math.min(level, 1 - level);
+	const channel = (offset) => {
+		const step = (((offset + hue / 30) % 12) + 12) % 12;
+		return level - amount * Math.max(-1, Math.min(step - 3, 9 - step, 1));
+	};
+	return `#${[channel(0), channel(8), channel(4)].map((value) => Math.round(value * 255).toString(16).padStart(2, "0")).join("")}`;
 }
 
 function getHue(hex) {
@@ -325,6 +352,11 @@ function followSkyScroll() {
 	if (reducedMotion) return;
 
 	skyWaves.forEach((pulse) => { pulse.y -= scrollDelta; });
+	skyShapes.forEach((shape) => {
+		shape.y -= scrollDelta;
+		shape.from[1] -= scrollDelta;
+		shape.bolts.forEach((bolt) => bolt.forEach((point) => { point[1] -= scrollDelta; }));
+	});
 	stars.forEach((star) => { star.y -= scrollDelta * skyField.starDepth; });
 	stars.forEach(wrapStar);
 	drifters.forEach((drifter) => {
@@ -668,6 +700,8 @@ function fadeSkyLines() {
 	const now = performance.now();
 	constellations.forEach((constellation) => fadeConstellation(constellation, now));
 	skyWaves = [];
+	skyWash = null;
+	skyShapes = [];
 }
 
 function isStillClear(constellation) {
@@ -870,6 +904,235 @@ function getWave(star, now) {
 	return wave;
 }
 
+function getShapeColor() {
+	return getSkyPalette() === skyPalettes.dark ? "#ffffff" : "#1f1b24";
+}
+
+function drawLines(shape, age) {
+	const reach = Math.hypot(Math.max(shape.x, skyWidth - shape.x), Math.max(shape.y, skyHeight - shape.y));
+
+	skyContext.globalAlpha = (1 - age) * 0.85;
+	skyContext.fillStyle = shape.color;
+	skyContext.beginPath();
+	shape.lines.forEach((line) => {
+		const inner = reach * (line.inner + 0.08 * ease(age));
+		skyContext.moveTo(shape.x + Math.cos(line.angle) * inner, shape.y + Math.sin(line.angle) * inner);
+		skyContext.lineTo(shape.x + Math.cos(line.angle - line.width) * reach, shape.y + Math.sin(line.angle - line.width) * reach);
+		skyContext.lineTo(shape.x + Math.cos(line.angle + line.width) * reach, shape.y + Math.sin(line.angle + line.width) * reach);
+		skyContext.closePath();
+	});
+	skyContext.fill();
+}
+
+function drawReticle(shape, age) {
+	const size = 16 * skyScale;
+	const radius = size * (3.4 - 1.4 * ease(age));
+	const turn = shape.spin + age * 1.4;
+
+	skyContext.globalAlpha = 1 - age * age;
+	skyContext.strokeStyle = shape.color;
+	skyContext.fillStyle = shape.color;
+	skyContext.lineWidth = 2 * skyScale;
+	skyContext.beginPath();
+	skyContext.arc(shape.x, shape.y, radius, 0, Math.PI * 2);
+	skyContext.stroke();
+	for (let tick = 0; tick < 8; tick++) {
+		const angle = turn + (tick * Math.PI) / 4;
+		const inner = radius * (tick % 2 ? 0.82 : 0.68);
+		skyContext.beginPath();
+		skyContext.moveTo(shape.x + Math.cos(angle) * inner, shape.y + Math.sin(angle) * inner);
+		skyContext.lineTo(shape.x + Math.cos(angle) * radius * 1.3, shape.y + Math.sin(angle) * radius * 1.3);
+		skyContext.stroke();
+	}
+	skyContext.beginPath();
+	skyContext.arc(shape.x, shape.y, radius * 0.18, 0, Math.PI * 2);
+	skyContext.fill();
+}
+
+function drawSpark(shape, age) {
+	const size = 16 * skyScale;
+
+	skyContext.globalAlpha = 1 - age;
+	skyContext.strokeStyle = shape.color;
+	skyContext.lineWidth = 2.5 * skyScale * (1 - age);
+	shape.rays.forEach((ray) => {
+		const reach = size * ray.length * ease(age);
+		skyContext.beginPath();
+		skyContext.moveTo(shape.x + Math.cos(ray.angle) * reach * 0.35, shape.y + Math.sin(ray.angle) * reach * 0.35);
+		skyContext.lineTo(shape.x + Math.cos(ray.angle) * reach, shape.y + Math.sin(ray.angle) * reach);
+		skyContext.stroke();
+	});
+}
+
+function drawComet(shape, age) {
+	const size = 16 * skyScale;
+	const fall = Math.min(1, age / skyStreak.cometFall);
+	const travel = fall * fall;
+	const x = shape.from[0] + (shape.x - shape.from[0]) * travel;
+	const y = shape.from[1] + (shape.y - shape.from[1]) * travel;
+
+	if (fall < 1) {
+		const length = Math.hypot(shape.x - shape.from[0], shape.y - shape.from[1]) || 1;
+		const directionX = (shape.x - shape.from[0]) / length;
+		const directionY = (shape.y - shape.from[1]) / length;
+		const reach = Math.min(size * 18, length * travel + size * 2);
+		const tailX = x - directionX * reach;
+		const tailY = y - directionY * reach;
+		const half = size * 0.45;
+		const tail = skyContext.createLinearGradient(x, y, tailX, tailY);
+		const glow = skyContext.createRadialGradient(x, y, 0, x, y, size * 2.2);
+
+		tail.addColorStop(0, `rgba(${hexToRgb(shape.color)}, 0.9)`);
+		tail.addColorStop(1, `rgba(${hexToRgb(shape.color)}, 0)`);
+		skyContext.globalAlpha = 1;
+		skyContext.fillStyle = tail;
+		skyContext.beginPath();
+		skyContext.moveTo(x - directionY * half, y + directionX * half);
+		skyContext.lineTo(tailX, tailY);
+		skyContext.lineTo(x + directionY * half, y - directionX * half);
+		skyContext.closePath();
+		skyContext.fill();
+		glow.addColorStop(0, `rgba(${hexToRgb(shape.color)}, 0.55)`);
+		glow.addColorStop(1, `rgba(${hexToRgb(shape.color)}, 0)`);
+		skyContext.fillStyle = glow;
+		skyContext.beginPath();
+		skyContext.arc(x, y, size * 2.2, 0, Math.PI * 2);
+		skyContext.fill();
+		skyContext.fillStyle = shape.color;
+		drawSparkle(x, y, size * 1.4);
+		return;
+	}
+	drawSpark(shape, (age - skyStreak.cometFall) / (1 - skyStreak.cometFall));
+}
+
+function drawBolt(shape, age) {
+	const flicker = age < 0.25 ? 1 : age < 0.4 ? 0.35 : age < 0.55 ? 0.9 : 1 - age;
+
+	skyContext.lineJoin = "round";
+	shape.bolts.forEach((bolt, index) => {
+		[[6, 0.25, shape.glow], [index ? 1.6 : 2.6, 1, shape.color]].forEach(([width, alpha, color]) => {
+			skyContext.globalAlpha = Math.max(0, flicker) * alpha;
+			skyContext.strokeStyle = color;
+			skyContext.lineWidth = width * skyScale;
+			skyContext.beginPath();
+			bolt.forEach(([x, y], point) => (point ? skyContext.lineTo(x, y) : skyContext.moveTo(x, y)));
+			skyContext.stroke();
+		});
+	});
+	skyContext.lineJoin = "miter";
+}
+
+function fillCapsule(x, bottom, radius) {
+	if (bottom <= 0) return;
+	const tip = Math.min(radius, bottom);
+	const end = bottom - tip;
+	skyContext.beginPath();
+	skyContext.moveTo(x - radius, 0);
+	skyContext.lineTo(x - radius, end);
+	skyContext.ellipse(x, end, radius, tip, 0, Math.PI, 0, true);
+	skyContext.lineTo(x + radius, 0);
+	skyContext.closePath();
+	skyContext.fill();
+}
+
+function drawGlow(x, y, radius, color, alpha) {
+	if (radius <= 0 || alpha <= 0) return;
+	const glow = skyContext.createRadialGradient(0, 0, 0, 0, 0, radius);
+	glow.addColorStop(0, `rgba(${hexToRgb(color)}, ${alpha})`);
+	glow.addColorStop(0.35, `rgba(${hexToRgb(color)}, ${alpha * 0.5})`);
+	glow.addColorStop(1, `rgba(${hexToRgb(color)}, 0)`);
+	skyContext.save();
+	skyContext.translate(x, y);
+	skyContext.scale(1, 0.38);
+	skyContext.globalAlpha = 1;
+	skyContext.fillStyle = glow;
+	skyContext.beginPath();
+	skyContext.arc(0, 0, radius, 0, Math.PI * 2);
+	skyContext.fill();
+	skyContext.restore();
+}
+
+function drawBeam(shape, age) {
+	const size = 16 * skyScale;
+	const drop = Math.min(1, age / 0.25);
+	const landed = Math.max(0, (age - 0.25) / 0.75);
+	const bottom = shape.y * drop;
+	const width = size * (0.35 + 3.2 * ease(landed));
+	const fade = 1 - landed;
+	const shine = 1 - Math.pow(landed, 1.6);
+	const base = size * (1.4 + 2.4 * ease(landed));
+	const light = skyContext.createLinearGradient(0, 0, 0, Math.max(1, bottom));
+	const core = getSkyPalette() === skyPalettes.dark ? shape.color : shape.glow;
+
+	light.addColorStop(0, `rgba(${hexToRgb(shape.glow)}, 0)`);
+	light.addColorStop(1, `rgba(${hexToRgb(shape.glow)}, 0.75)`);
+	skyContext.globalAlpha = fade;
+	skyContext.fillStyle = light;
+	fillCapsule(shape.x, bottom, width / 2);
+	skyContext.fillStyle = core;
+	fillCapsule(shape.x, bottom, width / 8);
+	if (drop < 1) {
+		drawGlow(shape.x, bottom, size * 1.8, shape.glow, 0.8);
+		return;
+	}
+	drawGlow(shape.x, shape.y, base * 2.4, shape.glow, 0.6 * shine);
+	drawGlow(shape.x, shape.y, base * 1.6, shape.glow, 0.95 * shine);
+	drawGlow(shape.x, shape.y, base * 0.7, core, 0.9 * shine);
+	[[7, 0.35, shape.glow], [2.4, 0.95, core]].forEach(([line, alpha, color]) => {
+		skyContext.globalAlpha = alpha * shine;
+		skyContext.strokeStyle = color;
+		skyContext.lineWidth = line * skyScale;
+		skyContext.beginPath();
+		skyContext.ellipse(shape.x, shape.y, base * 1.6, base * 0.6, 0, 0, Math.PI * 2);
+		skyContext.stroke();
+	});
+}
+
+function drawHalo(shape, age) {
+	const size = 16 * skyScale;
+	const fall = Math.min(1, age / 0.45);
+	const spread = Math.max(0, (age - 0.45) / 0.55);
+	const y = shape.y - (1 - ease(fall)) * shape.height;
+	const width = size * 2.6 * (1 + 3 * ease(spread));
+
+	if (fall === 1) drawGlow(shape.x, shape.y, width * 1.2, shape.glow, 0.6 * (1 - spread));
+	[[7, 0.25, shape.glow], [2.6, 1, shape.color]].forEach(([line, alpha, color]) => {
+		skyContext.globalAlpha = (spread ? 1 - spread : Math.min(1, fall * 1.5)) * alpha;
+		skyContext.strokeStyle = color;
+		skyContext.lineWidth = line * skyScale;
+		skyContext.beginPath();
+		skyContext.ellipse(shape.x, y, width, width * 0.28, 0, 0, Math.PI * 2);
+		skyContext.stroke();
+	});
+}
+
+function makeBolt(x, y, top, spread) {
+	const points = [];
+	const steps = 12;
+	for (let step = 0; step <= steps; step++) {
+		const share = step / steps;
+		const sway = step === steps ? 0 : randomBetween(-spread, spread) * (1 - share * 0.8);
+		points.push([x + sway, top + (y - top) * share]);
+	}
+	return points;
+}
+
+function drawShapes(now) {
+	skyShapes = skyShapes.filter((shape) => now - shape.start < shape.life);
+	skyShapes.forEach((shape) => {
+		const age = (now - shape.start) / shape.life;
+		if (age < 0) return;
+		if (shape.type === "lines") drawLines(shape, age);
+		if (shape.type === "comet") drawComet(shape, age);
+		if (shape.type === "bolt") drawBolt(shape, age);
+		if (shape.type === "beam") drawBeam(shape, age);
+		if (shape.type === "halo") drawHalo(shape, age);
+		if (shape.type === "reticle") drawReticle(shape, age);
+		if (shape.type === "spark") drawSpark(shape, age);
+	});
+	skyContext.globalAlpha = 1;
+}
+
 function getTintAmount(star, now) {
 	if (!star.tint) return 0;
 	const age = (now - star.tintStart) / skyStreak.tintLife;
@@ -880,12 +1143,38 @@ function getTintAmount(star, now) {
 	return (age < 0.12 ? age / 0.12 : 1 - (age - 0.12) / 0.88) * skyStreak.tintAmount;
 }
 
+function drawWash(now) {
+	if (!skyWash || now < skyWash.start) return;
+	const age = (now - skyWash.start) / skyStreak.washLife;
+	if (age >= 1) {
+		skyWash = null;
+		return;
+	}
+	skyContext.globalAlpha = skyStreak.washAlpha * Math.pow(1 - age, 1.5);
+	skyContext.fillStyle = skyWash.color;
+	skyContext.fillRect(0, 0, skyWidth, skyHeight);
+	skyContext.globalAlpha = 1;
+}
+
 function drawWaves(now) {
+	const washes = skyWaves.filter((pulse) => pulse.wash && now >= pulse.start).slice(-skyStreak.washCount);
+
 	skyWaves.forEach((pulse) => {
 		const age = (now - pulse.start) / pulse.life;
 		if (age < 0 || age >= 1) return;
 		const radius = pulse.range * (1 - (1 - age) * (1 - age));
 		const fade = (1 - age) * (1 - age) * pulse.strength;
+
+		if (washes.includes(pulse) && radius > 1) {
+			const inside = skyContext.createRadialGradient(pulse.x, pulse.y, 0, pulse.x, pulse.y, radius);
+			inside.addColorStop(0, `rgba(${hexToRgb(pulse.color)}, ${skyStreak.washCenter})`);
+			inside.addColorStop(1, `rgba(${hexToRgb(pulse.color)}, ${skyStreak.washEdge})`);
+			skyContext.globalAlpha = Math.min(1, fade * 1.6);
+			skyContext.fillStyle = inside;
+			skyContext.beginPath();
+			skyContext.arc(pulse.x, pulse.y, radius, 0, Math.PI * 2);
+			skyContext.fill();
+		}
 
 		skyContext.strokeStyle = pulse.color;
 		skyContext.beginPath();
@@ -962,6 +1251,7 @@ function drawSky(now) {
 	const palette = getSkyPalette();
 	skyContext.clearRect(0, 0, skyWidth, skyHeight);
 
+	drawWash(now);
 	drawCarriedSky(now, palette);
 	drawWaves(now);
 	stars.forEach((star) => { star.wave = getWave(star, now); });
@@ -984,6 +1274,8 @@ function drawSky(now) {
 		skyContext.fillStyle = star.tint;
 		drawPoint(star.x + star.wave.x, star.y + star.wave.y, size, star.isBright);
 	});
+
+	drawShapes(now);
 
 	drifters.forEach((drifter) => {
 		skyContext.globalAlpha = drifter.alpha * palette.alpha * getAppear(drifter, now) * drifter.textLight;
@@ -1043,10 +1335,31 @@ function setSkyBeat(level) {
 	skyBeatLevel = reducedMotion ? 0 : level;
 }
 
-function pulseSky(x, y, strength, range, color, delay = 0, tintHue = null) {
+function pulseSky(x, y, strength, range, color, delay = 0, tintHue = null, wash = "") {
 	if (reducedMotion || !isSkyActive()) return;
 	const life = skyStreak.waveTime + range * skyStreak.waveTimeScale;
-	skyWaves.push({ x, y, strength, range, color, life, tintHue, start: performance.now() + delay });
+	const start = performance.now() + delay;
+	skyWaves.push({ x, y, strength, range, color, life, tintHue, wash: Boolean(wash), start });
+	if (wash === "screen" && !delay) skyWash = { color, start };
+}
+
+function addSkyShape(type, x, y, color = getShapeColor(), delay = 0, glow = color) {
+	if (reducedMotion || !isSkyActive()) return;
+	const lives = { lines: skyStreak.linesLife, reticle: skyStreak.reticleLife, spark: skyStreak.sparkLife, comet: skyStreak.cometLife, bolt: skyStreak.boltLife, beam: skyStreak.beamLife, halo: skyStreak.haloLife };
+	const side = Math.random() < 0.5 ? -1 : 1;
+	const from = [x + side * Math.min(skyWidth * 0.35, 30 * 16 * skyScale), Math.min(y - 8 * 16 * skyScale, y * 0.15)];
+	const main = makeBolt(x, y, -20, 3 * 16 * skyScale);
+	const branch = main.slice(3, 7).map(([pointX, pointY], index) => [pointX + side * index * randomBetween(10, 22) * skyScale, pointY + index * 6 * skyScale]);
+	const rays = Array.from({ length: skyStreak.sparkRays }, (item, index) => ({
+		angle: (index / skyStreak.sparkRays) * Math.PI * 2 + randomBetween(-0.2, 0.2),
+		length: randomBetween(2, 5),
+	}));
+	const lines = Array.from({ length: skyStreak.lineRays }, (item, index) => ({
+		angle: (index / skyStreak.lineRays) * Math.PI * 2 + randomBetween(-0.06, 0.06),
+		width: randomBetween(0.004, 0.018),
+		inner: randomBetween(0.22, 0.5),
+	}));
+	skyShapes.push({ type, x, y, color, glow, rays, lines, from, bolts: [main, branch], height: Math.max(0, Math.min(y, 10 * 16 * skyScale)), life: lives[type], spin: randomBetween(-0.4, 0.4), start: performance.now() + delay });
 }
 
 function launchShootingStar(isRainbow) {
