@@ -249,6 +249,7 @@ function initMusic(signal) {
 	heartButton.addEventListener("click", changeHeart);
 	initRhythm(signal);
 	initHeartJump(signal);
+	if (isMusicPlaying()) callHeart();
 	window.addEventListener("pageshow", (event) => {
 		if (event.persisted) refreshReleases();
 	}, { signal });

@@ -87,6 +87,7 @@ const rhythmPerfectStart = 1.5;
 
 let rhythmBox = null;
 let isFlashNoticed = false;
+let isHeartCalled = false;
 let rhythmBar = null;
 let rhythmScore = null;
 let rhythmRecord = null;
@@ -706,6 +707,24 @@ function endRhythm() {
 
 function allowFlashNotice() {
 	isFlashNoticed = false;
+	isHeartCalled = false;
+	stopHeartCall();
+}
+
+function callHeart() {
+	const song = getPlayingSong();
+	if (isHeartCalled || !song || isRhythmActive || rhythmCount > 0 || !heartButton || !heartButton.isConnected) return;
+	isHeartCalled = true;
+	const time = ((song.bpm >= 120 ? 4 : 2) * 60) / song.bpm;
+	const phase = (((previewAudio.currentTime - (song.beatOffset || 0)) % time) + time) % time;
+	const divider = heartButton.parentElement;
+	divider.style.setProperty("--call-time", `${time.toFixed(3)}s`);
+	divider.style.setProperty("--call-delay", `${(-phase).toFixed(3)}s`);
+	divider.classList.add("is-calling");
+}
+
+function stopHeartCall() {
+	if (heartButton && heartButton.isConnected) heartButton.parentElement.classList.remove("is-calling");
 }
 
 function showFlashNotice() {
@@ -837,6 +856,8 @@ function finishRhythm() {
 function tapRhythm(now) {
 	const song = getPlayingSong();
 	if (!song) return;
+	isHeartCalled = true;
+	stopHeartCall();
 	if (!(now <= performance.now()) || performance.now() - now > 1000) now = performance.now();
 
 	startSound();
@@ -934,6 +955,9 @@ function initRhythm(signal) {
 }
 
 previewAudio.addEventListener("loadstart", allowFlashNotice);
+previewAudio.addEventListener("playing", callHeart);
+previewAudio.addEventListener("pause", stopHeartCall);
+previewAudio.addEventListener("ended", stopHeartCall);
 previewAudio.addEventListener("seeked", () => {
 	if (previewAudio.currentTime < 0.5) allowFlashNotice();
 });

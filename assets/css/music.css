@@ -91,6 +91,27 @@
 	}
 }
 
+.divider.is-calling img {
+	animation: heart-call var(--call-time, 1.2s) ease-in-out var(--call-delay, 0s) infinite;
+}
+
+@keyframes heart-call {
+	0%,
+	45%,
+	100% {
+		transform: scale(1);
+		filter: drop-shadow(0 0 0.15rem color-mix(in srgb, var(--heart-color) 35%, transparent));
+	}
+	14% {
+		transform: scale(1.24);
+		filter: drop-shadow(0 0 0.9rem var(--heart-color)) brightness(1.08);
+	}
+	28% {
+		transform: scale(1.1);
+		filter: drop-shadow(0 0 0.5rem color-mix(in srgb, var(--heart-color) 70%, transparent));
+	}
+}
+
 .rhythm {
 	position: absolute;
 	inset: 0;
@@ -4405,6 +4426,11 @@ button.cover {
 
 	.lyrics .lyrics-line.is-leaving {
 		transform: none;
+	}
+
+	.divider.is-calling img {
+		animation: none;
+		filter: drop-shadow(0 0 0.6rem var(--heart-color));
 	}
 
 	.divider img,

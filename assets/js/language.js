@@ -95,7 +95,7 @@ const textData = {
 		songs: "Canciones",
 		changeHeart: "Cambiar el color del corazón",
 		heartJump: "Volver al corazón",
-		flashWarning: "Aviso de fotosensibilidad: se vienen destellos de luz",
+		flashWarning: "Aviso de fotosensibilidad: incluye luces parpadeantes",
 		months: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
 	},
 };
