@@ -15,8 +15,12 @@ const heartData = [
 
 const crownIcon = `<svg viewBox="0 -0.5 40 22.5" aria-hidden="true"><path d="M0 22V3.2Q0 1.6 1.5 1.8L11.3 8.1L18.7 0.6Q19.9-0.4 21.1 0.6L28.7 8.1L38.5 1.8Q40 1.6 40 3.2V22Z"/></svg>`;
 
+const heartJumpIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5 5 12.5l1.6 1.6 4.3-4.3V19h2.2V9.8l4.3 4.3 1.6-1.6z"/></svg>`;
+
 let heartButton = null;
 let heartImage = null;
+let heartJump = null;
+let heartJumpFrame = 0;
 
 const releaseData = timelineData.concat(musicOnlyData).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
 const releasedData = releaseData.filter((item) => Date.parse(item.date) <= Date.now());
@@ -188,12 +192,47 @@ function getHeartColor(step) {
 }
 
 function changeHeart() {
-	const index = (getHeartIndex() + 1) % heartData.length;
-	showHeart(index);
-	saveHeart(index);
+	if (!isMusicPlaying() && !isWarming) {
+		const index = (getHeartIndex() + 1) % heartData.length;
+		showHeart(index);
+		saveHeart(index);
+	}
 	heartButton.classList.remove("is-popping");
 	void heartButton.offsetWidth;
 	heartButton.classList.add("is-popping");
+}
+
+function followHeartJump() {
+	heartJumpFrame = 0;
+	if (!heartJump || !heartButton) return;
+	const heart = heartButton.getBoundingClientRect();
+	heartJump.classList.toggle("is-shown", heart.top + heart.height / 2 < window.innerHeight * 0.22);
+}
+
+function askHeartJump() {
+	if (!heartJumpFrame) heartJumpFrame = requestAnimationFrame(followHeartJump);
+}
+
+function jumpToHeart() {
+	heartButton.scrollIntoView({ block: "center", behavior: reducedMotion ? "instant" : "smooth" });
+}
+
+function initHeartJump(signal) {
+	heartJump = createElement("button", "heart-jump");
+	heartJump.type = "button";
+	heartJump.dataset.label = "heartJump";
+	heartJump.setAttribute("aria-label", getText("heartJump"));
+	heartJump.innerHTML = heartJumpIcon;
+	heartJump.addEventListener("click", jumpToHeart);
+	heartButton.closest("main").appendChild(heartJump);
+	window.addEventListener("scroll", askHeartJump, { passive: true, signal });
+	window.addEventListener("resize", askHeartJump, { signal });
+	signal.addEventListener("abort", () => {
+		cancelAnimationFrame(heartJumpFrame);
+		heartJumpFrame = 0;
+		heartJump = null;
+	});
+	askHeartJump();
 }
 
 function refreshReleases() {
@@ -209,6 +248,7 @@ function initMusic(signal) {
 	heartImage = heartButton.querySelector("img");
 	heartButton.addEventListener("click", changeHeart);
 	initRhythm(signal);
+	initHeartJump(signal);
 	window.addEventListener("pageshow", (event) => {
 		if (event.persisted) refreshReleases();
 	}, { signal });

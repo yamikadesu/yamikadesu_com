@@ -86,6 +86,7 @@ const rhythmPerfectGap = 2;
 const rhythmPerfectStart = 1.5;
 
 let rhythmBox = null;
+let isFlashNoticed = false;
 let rhythmBar = null;
 let rhythmScore = null;
 let rhythmRecord = null;
@@ -285,10 +286,16 @@ function isChorus(time) {
 }
 
 function isFinalHit(time) {
-	return isRhythmActive && !hasFinished && Boolean(rhythmSong.finalHit) && Math.abs(time - rhythmSong.finalHit) <= rhythmTiming.finalMargin;
+	if (!isRhythmActive || hasFinished || !rhythmSong.finalHit) return false;
+	return Math.abs(getBeat(time) - Math.round(getBeat(rhythmSong.finalHit))) * getPeriod(time) <= rhythmTiming.finalMargin;
 }
 
 function getRainbow() {
+	if (hasSongPalette()) {
+		const palette = getPalette();
+		const second = palette.second || palette.accent;
+		return [palette.accent, second, getHeartColor(0), `color-mix(in srgb, ${palette.accent} 60%, #ffffff)`, `color-mix(in srgb, ${second} 60%, #ffffff)`];
+	}
 	return heartData.filter((item) => item.color).map((item) => item.color);
 }
 
@@ -328,7 +335,18 @@ function getShades() {
 	return rhythmShades[document.documentElement.dataset.theme === "dark" ? "dark" : "light"];
 }
 
+function hasSongPalette() {
+	return typeof getPalette().accent === "string";
+}
+
 function buildPalette() {
+	if (hasSongPalette()) {
+		const palette = getPalette();
+		const hues = [palette.accent, palette.second || palette.accent, getHeartColor(0)].map(getHue);
+		rhythmPalette = isSongCalm() ? hues : [...hues, hues[0] + 28, hues[1] - 28];
+		rhythmHarmony++;
+		return;
+	}
 	const hue = getHue(getHeartColor(0));
 	const offsets = rhythmHarmonies[rhythmHarmony % rhythmHarmonies.length];
 	rhythmPalette = offsets.map((offset) => hue + offset);
@@ -347,6 +365,8 @@ function getPaletteColor(index) {
 }
 
 function getGradeColor() {
+	const palette = getPalette();
+	if (stageMode && typeof palette.accent === "string") return rhythmGradeIndex % 2 && palette.second ? palette.second : palette.accent;
 	if (isChorusNow && rhythmPalette.length) {
 		const shades = getShades();
 		return hslToHex(rhythmPalette[rhythmGradeIndex % rhythmPalette.length], 100, shades.gradeLightness);
@@ -406,6 +426,11 @@ function canFlash() {
 
 function flashImpact() {
 	if (!canFlash()) return;
+	if (stageMode) {
+		burstShapes(["lines", "bolt"]);
+		shakeScreen();
+		return;
+	}
 	const impact = createElement("div", "rhythm-impact");
 	const main = document.querySelector("main");
 
@@ -420,7 +445,7 @@ function flashImpact() {
 }
 
 function sweepInvert() {
-	if (!canFlash()) return;
+	if (!canFlash() || stageMode) return;
 	const sweep = createElement("div", "rhythm-sweep");
 	const back = createElement("div", "rhythm-sweep is-back");
 
@@ -458,7 +483,7 @@ function followPhrase(beat) {
 		return;
 	}
 
-	if (isChorusNow) {
+	if (isChorusNow && !stageMode) {
 		if (!rhythmGrade) {
 			startGrade();
 			flashImpact();
@@ -493,12 +518,13 @@ function showRecordState() {
 	divider.classList.toggle("is-aura", isAura());
 	divider.classList.toggle("is-record", isHype());
 	setSkyStreak(isStreak());
-	if (!isCrazy()) {
-		stopGrade();
+	if (!isCrazy() || isSongCalm()) {
+		if (!isGradeHeld()) stopGrade();
 		rhythmCrazyBeat = null;
 	}
 	if (!isStreak()) setSkyBeat(0);
 	if (!isAura()) divider.style.removeProperty("--beat");
+	followStage();
 }
 
 function getHeartCenter() {
@@ -517,7 +543,7 @@ function getChorusNear(time) {
 }
 
 function getWash() {
-	if (!isWash()) return "";
+	if (!isWash() || stageMode) return "";
 	return isChorusNow ? "screen" : "inside";
 }
 
@@ -532,8 +558,8 @@ function pulseHeart() {
 	const near = isWash() ? getChorusNear(getSongTime(performance.now())) : 0;
 	const range = isFull ? getScreenReach(center) : size + (getScreenReach(center) - size) * near;
 	const strength = isFull ? 1 : isAura() ? rhythmWaves.strength + growth * 0.3 : rhythmWaves.guideStrength;
-	const color = isChorusNow ? getPaletteColor(rhythmCount) : getHeartColor(1);
-	const tintHue = isFull ? getHue(color) : null;
+	const color = isStageCalm() ? getStageAccent() : isChorusNow ? getPaletteColor(rhythmCount) : getHeartColor(1);
+	const tintHue = isFull && !stageMode ? getHue(color) : null;
 
 	for (let index = 0; index < waves; index++) {
 		pulseSky(center.x, center.y, strength, range, color, index * rhythmWaves.delay, tintHue, getWash());
@@ -544,8 +570,8 @@ function pulseChorus(beat) {
 	if (reducedMotion) return;
 
 	const center = getHeartCenter();
-	const color = getPaletteColor(beat);
-	pulseSky(center.x, center.y, rhythmWaves.chorusStrength, rhythmWaves.chorusRange * 16 * skyScale, color, 0, getHue(color), getWash());
+	const color = isStageCalm() ? getStageAccent() : getPaletteColor(beat);
+	pulseSky(center.x, center.y, rhythmWaves.chorusStrength, rhythmWaves.chorusRange * 16 * skyScale, color, 0, stageMode ? null : getHue(color), getWash());
 }
 
 function pulseRainbow() {
@@ -554,7 +580,7 @@ function pulseRainbow() {
 	const center = getHeartCenter();
 	getRainbow().forEach((color, index) => pulseSky(center.x, center.y, 1, getScreenReach(center), color, index * rhythmWaves.finaleDelay));
 	for (let index = 0; index < rhythmParticles.finaleStars; index++) {
-		setTimeout(() => launchShootingStar(true), index * rhythmTiming.finaleStars);
+		setTimeout(() => launchShootingStar(!hasSongPalette()), index * rhythmTiming.finaleStars);
 	}
 }
 
@@ -565,8 +591,8 @@ function dropRhythm() {
 
 	burstShapes(["bolt", "halo"]);
 	burstRhythm(rhythmParticles.burst);
-	pulseSky(center.x, center.y, 1, getScreenReach(center), color, 0, getHue(color), "screen");
-	if (isCrazy()) flashImpact();
+	pulseSky(center.x, center.y, 1, getScreenReach(center), color, 0, stageMode ? null : getHue(color), stageMode ? "" : "screen");
+	if (isCrazy() && !isSongCalm()) flashImpact();
 }
 
 function followDrops(time) {
@@ -614,9 +640,9 @@ function followBeat(beat, time) {
 	if (isBassNow && whole % (getSegment(time).bpm > rhythmWaves.bassFast ? 2 : 1) === 0) pulseBass();
 	if (isChorusNow && whole !== rhythmChorusBeat && (whole - rhythmChorusBeat) % rhythmLevels.phrase === 0) buildPalette();
 	if (isChorusNow && !hasFinished) pulseChorus(whole);
-	if (isCrazy() && !hasFinished) followPhrase(whole);
+	if (isCrazy() && !hasFinished && !isSongCalm()) followPhrase(whole);
 	if (!isStreak() || whole % rhythmLevels.shooting !== 0) return;
-	launchShootingStar(rhythmCount >= rhythmLevels.rainbow && whole % rhythmLevels.rainbowEvery === 0);
+	launchShootingStar(!hasSongPalette() && rhythmCount >= rhythmLevels.rainbow && whole % rhythmLevels.rainbowEvery === 0);
 }
 
 function burstRhythm(amount, colors = null) {
@@ -638,6 +664,7 @@ function burstRhythm(amount, colors = null) {
 }
 
 function resetRhythm() {
+	hideLyrics();
 	cancelAnimationFrame(rhythmFrame);
 	clearTimeout(rhythmHold);
 	rhythmFrame = 0;
@@ -664,6 +691,7 @@ function endRhythm() {
 	clearTimeout(rhythmHold);
 	rhythmFrame = 0;
 	isRhythmActive = false;
+	hideLyrics();
 	rhythmLastBeat = null;
 	isResuming = false;
 	isBassNow = false;
@@ -676,6 +704,27 @@ function endRhythm() {
 	}, hold);
 }
 
+function allowFlashNotice() {
+	isFlashNoticed = false;
+}
+
+function showFlashNotice() {
+	if (isFlashNoticed) return;
+	isFlashNoticed = true;
+	document.querySelectorAll(".flash-notice").forEach((old) => old.remove());
+	const notice = createElement("p", "flash-notice", getText("flashWarning"));
+	notice.style.setProperty("--notice-glow", getHeartColor(0));
+	notice.dataset.text = "flashWarning";
+	notice.setAttribute("role", "status");
+	notice.addEventListener("animationend", (event) => {
+		if (event.animationName === "flash-notice") notice.remove();
+	});
+	const header = document.querySelector(".site-header");
+	const bottom = header ? header.getBoundingClientRect().bottom : 0;
+	if (bottom > 0) notice.style.top = `${Math.round(bottom + 8)}px`;
+	document.body.appendChild(notice);
+}
+
 function startRhythm() {
 	isRhythmActive = true;
 	setNumber(rhythmScore, rhythmCount);
@@ -685,6 +734,20 @@ function startRhythm() {
 	pulseHeart();
 	burstRhythm(rhythmParticles.burst);
 	playRhythmStart();
+}
+
+function isRhythmGrace(time) {
+	const song = rhythmSong;
+	if (!song || !song.tempoChanges) return false;
+	return song.tempoChanges.some((change) => {
+		if ((song.transitions || []).some((zone) => change.start >= zone.start && change.start <= zone.end)) return false;
+		const beat = 60 / change.bpm;
+		return time >= change.start - beat && time <= change.start + beat * 3;
+	});
+}
+
+function forgiveRhythm() {
+	isResuming = rhythmCount > 0;
 }
 
 function missRhythm() {
@@ -714,10 +777,11 @@ function countHit() {
 }
 
 function hitRhythm(beat) {
-	const isNext = rhythmLastBeat === null ? isResuming : beat > rhythmLastBeat && beat - rhythmLastBeat <= rhythmTiming.maxGap;
+	const isNext = rhythmLastBeat === null ? isResuming : beat > rhythmLastBeat && (beat - rhythmLastBeat <= rhythmTiming.maxGap || isResuming);
 	rhythmCount = isNext ? rhythmCount + 1 : 1;
 	rhythmLastBeat = beat;
 	isResuming = false;
+	if (rhythmCount >= rhythmGoal) showFlashNotice();
 	if (!isRhythmActive && rhythmCount < rhythmGoal) {
 		pulseHeart();
 		return;
@@ -732,14 +796,16 @@ function hitRhythm(beat) {
 		return;
 	}
 
+	hitCue(rhythmLastTap);
+
 	setNumber(rhythmScore, rhythmCount, isMilestone ? "big" : "up");
 	if (isRecord) setNumber(rhythmRecord, rhythmBest, isNewRecord ? "big" : "up");
 	showRecordState();
-	burstRhythm(isHype() ? rhythmParticles.record : isMilestone ? rhythmParticles.burst : rhythmParticles.hit, isChorusNow ? getPaletteColors() : null);
+	burstRhythm(isHype() ? rhythmParticles.record : isMilestone ? rhythmParticles.burst : rhythmParticles.hit, isStageCalm() ? [getStageAccent(), getHeartColor(0)] : isChorusNow ? getPaletteColors() : null);
 	pulseHeart();
 	if (isMilestone && isWash()) burstShapes(["beam"]);
 	if (isChorusNow && isWash() && !isCrazy() && rhythmCount % 4 === 0) burstShapes(["comet"]);
-	if (isCrazy()) followCrazy();
+	if (isCrazy() && !isSongCalm()) followCrazy();
 	if (isMilestone) {
 		playRhythmMilestone();
 	} else {
@@ -774,6 +840,7 @@ function tapRhythm(now) {
 	if (!(now <= performance.now()) || performance.now() - now > 1000) now = performance.now();
 
 	startSound();
+	loadLyrics(song);
 	if (song !== rhythmSong || rhythmBox.classList.contains("is-ending")) {
 		resetRhythm();
 		rhythmSong = song;
@@ -790,8 +857,11 @@ function tapRhythm(now) {
 	if (isFinalHit(time)) {
 		finishRhythm();
 	} else if (!hasFinished) {
-		if (Math.abs(beat - nearest) * getPeriod(time) <= getMargin(time) && nearest !== rhythmLastBeat) {
+		const isGrace = isRhythmGrace(time);
+		if (Math.abs(beat - nearest) * getPeriod(time) <= getMargin(time) && nearest !== rhythmLastBeat && !(isGrace && rhythmLastBeat !== null && nearest < rhythmLastBeat)) {
 			hitRhythm(nearest);
+		} else if (isGrace) {
+			forgiveRhythm();
 		} else {
 			missRhythm();
 		}
@@ -823,11 +893,18 @@ function updateRhythm(now) {
 		endRhythm();
 		return;
 	}
-	if (rhythmLastBeat !== null && (beat - rhythmLastBeat - rhythmTiming.maxGap) * getPeriod(time) > getMargin(time) + rhythmTiming.grace) missRhythm();
+	if (rhythmLastBeat !== null && (beat - rhythmLastBeat - rhythmTiming.maxGap) * getPeriod(time) > getMargin(time) + rhythmTiming.grace) {
+		if (isRhythmGrace(time)) {
+			forgiveRhythm();
+		} else {
+			missRhythm();
+		}
+	}
 	if (!isRhythmActive && rhythmLastBeat === null) return;
 	if (isRhythmActive) {
 		moveBar(beat);
 		followBeat(beat, time);
+		followLyrics(time);
 	}
 	rhythmFrame = requestAnimationFrame(updateRhythm);
 }
@@ -845,6 +922,7 @@ function initRhythm(signal) {
 	track.appendChild(rhythmBar);
 	rhythmBox.append(track, rhythmScore, rhythmRecord);
 	heartButton.parentElement.appendChild(rhythmBox);
+	initLyrics(signal);
 
 	heartButton.addEventListener("pointerdown", (event) => {
 		if (event.button === 0) tapRhythm(event.timeStamp);
@@ -854,3 +932,8 @@ function initRhythm(signal) {
 	}, { signal });
 	signal.addEventListener("abort", resetRhythm);
 }
+
+previewAudio.addEventListener("loadstart", allowFlashNotice);
+previewAudio.addEventListener("seeked", () => {
+	if (previewAudio.currentTime < 0.5) allowFlashNotice();
+});

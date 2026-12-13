@@ -8,6 +8,8 @@ const previewVolume = document.querySelector(".preview-volume");
 const previewSpeaker = document.getElementById("preview-speaker");
 const previewEffects = document.getElementById("preview-effects");
 const previewPause = document.getElementById("preview-pause");
+const previewRestart = document.getElementById("preview-restart");
+const previewSilence = 1000;
 const playerIcons = {
 	play: `<path d="M8 5.5v13l10.5-6.5z"/>`,
 	pause: `<path d="M7 6h3.5v12H7zM13.5 6H17v12h-3.5z"/>`,
@@ -18,6 +20,8 @@ const usesVolumeSlider = canChangeVolume && window.matchMedia("(hover: hover)").
 
 let previewSource = "";
 let previewRequest = 0;
+let previewWarmup = 0;
+let isWarming = false;
 let pendingSeek = null;
 let pendingResume = null;
 let isMasterMuted = false;
@@ -97,6 +101,43 @@ function setPreviewState(button, isPlaying) {
 	badge.appendChild(createIcon(isPlaying ? "media-pause" : "media-play"));
 }
 
+function stopWarmup() {
+	clearTimeout(previewWarmup);
+	isWarming = false;
+	previewAudio.muted = getMasterVolume() === 0;
+}
+
+function playAfterSilence(request, onBlocked, isUnlocked) {
+	stopWarmup();
+	isWarming = true;
+	const start = () => {
+		previewWarmup = setTimeout(() => {
+			if (request !== previewRequest) return;
+			stopWarmup();
+			previewAudio.play().catch(() => {
+				if (request === previewRequest) onBlocked();
+			});
+			updatePreviewState();
+		}, previewSilence);
+	};
+	updatePreviewState();
+	if (isUnlocked) {
+		start();
+		return;
+	}
+	previewAudio.muted = true;
+	previewAudio.play().then(() => {
+		if (request !== previewRequest) return;
+		previewAudio.pause();
+		previewAudio.currentTime = 0;
+		previewAudio.muted = getMasterVolume() === 0;
+		start();
+	}).catch(() => {
+		stopWarmup();
+		if (request === previewRequest) onBlocked();
+	});
+}
+
 function clearPending() {
 	if (pendingSeek) previewAudio.removeEventListener("loadedmetadata", pendingSeek);
 	if (pendingResume) {
@@ -109,7 +150,7 @@ function clearPending() {
 
 function updatePreviewState() {
 	const hasSong = Boolean(previewSource);
-	const isPaused = previewAudio.paused;
+	const isPaused = previewAudio.paused && !isWarming;
 
 	previewVolume.classList.toggle("is-playing", hasSong);
 	previewVolume.classList.toggle("is-paused", hasSong && isPaused);
@@ -120,25 +161,52 @@ function updatePreviewState() {
 
 function stopPreview() {
 	clearPending();
+	stopWarmup();
 	previewRequest++;
 	previewAudio.pause();
 	previewSource = "";
 	updatePreviewState();
 }
 
-function playPreview(source, onBlocked = stopPreview) {
+function playPreview(source, onBlocked = stopPreview, hasSilence = true) {
 	const request = ++previewRequest;
 	previewAudio.src = source;
 	previewSource = source;
+	if (hasSilence) {
+		playAfterSilence(request, onBlocked, false);
+		return;
+	}
 	previewAudio.play().catch(() => {
 		if (request === previewRequest) onBlocked();
 	});
 	updatePreviewState();
 }
 
+function restartPreview() {
+	if (!previewSource) return;
+	const isPlaying = !previewAudio.paused || isWarming;
+	const request = ++previewRequest;
+	stopWarmup();
+	previewAudio.pause();
+	previewAudio.currentTime = 0;
+	if (isPlaying) {
+		playAfterSilence(request, stopPreview, true);
+	} else {
+		updatePreviewState();
+	}
+}
+
 function togglePause() {
 	if (!previewSource) return;
-	if (previewAudio.paused) {
+	if (isWarming) {
+		previewRequest++;
+		stopWarmup();
+		updatePreviewState();
+		return;
+	}
+	if (previewAudio.paused && previewAudio.currentTime < 0.05) {
+		playAfterSilence(++previewRequest, stopPreview, true);
+	} else if (previewAudio.paused) {
 		previewAudio.play().catch(() => null);
 	} else {
 		previewAudio.pause();
@@ -215,7 +283,7 @@ function resumePreview() {
 		updatePreviewState();
 		return;
 	}
-	playPreview(memory.source, waitForGesture);
+	playPreview(memory.source, waitForGesture, false);
 }
 
 previewVolumeRange.addEventListener("input", () => {
@@ -229,6 +297,7 @@ previewVolumeRange.addEventListener("input", () => {
 previewSpeaker.addEventListener("click", toggleMasterMute);
 previewEffects.addEventListener("click", toggleEffects);
 previewPause.addEventListener("click", togglePause);
+previewRestart.addEventListener("click", restartPreview);
 
 previewAudio.addEventListener("play", updatePreviewState);
 previewAudio.addEventListener("pause", updatePreviewState);

@@ -1,0 +1,497 @@
+{
+	"name": "Anima EuphoriA",
+	"palette": { "accent": "#6fe3ee", "second": "#ff9ccf" },
+	"stage": { "ambient": ["embers", "hearts"], "cameo": ["yami", "lust"], "backdrop": "euphoria-city", "backdropOpacity": 0.25, "backdropPosition": "50% 6%" },
+	"cues": [
+		{ "start": 12.0, "end": 13.14, "effect": "bloom" },
+		{ "start": 15.82, "end": 18.86, "effect": "heartbeat" },
+		{ "start": 21.38, "end": 23.7, "effect": "zoom" },
+		{ "start": 28.06, "end": 31.82, "effect": "heartbeat" },
+		{ "start": 30.68, "end": 32.32, "effect": "wave", "hit": true },
+		{ "start": 44.48, "end": 45.86, "effect": "glitch" },
+		{ "start": 50.82, "end": 52.4, "effect": "wave" },
+		{ "start": 56.96, "end": 60.18, "effect": "sink" },
+		{ "start": 62.7, "end": 64.4, "effect": "wave", "hit": true },
+		{ "start": 65.74, "end": 68.66, "effect": "spotlight" },
+		{ "start": 71.4, "end": 72.36, "effect": "beam" },
+		{ "start": 97.2, "end": 97.73, "effect": "shake", "hit": true },
+		{ "start": 117.3, "end": 117.6, "effect": "frame" },
+		{ "start": 130.7, "end": 132.38, "effect": "glitch" },
+		{ "start": 134.18, "end": 135.0, "effect": "bloom" },
+		{ "start": 137.6, "end": 139.04, "effect": "page" },
+		{ "start": 146.56, "end": 147.78, "effect": "spark" },
+		{ "start": 148.9, "end": 149.78, "effect": "bolt" },
+		{ "start": 148.9, "end": 152.38, "effect": "embers" },
+		{ "start": 149.96, "end": 154.14, "effect": "heartbeat" },
+		{ "start": 156.92, "end": 158.32, "effect": "bloom" }
+	],
+	"lines": [
+		{
+			"start": 0.52,
+			"end": 3.86,
+			"section": "intro",
+			"style": "outline",
+			"words": [
+				{ "text": "Every", "start": 0.52, "end": 0.84 },
+				{ "text": "time", "start": 0.92, "end": 1.32 },
+				{ "text": "I", "start": 1.34, "end": 1.44 },
+				{ "text": "get", "start": 1.44, "end": 1.68 },
+				{ "text": "that", "start": 1.7, "end": 1.84 },
+				{ "text": "feeling,", "start": 1.92, "end": 2.66 },
+				{ "text": "that", "start": 2.68, "end": 2.84 },
+				{ "text": "feeling", "start": 2.94, "end": 3.86 }
+			]
+		},
+		{
+			"start": 4.21,
+			"end": 7.92,
+			"section": "intro",
+			"style": "serif",
+			"words": [
+				{ "text": "I", "start": 4.21, "end": 4.42 },
+				{ "text": "wish", "start": 4.44, "end": 4.7 },
+				{ "text": "I", "start": 4.72, "end": 4.84 },
+				{ "text": "could", "start": 4.92, "end": 5.14 },
+				{ "text": "just", "start": 5.16, "end": 5.36 },
+				{ "text": "go", "start": 5.42, "end": 5.92 },
+				{ "text": "back", "start": 5.94, "end": 6.32 },
+				{ "text": "to", "start": 6.44, "end": 6.92 },
+				{ "text": "the", "start": 6.94, "end": 7.34 },
+				{ "text": "start", "start": 7.36, "end": 7.92 }
+			]
+		},
+		{
+			"start": 8.2,
+			"end": 12.74,
+			"section": "intro",
+			"style": "outline",
+			"words": [
+				{ "text": "I", "start": 8.2, "end": 8.42 },
+				{ "text": "wanna", "start": 8.44, "end": 8.94 },
+				{ "text": "live", "start": 8.96, "end": 9.26 },
+				{ "text": "inside", "start": 9.28, "end": 9.78 },
+				{ "text": "of", "start": 9.8, "end": 9.98 },
+				{ "text": "every", "start": 10.08, "end": 10.94 },
+				{ "text": "moment", "start": 10.96, "end": 11.64 },
+				{ "text": "with", "start": 11.7, "end": 11.98 },
+				{ "text": "you", "start": 12.0, "end": 12.74, "mark": "underline", "act": "shine" }
+			]
+		},
+		{
+			"start": 13.94,
+			"end": 19.6,
+			"section": "intro",
+			"style": "plain",
+			"words": [
+				{ "text": "Don't", "start": 13.94, "end": 14.24 },
+				{ "text": "wanna", "start": 14.24, "end": 14.6 },
+				{ "text": "ever", "start": 14.76, "end": 15.18 },
+				{ "text": "leave", "start": 15.2, "end": 15.46 },
+				{ "text": "your", "start": 15.5, "end": 15.7 },
+				{ "text": "arms", "start": 15.82, "end": 16.36 }
+			],
+			"echo": [
+				{ "text": "Ooh", "start": 16.47, "end": 19.6 }
+			]
+		},
+		{
+			"start": 19.74,
+			"end": 27.75,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "As", "start": 19.74, "end": 19.86 },
+				{ "text": "one", "start": 20.06, "end": 20.32 },
+				{ "text": "we", "start": 20.34, "end": 20.64 },
+				{ "text": "can", "start": 20.68, "end": 20.92 },
+				{ "text": "do", "start": 20.96, "end": 21.36 },
+				{ "text": "anything", "start": 21.38, "end": 23.3, "mark": "underline" }
+			],
+			"echo": [
+				{ "text": "Ooh", "start": 24.47, "end": 27.75 }
+			]
+		},
+		{
+			"start": 28.06,
+			"end": 31.92,
+			"section": "verse",
+			"style": "serif",
+			"words": [
+				{ "text": "Anima,", "start": 28.06, "end": 28.82, "effect": "anima" },
+				{ "text": "Anima,", "start": 29.06, "end": 29.86, "effect": "anima" },
+				{ "text": "Anima", "start": 30.06, "end": 30.66, "effect": "anima" },
+				{ "text": "EuphoriA", "start": 30.68, "end": 31.92, "effect": "anima", "act": "neon" }
+			]
+		},
+		{
+			"start": 36.06,
+			"end": 39.78,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "Anima,", "start": 36.06, "end": 36.84, "effect": "anima" },
+				{ "text": "Anima", "start": 37.06, "end": 37.94, "effect": "anima" }
+			],
+			"echo": [
+				{ "text": "Can't", "start": 38.18, "end": 38.36 },
+				{ "text": "stop", "start": 38.38, "end": 38.64 },
+				{ "text": "this", "start": 38.7, "end": 38.86 },
+				{ "text": "feeling", "start": 38.94, "end": 39.78 }
+			]
+		},
+		{
+			"start": 39.96,
+			"end": 41.92,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "Anima,", "start": 39.96, "end": 40.82, "effect": "anima" },
+				{ "text": "Anima", "start": 40.96, "end": 41.92, "effect": "anima" }
+			]
+		},
+		{
+			"start": 43.95,
+			"end": 46.06,
+			"section": "verse",
+			"style": "spread",
+			"words": [
+				{ "text": "On", "start": 43.95, "end": 44.44 },
+				{ "text": "repeat,", "start": 44.48, "end": 45.46, "act": "echo" },
+				{ "text": "yeah", "start": 45.46, "end": 46.06 }
+			]
+		},
+		{
+			"start": 46.08,
+			"end": 48.0,
+			"section": "verse",
+			"style": "spread",
+			"words": [
+				{ "text": "I", "start": 46.08, "end": 46.18 },
+				{ "text": "can't", "start": 46.18, "end": 46.42 },
+				{ "text": "stop", "start": 46.44, "end": 46.62 },
+				{ "text": "this", "start": 46.7, "end": 46.88 },
+				{ "text": "feeling", "start": 46.94, "end": 48.0, "act": "bounce" }
+			]
+		},
+		{
+			"start": 48.44,
+			"end": 52.0,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "I", "start": 48.44, "end": 48.96 },
+				{ "text": "hold", "start": 48.98, "end": 49.82 },
+				{ "text": "onto", "start": 49.84, "end": 50.8 },
+				{ "text": "echos", "start": 50.82, "end": 52.0, "act": "echo" }
+			]
+		},
+		{
+			"start": 52.44,
+			"end": 56.08,
+			"section": "verse",
+			"style": "spread",
+			"words": [
+				{ "text": "I", "start": 52.44, "end": 52.94 },
+				{ "text": "won't", "start": 52.96, "end": 53.66 },
+				{ "text": "leave", "start": 53.68, "end": 54.2 },
+				{ "text": "you", "start": 54.22, "end": 54.72 },
+				{ "text": "on", "start": 54.74, "end": 54.94 },
+				{ "text": "your", "start": 54.96, "end": 55.58 },
+				{ "text": "own", "start": 55.6, "end": 56.08 }
+			]
+		},
+		{
+			"start": 56.46,
+			"end": 60.0,
+			"section": "verse",
+			"style": "spread",
+			"words": [
+				{ "text": "Let's", "start": 56.46, "end": 56.92 },
+				{ "text": "dive", "start": 56.96, "end": 57.78 },
+				{ "text": "into", "start": 57.8, "end": 58.66 },
+				{ "text": "the", "start": 58.68, "end": 59.02 },
+				{ "text": "unknown", "start": 59.04, "end": 60.0 }
+			]
+		},
+		{
+			"start": 60.04,
+			"end": 64.0,
+			"section": "verse",
+			"style": "serif",
+			"words": [
+				{ "text": "Anima,", "start": 60.04, "end": 61.04, "effect": "anima" },
+				{ "text": "Anima,", "start": 61.06, "end": 62.0, "effect": "anima" },
+				{ "text": "Anima", "start": 62.02, "end": 62.68, "effect": "anima" },
+				{ "text": "EuphoriA", "start": 62.7, "end": 64.0, "effect": "anima", "act": "neon" }
+			]
+		},
+		{
+			"start": 64.44,
+			"end": 67.94,
+			"section": "chorus",
+			"style": "spread",
+			"words": [
+				{ "text": "I've", "start": 64.44, "end": 64.96 },
+				{ "text": "been", "start": 64.98, "end": 65.7 },
+				{ "text": "waiting", "start": 65.74, "end": 66.66 },
+				{ "text": "for", "start": 66.68, "end": 67.32 },
+				{ "text": "you", "start": 67.34, "end": 67.94 }
+			]
+		},
+		{
+			"start": 68.22,
+			"end": 71.96,
+			"section": "chorus",
+			"style": "spread",
+			"words": [
+				{ "text": "And", "start": 68.22, "end": 68.74 },
+				{ "text": "I", "start": 68.76, "end": 68.9 },
+				{ "text": "know", "start": 68.92, "end": 69.7 },
+				{ "text": "you", "start": 69.74, "end": 70.18 },
+				{ "text": "will", "start": 70.2, "end": 70.64 },
+				{ "text": "come", "start": 70.66, "end": 71.38 },
+				{ "text": "through", "start": 71.4, "end": 71.96 }
+			]
+		},
+		{
+			"start": 72.44,
+			"end": 76.36,
+			"section": "chorus",
+			"style": "plain",
+			"words": [
+				{ "text": "This", "start": 72.44, "end": 73.02 },
+				{ "text": "is", "start": 73.04, "end": 73.42 },
+				{ "text": "the", "start": 73.46, "end": 73.7 },
+				{ "text": "moment", "start": 73.72, "end": 74.98 },
+				{ "text": "it", "start": 75.0, "end": 75.32 },
+				{ "text": "all", "start": 75.34, "end": 75.66 },
+				{ "text": "changes", "start": 75.68, "end": 76.36 }
+			]
+		},
+		{
+			"start": 75.95,
+			"end": 79.9,
+			"section": "chorus",
+			"style": "serif",
+			"words": [
+				{ "text": "Anima,", "start": 75.95, "end": 76.83, "effect": "anima" },
+				{ "text": "Anima,", "start": 76.96, "end": 77.85, "effect": "anima" },
+				{ "text": "Anima", "start": 78.06, "end": 78.66, "effect": "anima" },
+				{ "text": "EuphoriA", "start": 78.68, "end": 79.9, "effect": "anima", "act": "neon" }
+			]
+		},
+		{
+			"start": 96.42,
+			"end": 99.8,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "Don't", "start": 96.42, "end": 96.94 },
+				{ "text": "fight", "start": 96.94, "end": 97.42, "act": "stomp" },
+				{ "text": "the", "start": 97.42, "end": 97.7 },
+				{ "text": "feeling", "start": 97.7, "end": 99.8 }
+			]
+		},
+		{
+			"start": 98.46,
+			"end": 101.67,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "Don't", "start": 98.46, "end": 98.95 },
+				{ "text": "fight", "start": 98.95, "end": 99.47, "act": "stomp" },
+				{ "text": "the", "start": 99.47, "end": 99.73 },
+				{ "text": "feeling", "start": 99.73, "end": 100.62 }
+			],
+			"echo": [
+				{ "text": "Anima,", "start": 99.98, "end": 100.92 },
+				{ "text": "Anima", "start": 100.97, "end": 101.67 }
+			]
+		},
+		{
+			"start": 104.42,
+			"end": 109.67,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "Don't", "start": 104.42, "end": 104.94 },
+				{ "text": "fight", "start": 104.94, "end": 105.42, "act": "stomp" },
+				{ "text": "the", "start": 105.42, "end": 105.7 },
+				{ "text": "feeling", "start": 105.7, "end": 107.78 }
+			],
+			"echo": [
+				{ "text": "Anima,", "start": 107.98, "end": 108.92 },
+				{ "text": "Anima", "start": 108.97, "end": 109.67 }
+			]
+		},
+		{
+			"start": 111.97,
+			"end": 115.9,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "Don't", "start": 112.45, "end": 112.97 },
+				{ "text": "fight", "start": 112.97, "end": 113.47, "act": "stomp" },
+				{ "text": "the", "start": 113.47, "end": 113.72 },
+				{ "text": "feeling", "start": 113.72, "end": 115.9 }
+			],
+			"echo": [
+				{ "text": "Anima,", "start": 111.97, "end": 112.93 },
+				{ "text": "Anima", "start": 112.98, "end": 113.68 }
+			]
+		},
+		{
+			"start": 114.44,
+			"end": 117.67,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "Don't", "start": 114.44, "end": 114.93 },
+				{ "text": "fight", "start": 114.93, "end": 115.44, "act": "stomp" },
+				{ "text": "the", "start": 115.44, "end": 115.72 },
+				{ "text": "feeling", "start": 115.72, "end": 116.85 }
+			],
+			"echo": [
+				{ "text": "Anima,", "start": 115.98, "end": 116.92 },
+				{ "text": "Anima", "start": 116.97, "end": 117.67 }
+			]
+		},
+		{
+			"start": 119.97,
+			"end": 123.9,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "Don't", "start": 120.46, "end": 120.97 },
+				{ "text": "fight", "start": 120.97, "end": 121.47, "act": "stomp" },
+				{ "text": "the", "start": 121.47, "end": 121.72 },
+				{ "text": "feeling", "start": 121.72, "end": 123.9 }
+			],
+			"echo": [
+				{ "text": "Anima,", "start": 119.97, "end": 120.86 },
+				{ "text": "Anima", "start": 120.98, "end": 121.95 }
+			]
+		},
+		{
+			"start": 123.97,
+			"end": 127.95,
+			"section": "verse",
+			"style": "serif",
+			"show": 123.62,
+			"words": [
+				{ "text": "Anima,", "start": 123.97, "end": 124.86, "effect": "anima" },
+				{ "text": "Anima,", "start": 124.97, "end": 125.9, "effect": "anima" },
+				{ "text": "Anima", "start": 125.96, "end": 126.66, "effect": "anima" },
+				{ "text": "EuphoriA", "start": 126.7, "end": 127.95, "effect": "anima", "act": "neon" }
+			]
+		},
+		{
+			"start": 128.14,
+			"end": 131.98,
+			"section": "chorus",
+			"style": "plain",
+			"words": [
+				{ "text": "So", "start": 128.14, "end": 128.42 },
+				{ "text": "let", "start": 128.44, "end": 128.84 },
+				{ "text": "go,", "start": 128.94, "end": 129.54 },
+				{ "text": "lose", "start": 129.72, "end": 130.3 },
+				{ "text": "all", "start": 130.32, "end": 130.66 },
+				{ "text": "control", "start": 130.7, "end": 131.98, "mark": "circle", "ink": "#6fe3ee" }
+			]
+		},
+		{
+			"start": 132.44,
+			"end": 136.28,
+			"section": "chorus",
+			"style": "spread",
+			"words": [
+				{ "text": "You've", "start": 132.44, "end": 132.9 },
+				{ "text": "got", "start": 132.96, "end": 133.66 },
+				{ "text": "my", "start": 133.7, "end": 134.16 },
+				{ "text": "hand", "start": 134.18, "end": 134.6 },
+				{ "text": "to", "start": 134.68, "end": 135.42 },
+				{ "text": "hold", "start": 135.44, "end": 136.28 }
+			]
+		},
+		{
+			"start": 136.44,
+			"end": 139.93,
+			"section": "chorus",
+			"style": "highlight",
+			"words": [
+				{ "text": "Let", "start": 136.44, "end": 136.88 },
+				{ "text": "our", "start": 137.06, "end": 137.58 },
+				{ "text": "story", "start": 137.6, "end": 138.64, "motif": "book", "act": "open" },
+				{ "text": "unfold", "start": 138.78, "end": 139.93, "act": "open" }
+			]
+		},
+		{
+			"start": 139.95,
+			"end": 143.92,
+			"section": "chorus",
+			"style": "serif",
+			"words": [
+				{ "text": "Anima,", "start": 139.95, "end": 140.83, "effect": "anima" },
+				{ "text": "Anima,", "start": 140.96, "end": 141.85, "effect": "anima" },
+				{ "text": "Anima", "start": 141.97, "end": 142.66, "effect": "anima" },
+				{ "text": "EuphoriA", "start": 142.68, "end": 143.92, "effect": "anima", "act": "neon" }
+			]
+		},
+		{
+			"start": 144.38,
+			"end": 147.38,
+			"section": "outro",
+			"style": "outline",
+			"words": [
+				{ "text": "Just", "start": 144.38, "end": 144.98 },
+				{ "text": "a", "start": 145.06, "end": 145.42 },
+				{ "text": "little", "start": 145.76, "end": 146.54, "act": "shrink" },
+				{ "text": "spark", "start": 146.56, "end": 147.38, "effect": "spark", "motif": "flame", "act": "burn" }
+			]
+		},
+		{
+			"start": 147.66,
+			"end": 151.14,
+			"section": "outro",
+			"style": "serif",
+			"words": [
+				{ "text": "Can", "start": 147.66, "end": 147.88 },
+				{ "text": "ignite", "start": 148.02, "end": 148.74, "effect": "fire" },
+				{ "text": "a", "start": 148.76, "end": 148.88 },
+				{ "text": "fire", "start": 148.9, "end": 149.38, "effect": "fire" },
+				{ "text": "in", "start": 149.42, "end": 149.64 },
+				{ "text": "my", "start": 149.66, "end": 149.94 },
+				{ "text": "heart", "start": 149.96, "end": 151.14, "effect": "heart", "act": "pulse" }
+			]
+		},
+		{
+			"start": 152.24,
+			"end": 155.2,
+			"section": "outro",
+			"style": "serif",
+			"words": [
+				{ "text": "I", "start": 152.24, "end": 152.44 },
+				{ "text": "let", "start": 152.46, "end": 152.74 },
+				{ "text": "the", "start": 152.94, "end": 153.42 },
+				{ "text": "flames", "start": 153.68, "end": 154.18, "effect": "fire" },
+				{ "text": "burn", "start": 154.24, "end": 154.62, "effect": "fire" },
+				{ "text": "through", "start": 154.7, "end": 155.2 }
+			]
+		},
+		{
+			"start": 155.94,
+			"end": 159.98,
+			"section": "outro",
+			"style": "outline",
+			"words": [
+				{ "text": "This", "start": 155.94, "end": 156.38 },
+				{ "text": "is", "start": 156.42, "end": 156.64 },
+				{ "text": "my", "start": 156.68, "end": 156.88 },
+				{ "text": "favorite", "start": 156.92, "end": 157.92 },
+				{ "text": "part", "start": 158.04, "end": 158.7 },
+				{ "text": "of", "start": 158.72, "end": 159.14 },
+				{ "text": "you", "start": 159.24, "end": 159.98, "mark": "underline", "ink": "#ff9ccf" }
+			]
+		}
+	]
+}

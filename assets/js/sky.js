@@ -665,6 +665,19 @@ function addNearbyConstellation(x, y) {
 	if (seeds.length > 0) addStarShape(seeds, Math.round(randomBetween(3, 5)), reach, "pointer");
 }
 
+function addCueConstellation(x, y) {
+	if (reducedMotion || !isSkyActive()) return false;
+	const now = performance.now();
+	const used = getUsedNodes();
+	const reach = getReach(3);
+	const origin = { x, y };
+	const seeds = stars
+		.filter((star) => isNodeVisible(star) && isNodeFree(star, used, now) && getDistance(star, origin) < reach * 1.4)
+		.sort((a, b) => getDistance(a, origin) - getDistance(b, origin))
+		.slice(0, 10);
+	return seeds.length > 0 && addStarShape(seeds, Math.round(randomBetween(4, 6)), reach, "cue");
+}
+
 function addAnchorConstellation(anchor, source) {
 	const now = performance.now();
 	const used = getUsedNodes();
@@ -806,13 +819,13 @@ function shiftPoint(point, node) {
 	return { x: point.x + node.wave.x, y: point.y + node.wave.y, gap: point.gap };
 }
 
-function drawSegment(segment, fade) {
+function drawSegment(segment, fade, width = 1) {
 	const gradient = skyContext.createLinearGradient(segment.startX, segment.startY, segment.endX, segment.endY);
 
-	gradient.addColorStop(0, `rgba(${segment.color}, ${segment.alpha * fade})`);
-	gradient.addColorStop(1, `rgba(${segment.color}, ${segment.tipAlpha * fade})`);
+	gradient.addColorStop(0, `rgba(${segment.color}, ${Math.min(1, segment.alpha * fade * width)})`);
+	gradient.addColorStop(1, `rgba(${segment.color}, ${Math.min(1, segment.tipAlpha * fade * width)})`);
 	skyContext.strokeStyle = gradient;
-	skyContext.lineWidth = Math.max(0.7, 0.75 * skyScale);
+	skyContext.lineWidth = Math.max(0.7, 0.75 * skyScale) * width;
 	skyContext.lineCap = "round";
 	skyContext.beginPath();
 	skyContext.moveTo(segment.startX, segment.startY);
@@ -821,7 +834,14 @@ function drawSegment(segment, fade) {
 }
 
 function drawConstellation(constellation, now, palette) {
-	getConstellationSegments(constellation, now, palette).forEach((segment) => drawSegment(segment, 1));
+	const width = constellation.source === "cue" ? 2 : 1;
+	if (width > 1) {
+		skyContext.save();
+		skyContext.shadowColor = "rgba(255, 255, 255, 0.85)";
+		skyContext.shadowBlur = 8 * skyScale;
+	}
+	getConstellationSegments(constellation, now, palette).forEach((segment) => drawSegment(segment, 1, width));
+	if (width > 1) skyContext.restore();
 }
 
 function addShootingStar(isRainbow = false) {

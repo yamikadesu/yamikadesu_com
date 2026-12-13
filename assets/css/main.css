@@ -321,11 +321,13 @@ main,
 	color: var(--color-pink);
 }
 
-.preview-pause {
+.preview-pause,
+.preview-restart {
 	display: none;
 }
 
-.preview-volume.is-playing .preview-pause {
+.preview-volume.is-playing .preview-pause,
+.preview-volume.is-playing .preview-restart {
 	display: grid;
 }
 

@@ -1,0 +1,444 @@
+{
+	"name": "Estrellita Radiante",
+	"palette": { "accent": "#ffd36e", "second": "#ff9ccf" },
+	"stage": { "ambient": ["skyline", "perch", "stars"], "cameo": [], "backdrop": "estrellita-night", "bow": ["yami", "lust"] },
+	"cues": [
+		{ "start": 1.6, "end": 5.22, "effect": "spotlight" },
+		{ "start": 11.56, "end": 14.76, "effect": "hush" },
+		{ "start": 17.28, "end": 19.08, "effect": "comet" },
+		{ "start": 22.58, "end": 24.06, "effect": "bloom" },
+		{ "start": 26.32, "end": 31.74, "effect": "cameo", "who": "lust", "side": "right" },
+		{ "start": 49.4, "end": 51.86, "effect": "stars", "hit": true },
+		{ "start": 49.4, "end": 54.46, "effect": "bigword", "text": "Radiante" },
+		{ "start": 64.18, "end": 66.54, "effect": "stars", "hit": true },
+		{ "start": 76.86, "end": 78.24, "effect": "stars", "hit": true },
+		{ "start": 84.24, "end": 85.62, "effect": "stars", "hit": true },
+		{ "start": 91.74, "end": 93.96, "effect": "comet" },
+		{ "start": 106.52, "end": 108.72, "effect": "comet" }
+	],
+	"lines": [
+		{
+			"start": 0.5,
+			"end": 3.88,
+			"section": "verse",
+			"style": "typewriter",
+			"words": [
+				{ "text": "En", "start": 0.5, "end": 0.8 },
+				{ "text": "una", "start": 0.82, "end": 1.58 },
+				{ "text": "noche", "start": 1.6, "end": 2.22 },
+				{ "text": "tranquila", "start": 2.24, "end": 3.88 }
+			]
+		},
+		{
+			"start": 4.1,
+			"end": 7.4,
+			"section": "verse",
+			"style": "spread",
+			"words": [
+				{ "text": "Siento", "start": 4.1, "end": 4.56 },
+				{ "text": "la", "start": 4.6, "end": 4.92 },
+				{ "text": "nostalgia", "start": 4.94, "end": 5.84, "act": "remember" },
+				{ "text": "en", "start": 5.84, "end": 5.96 },
+				{ "text": "mi", "start": 5.98, "end": 6.1 },
+				{ "text": "cuerpo", "start": 6.18, "end": 7.4 }
+			]
+		},
+		{
+			"start": 7.8,
+			"end": 11.2,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "Pensando", "start": 7.8, "end": 8.92 },
+				{ "text": "sobre", "start": 8.94, "end": 9.66 },
+				{ "text": "mi", "start": 9.68, "end": 9.9 },
+				{ "text": "vida", "start": 9.92, "end": 11.2 }
+			]
+		},
+		{
+			"start": 11.44,
+			"end": 14.62,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "A", "start": 11.44, "end": 11.56 },
+				{ "text": "oscuras", "start": 11.56, "end": 12.26, "effect": "dark", "act": "dark" },
+				{ "text": "mirando", "start": 12.34, "end": 13.28 },
+				{ "text": "al", "start": 13.3, "end": 13.52 },
+				{ "text": "cielo", "start": 13.58, "end": 14.62, "effect": "sky" }
+			]
+		},
+		{
+			"start": 15.18,
+			"end": 18.68,
+			"section": "verse",
+			"style": "serif",
+			"words": [
+				{ "text": "Buscando", "start": 15.18, "end": 16.12 },
+				{ "text": "respuestas", "start": 16.14, "end": 17.1 },
+				{ "text": "en", "start": 17.12, "end": 17.26 },
+				{ "text": "galaxias", "start": 17.28, "end": 18.68, "motif": "planet" }
+			]
+		},
+		{
+			"start": 18.92,
+			"end": 21.94,
+			"section": "verse",
+			"style": "serif",
+			"words": [
+				{ "text": "Ahí", "start": 18.92, "end": 19.04 },
+				{ "text": "fue", "start": 19.08, "end": 19.3 },
+				{ "text": "cuando", "start": 19.34, "end": 20.02 },
+				{ "text": "yo", "start": 20.06, "end": 20.44 },
+				{ "text": "te", "start": 20.54, "end": 21.0 },
+				{ "text": "vi", "start": 21.02, "end": 21.94 }
+			]
+		},
+		{
+			"start": 22.58,
+			"end": 25.82,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "Brillando", "start": 22.58, "end": 23.66, "effect": "shine", "motif": "sparkle", "act": "shine" },
+				{ "text": "como", "start": 23.74, "end": 24.42 },
+				{ "text": "ninguna", "start": 24.44, "end": 25.82 }
+			]
+		},
+		{
+			"start": 26.32,
+			"end": 29.44,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "Apareciste", "start": 26.32, "end": 27.74 },
+				{ "text": "por", "start": 27.9, "end": 28.34 },
+				{ "text": "mí", "start": 28.36, "end": 29.44 }
+			]
+		},
+		{
+			"start": 29.46,
+			"end": 32.38,
+			"section": "preChorus",
+			"style": "typewriter",
+			"words": [
+				{ "text": "Fuiste", "start": 29.46, "end": 30.12 },
+				{ "text": "cogiendo", "start": 30.18, "end": 31.06 },
+				{ "text": "fuerza", "start": 31.08, "end": 32.38 }
+			]
+		},
+		{
+			"start": 33.02,
+			"end": 36.13,
+			"section": "preChorus",
+			"style": "serif",
+			"words": [
+				{ "text": "Y", "start": 33.02, "end": 33.14 },
+				{ "text": "yo", "start": 33.16, "end": 33.28 },
+				{ "text": "empecé", "start": 33.28, "end": 34.12 },
+				{ "text": "a", "start": 34.14, "end": 34.34 },
+				{ "text": "pensar", "start": 34.38, "end": 36.13 }
+			]
+		},
+		{
+			"start": 36.9,
+			"end": 39.9,
+			"section": "preChorus",
+			"style": "serif",
+			"words": [
+				{ "text": "¿Qué", "start": 36.9, "end": 37.06 },
+				{ "text": "es", "start": 37.08, "end": 37.26 },
+				{ "text": "lo", "start": 37.28, "end": 37.52 },
+				{ "text": "que", "start": 37.6, "end": 38.06 },
+				{ "text": "más", "start": 38.08, "end": 38.46 },
+				{ "text": "quiero?", "start": 38.5, "end": 39.9 }
+			]
+		},
+		{
+			"start": 40.34,
+			"end": 46.36,
+			"section": "preChorus",
+			"style": "plain",
+			"words": [
+				{ "text": "¿Qué", "start": 40.34, "end": 40.58 },
+				{ "text": "debo", "start": 40.62, "end": 41.26 },
+				{ "text": "yo", "start": 41.28, "end": 41.72 },
+				{ "text": "desear?", "start": 41.76, "end": 43.64 }
+			],
+			"echo": [
+				{ "text": "¿Qué", "start": 44.04, "end": 44.2 },
+				{ "text": "debo", "start": 44.3, "end": 44.62 },
+				{ "text": "yo", "start": 44.62, "end": 44.76 },
+				{ "text": "desear?", "start": 45.32, "end": 46.36 }
+			]
+		},
+		{
+			"start": 48.08,
+			"end": 51.72,
+			"section": "chorus",
+			"style": "highlight",
+			"words": [
+				{ "text": "Estrellita", "start": 48.08, "end": 49.38, "effect": "star", "motif": "star", "act": "bounce" },
+				{ "text": "Radiante", "start": 49.4, "end": 51.46, "act": "bounce", "glow": "#ffd36e" }
+			],
+			"echo": [
+				{ "text": "Ohh", "start": 50.26, "end": 51.72 }
+			]
+		},
+		{
+			"start": 51.48,
+			"end": 55.42,
+			"section": "chorus",
+			"style": "plain",
+			"show": 51.13,
+			"words": [
+				{ "text": "El", "start": 51.48, "end": 51.68 },
+				{ "text": "día", "start": 51.7, "end": 52.16 },
+				{ "text": "en", "start": 52.18, "end": 52.34 },
+				{ "text": "que", "start": 52.36, "end": 52.74 },
+				{ "text": "te", "start": 52.82, "end": 53.28 },
+				{ "text": "vi", "start": 53.3, "end": 55.1 }
+			],
+			"echo": [
+				{ "text": "Ohh", "start": 50.26, "end": 51.72, "carry": true },
+				{ "text": "Ohh", "start": 53.98, "end": 55.42 }
+			]
+		},
+		{
+			"start": 55.12,
+			"end": 59.1,
+			"section": "chorus",
+			"style": "highlight",
+			"show": 54.77,
+			"words": [
+				{ "text": "Mi", "start": 55.12, "end": 55.34 },
+				{ "text": "vida", "start": 55.36, "end": 55.96 },
+				{ "text": "tú", "start": 56.06, "end": 56.42 },
+				{ "text": "cambiaste", "start": 56.52, "end": 58.76 }
+			],
+			"echo": [
+				{ "text": "Ohh", "start": 53.98, "end": 55.42, "carry": true },
+				{ "text": "Ohh", "start": 57.67, "end": 59.1 }
+			]
+		},
+		{
+			"start": 58.78,
+			"end": 62.82,
+			"section": "chorus",
+			"style": "plain",
+			"show": 58.43,
+			"words": [
+				{ "text": "Gracias", "start": 58.78, "end": 59.5 },
+				{ "text": "por", "start": 59.52, "end": 59.9 },
+				{ "text": "existir", "start": 59.92, "end": 62.82 }
+			],
+			"echo": [
+				{ "text": "Ohh", "start": 57.67, "end": 59.1, "carry": true },
+				{ "text": "Ohh", "start": 61.37, "end": 62.8 }
+			]
+		},
+		{
+			"start": 62.84,
+			"end": 66.49,
+			"section": "chorus",
+			"style": "highlight",
+			"show": 62.49,
+			"words": [
+				{ "text": "Estrellita", "start": 62.84, "end": 64.16, "effect": "star", "motif": "star", "act": "bounce" },
+				{ "text": "Radiante", "start": 64.18, "end": 66.14, "act": "bounce", "glow": "#ffd36e" }
+			],
+			"echo": [
+				{ "text": "Ohh", "start": 61.37, "end": 62.8, "carry": true },
+				{ "text": "Ohh", "start": 65.06, "end": 66.49 }
+			]
+		},
+		{
+			"start": 66.16,
+			"end": 69.9,
+			"section": "chorus",
+			"style": "highlight",
+			"show": 65.81,
+			"words": [
+				{ "text": "¿Qué", "start": 66.16, "end": 66.28 },
+				{ "text": "haría", "start": 66.28, "end": 67.12 },
+				{ "text": "yo", "start": 67.14, "end": 67.56 },
+				{ "text": "sin", "start": 67.6, "end": 68.0 },
+				{ "text": "ti?", "start": 68.06, "end": 69.9 }
+			],
+			"echo": [
+				{ "text": "Ohh", "start": 65.06, "end": 66.49, "carry": true }
+			]
+		},
+		{
+			"start": 72.28,
+			"end": 74.02,
+			"section": "bridge",
+			"style": "outline",
+			"words": [
+				{ "text": "Eres", "start": 72.28, "end": 72.68 },
+				{ "text": "incomparable", "start": 72.7, "end": 74.02 }
+			]
+		},
+		{
+			"start": 74.04,
+			"end": 75.58,
+			"section": "bridge",
+			"style": "outline",
+			"words": [
+				{ "text": "Ninguna", "start": 74.04, "end": 74.68 },
+				{ "text": "brilla", "start": 74.7, "end": 75.06, "effect": "shine", "motif": "sparkle", "act": "rainbow" },
+				{ "text": "así", "start": 75.1, "end": 75.58 }
+			]
+		},
+		{
+			"start": 75.94,
+			"end": 77.84,
+			"section": "bridge",
+			"style": "highlight",
+			"words": [
+				{ "text": "Estrellita", "start": 75.94, "end": 76.84, "effect": "star", "motif": "star", "act": "bounce" },
+				{ "text": "Radiante", "start": 76.86, "end": 77.84, "act": "bounce", "glow": "#ffd36e" }
+			]
+		},
+		{
+			"start": 77.86,
+			"end": 79.34,
+			"section": "bridge",
+			"style": "serif",
+			"words": [
+				{ "text": "Aún", "start": 77.86, "end": 78.18 },
+				{ "text": "te", "start": 78.2, "end": 78.38 },
+				{ "text": "siento", "start": 78.4, "end": 78.7 },
+				{ "text": "aquí", "start": 78.72, "end": 79.34 }
+			]
+		},
+		{
+			"start": 79.66,
+			"end": 81.4,
+			"section": "bridge",
+			"style": "outline",
+			"words": [
+				{ "text": "Eres", "start": 79.66, "end": 80.06 },
+				{ "text": "incomparable", "start": 80.08, "end": 81.4 }
+			]
+		},
+		{
+			"start": 81.42,
+			"end": 82.96,
+			"section": "bridge",
+			"style": "outline",
+			"words": [
+				{ "text": "Ninguna", "start": 81.42, "end": 82.08 },
+				{ "text": "brilla", "start": 82.1, "end": 82.46, "effect": "shine", "act": "rainbow" },
+				{ "text": "así", "start": 82.48, "end": 82.96 }
+			]
+		},
+		{
+			"start": 83.32,
+			"end": 85.22,
+			"section": "bridge",
+			"style": "highlight",
+			"words": [
+				{ "text": "Estrellita", "start": 83.32, "end": 84.22, "effect": "star", "act": "bounce" },
+				{ "text": "Radiante", "start": 84.24, "end": 85.22, "act": "bounce", "glow": "#ffd36e" }
+			]
+		},
+		{
+			"start": 85.22,
+			"end": 86.76,
+			"section": "preChorus",
+			"style": "serif",
+			"words": [
+				{ "text": "Aún", "start": 85.22, "end": 85.56 },
+				{ "text": "te", "start": 85.58, "end": 85.76 },
+				{ "text": "siento", "start": 85.78, "end": 86.1 },
+				{ "text": "aquí", "start": 86.12, "end": 86.76 }
+			]
+		},
+		{
+			"start": 90.36,
+			"end": 98.15,
+			"section": "chorus",
+			"style": "plain",
+			"words": [
+				{ "text": "Fuiste", "start": 90.36, "end": 91.72 },
+				{ "text": "fugaz", "start": 91.74, "end": 93.56, "motif": "shooting", "act": "shine" },
+				{ "text": "pero", "start": 93.66, "end": 94.1 },
+				{ "text": "de", "start": 94.12, "end": 94.44 },
+				{ "text": "mi", "start": 94.46, "end": 94.8 },
+				{ "text": "mente", "start": 94.82, "end": 95.74 },
+				{ "text": "no", "start": 95.76, "end": 96.14 },
+				{ "text": "te", "start": 96.2, "end": 96.54 },
+				{ "text": "irás", "start": 96.56, "end": 97.66 }
+			],
+			"echo": [
+				{ "text": "Estrellita", "start": 92.77, "end": 94.16 },
+				{ "text": "Radiante", "start": 96.44, "end": 98.15 }
+			]
+		},
+		{
+			"start": 97.74,
+			"end": 105.55,
+			"section": "chorus",
+			"style": "highlight",
+			"words": [
+				{ "text": "Fuiste", "start": 97.74, "end": 99.1 },
+				{ "text": "fugaz", "start": 99.12, "end": 100.94, "act": "shine" },
+				{ "text": "pero", "start": 101.06, "end": 101.38 },
+				{ "text": "aquí", "start": 101.4, "end": 101.78 },
+				{ "text": "siempre", "start": 101.8, "end": 102.46 },
+				{ "text": "un", "start": 102.48, "end": 102.66 },
+				{ "text": "lugar", "start": 102.68, "end": 103.56 },
+				{ "text": "tendrás", "start": 103.58, "end": 105.0 }
+			],
+			"echo": [
+				{ "text": "Radiante", "start": 96.44, "end": 98.15, "carry": true },
+				{ "text": "Estrellita", "start": 100.16, "end": 101.54 },
+				{ "text": "Radiante", "start": 103.82, "end": 105.55 }
+			]
+		},
+		{
+			"start": 105.14,
+			"end": 112.93,
+			"section": "chorus",
+			"style": "plain",
+			"words": [
+				{ "text": "Fuiste", "start": 105.14, "end": 106.5 },
+				{ "text": "fugaz", "start": 106.52, "end": 108.32, "motif": "shooting", "act": "shine" },
+				{ "text": "pero", "start": 108.42, "end": 108.88 },
+				{ "text": "de", "start": 108.9, "end": 109.2 },
+				{ "text": "mi", "start": 109.22, "end": 109.56 },
+				{ "text": "mente", "start": 109.58, "end": 110.5 },
+				{ "text": "no", "start": 110.52, "end": 110.96 },
+				{ "text": "te", "start": 110.98, "end": 111.3 },
+				{ "text": "irás", "start": 111.32, "end": 112.38 }
+			],
+			"echo": [
+				{ "text": "Radiante", "start": 103.82, "end": 105.55, "carry": true },
+				{ "text": "Estrellita", "start": 107.54, "end": 108.92 },
+				{ "text": "Radiante", "start": 111.2, "end": 112.93 }
+			]
+		},
+		{
+			"start": 112.52,
+			"end": 120.32,
+			"section": "chorus",
+			"style": "highlight",
+			"words": [
+				{ "text": "Fuiste", "start": 112.52, "end": 113.88 },
+				{ "text": "fugaz", "start": 113.9, "end": 115.62, "act": "shine" },
+				{ "text": "pero", "start": 115.82, "end": 116.14 },
+				{ "text": "aquí", "start": 116.16, "end": 116.54 },
+				{ "text": "siempre", "start": 116.56, "end": 117.24 },
+				{ "text": "un", "start": 117.26, "end": 117.42 },
+				{ "text": "lugar", "start": 117.44, "end": 118.3 },
+				{ "text": "tendrás", "start": 118.36, "end": 119.76 }
+			],
+			"echo": [
+				{ "text": "Radiante", "start": 111.2, "end": 112.93, "carry": true },
+				{ "text": "Estrellita", "start": 114.93, "end": 116.31 },
+				{ "text": "Radiante", "start": 118.59, "end": 120.32 }
+			]
+		}
+	]
+}

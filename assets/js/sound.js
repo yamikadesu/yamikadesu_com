@@ -30,9 +30,9 @@ let noiseBuffer = null;
 
 function startSound() {
 	if (!soundContext) {
-		const AudioContext = window.AudioContext || window.webkitAudioContext;
-		if (!AudioContext) return;
-		soundContext = new AudioContext();
+		const audioContextType = window.AudioContext || window.webkitAudioContext;
+		if (!audioContextType) return;
+		soundContext = new audioContextType();
 	}
 	if (soundContext.state !== "running") soundContext.resume().catch(() => null);
 }
