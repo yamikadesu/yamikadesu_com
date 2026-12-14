@@ -715,7 +715,7 @@ function callHeart() {
 	const song = getPlayingSong();
 	if (isHeartCalled || !song || isRhythmActive || rhythmCount > 0 || !heartButton || !heartButton.isConnected) return;
 	isHeartCalled = true;
-	const time = ((song.bpm >= 120 ? 4 : 2) * 60) / song.bpm;
+	const time = 60 / song.bpm;
 	const phase = (((previewAudio.currentTime - (song.beatOffset || 0)) % time) + time) % time;
 	const divider = heartButton.parentElement;
 	divider.style.setProperty("--call-time", `${time.toFixed(3)}s`);

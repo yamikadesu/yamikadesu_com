@@ -97,18 +97,17 @@
 
 @keyframes heart-call {
 	0%,
-	45%,
 	100% {
 		transform: scale(1);
-		filter: drop-shadow(0 0 0.15rem color-mix(in srgb, var(--heart-color) 35%, transparent));
+		filter: drop-shadow(0 0 0.2rem color-mix(in srgb, var(--heart-color) 40%, transparent));
 	}
-	14% {
-		transform: scale(1.24);
+	15% {
+		transform: scale(1.2);
 		filter: drop-shadow(0 0 0.9rem var(--heart-color)) brightness(1.08);
 	}
-	28% {
-		transform: scale(1.1);
-		filter: drop-shadow(0 0 0.5rem color-mix(in srgb, var(--heart-color) 70%, transparent));
+	60% {
+		transform: scale(1.02);
+		filter: drop-shadow(0 0 0.35rem color-mix(in srgb, var(--heart-color) 55%, transparent));
 	}
 }
 
