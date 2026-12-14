@@ -681,7 +681,7 @@ function resetRhythm() {
 	isBassNow = false;
 	if (!rhythmBox) return;
 	rhythmBox.parentElement.classList.remove("is-bass");
-	rhythmBox.classList.remove("is-active", "is-ending");
+	rhythmBox.classList.remove("is-active", "is-ending", "is-guide");
 	showRecordState();
 }
 
@@ -921,6 +921,9 @@ function updateRhythm(now) {
 			missRhythm();
 		}
 	}
+	const isGuide = !isRhythmActive && rhythmLastBeat !== null && rhythmCount > 0;
+	rhythmBox.classList.toggle("is-guide", isGuide);
+	if (isGuide) moveBar(beat);
 	if (!isRhythmActive && rhythmLastBeat === null) return;
 	if (isRhythmActive) {
 		moveBar(beat);

@@ -125,7 +125,8 @@
 	transition: opacity 0.4s ease;
 }
 
-.rhythm.is-active .rhythm-track {
+.rhythm.is-active .rhythm-track,
+.rhythm.is-guide .rhythm-track {
 	opacity: 1;
 }
 
