@@ -1,0 +1,45 @@
+{
+	"name": "Dreams",
+	"date": "2022-11-20",
+	"bpm": 130,
+	"beatOffset": 0.002,
+	"choruses": [[90, 120]],
+	"drops": [5.54],
+	"finalHit": 126.73,
+	"youtube": "https://www.youtube.com/watch?v=YeJzRmBI3_w",
+	"spotify": "https://open.spotify.com/track/4wi5hs2Dy4gStomYwm7RJ3",
+	"apple": "https://music.apple.com/us/album/dreams-feat-%E6%98%A5%E6%9D%A5/6797209939?i=6797209942",
+	"scale": 1,
+	"xOffset": -2700,
+	"yOffset": -600,
+	"credits": {
+		"music": [
+			{
+				"role": "creditWriting",
+				"people": ["yamikaDesu"]
+			},
+			{
+				"role": "creditVocals",
+				"people": ["haruki"]
+			}
+		],
+		"art": [
+			{
+				"role": "creditCover",
+				"people": ["ragedK9"]
+			},
+			{
+				"role": "creditAnimationBackground",
+				"people": ["lectra"]
+			},
+			{
+				"role": "creditHeart",
+				"people": ["damadafoz"]
+			},
+			{
+				"role": "creditCharacters",
+				"people": ["maika"]
+			}
+		]
+	}
+}

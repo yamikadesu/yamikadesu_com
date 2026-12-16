@@ -1,0 +1,40 @@
+{
+	"name": "Summer Sunrise",
+	"date": "2023-08-23",
+	"bpm": 90,
+	"beatOffset": 0.028,
+	"choruses": [[170, 213]],
+	"drops": [149.36],
+	"transitions": [
+		{
+			"start": 214,
+			"end": 221.5,
+			"beats": [214.055, 214.719, 215.358, 215.974, 216.569, 217.146, 217.706, 218.25, 218.813, 219.401, 220.018, 220.668, 221.356]
+		}
+	],
+	"finalHit": 213.39,
+	"youtube": "https://www.youtube.com/watch?v=0nM-oybwcG0",
+	"spotify": "https://open.spotify.com/track/2gLXh6SduGpcKWy9Hww6rt",
+	"apple": "https://music.apple.com/us/album/summer-sunrise/6792710335?i=6792710349",
+	"scale": 1,
+	"xOffset": -2700,
+	"yOffset": -1400,
+	"credits": {
+		"music": [
+			{
+				"role": "creditWriting",
+				"people": ["yamikaDesu"]
+			}
+		],
+		"art": [
+			{
+				"role": "creditCoverArt",
+				"people": ["ragedK9"]
+			},
+			{
+				"role": "creditCharacters",
+				"people": ["maika"]
+			}
+		]
+	}
+}

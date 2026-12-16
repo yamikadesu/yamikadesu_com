@@ -1,0 +1,33 @@
+{
+	"name": "We Will Meet Again",
+	"date": "2026-01-29",
+	"bpm": 120,
+	"beatOffset": 0.142,
+	"choruses": [[80, 114], [130, 178], [195, 227]],
+	"drops": [16.14],
+	"finalHit": 248.16,
+	"youtube": "https://www.youtube.com/watch?v=5t0BF1Ao-Fw",
+	"spotify": "https://open.spotify.com/track/3fJMbRa3IfF6H2A6e4FKZK",
+	"apple": "https://music.apple.com/us/album/we-will-meet-again/1866155282?i=1866155283",
+	"scale": 1,
+	"xOffset": -1800,
+	"yOffset": -1450,
+	"credits": {
+		"music": [
+			{
+				"role": "creditWriting",
+				"people": ["yamikaDesu", "vigilabo"]
+			}
+		],
+		"art": [
+			{
+				"role": "creditCoverArt",
+				"people": ["cubyto"]
+			},
+			{
+				"role": "creditCharacters",
+				"people": ["maika"]
+			}
+		]
+	}
+}

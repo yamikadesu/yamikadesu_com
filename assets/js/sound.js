@@ -1,4 +1,4 @@
-const soundSelector = ".button, button.cover, .site-nav a, .theme-toggle, .language-toggle, .social-icons a, .platform-links a, .platform-icons a, .back-link, .character-link, .character-nav a, .song-card a, .heart-button, .preview-panel-button, .preview-speaker, .cover-stop, .reload-icon, .timeline-point, .timeline-arrow-left, .timeline-arrow-right";
+const soundSelector = ".button, button.cover, .site-nav a, .theme-toggle, .language-toggle, .social-icons a, .platform-links a, .platform-icons a, .back-link, .character-link, .character-nav a, .song-card a, .heart-button, .preview-panel-button, .preview-speaker, .cover-stop, .reload-icon, .timeline-point, .timeline-arrow-left, .timeline-arrow-right, .stage-credits-close, .stage-cameo-link";
 const soundNotes = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98];
 const rhythmNotes = [4, 5, 6, 8];
 

@@ -1,0 +1,1914 @@
+{
+	"name": "A Star in the Sky",
+	"palette": { "accent": "#c9a6ff", "second": "#ffd36e" },
+	"stage": { "ambient": ["sins", "stars"], "bow": ["lucero"], "singerCameos": true, "farewell": { "who": "lucero", "at": 453.89 }, "logo": 3.5144, "cover": "AStarInTheSky/cover" },
+	"cues": [
+		{ "start": 6.92, "end": 8.7, "effect": "stars" },
+		{ "start": 10.04, "end": 11.84, "effect": "bloom" },
+		{ "start": 14.8, "end": 18.32, "effect": "heartbeat", "image": "common/memoriaHeart" },
+		{ "start": 29.02, "end": 33.84, "effect": "rain", "icon": "note" },
+		{ "start": 53.7, "end": 54.5, "effect": "bloom" },
+		{ "start": 53.7, "end": 57.6, "effect": "cameo", "who": "lucero", "side": "left" },
+		{ "start": 74.38, "end": 75.82, "effect": "beam" },
+		{ "start": 84.8, "end": 85.94, "effect": "bolt" },
+		{ "start": 95.16, "end": 97.1, "effect": "wave", "hit": true },
+		{ "start": 98.36, "end": 101.92, "effect": "rain", "icon": "sparkle" },
+		{ "start": 101.9, "end": 103.16, "effect": "stars", "hit": true },
+		{ "start": 112.0, "end": 113.18, "effect": "zoom" },
+		{ "start": 133.3, "end": 134.04, "effect": "paint" },
+		{ "start": 148.66, "end": 151.52, "effect": "focus" },
+		{ "start": 163.7, "end": 165.98, "effect": "prism" },
+		{ "start": 173.12, "end": 176.08, "effect": "mirror" },
+		{ "start": 207.3, "end": 208.5, "effect": "wave" },
+		{ "start": 208.56, "end": 209.8, "effect": "stars", "hit": true },
+		{ "start": 219.24, "end": 220.46, "effect": "stars", "hit": true },
+		{ "start": 230.62, "end": 234.46, "effect": "align" },
+		{ "start": 236.44, "end": 241.18, "effect": "vanish" },
+		{ "start": 259.0, "end": 261.74, "effect": "spotlight" },
+		{ "start": 285.84, "end": 288.32, "effect": "hush" },
+		{ "start": 294.56, "end": 295.7, "effect": "shake" },
+		{ "start": 299.38, "end": 301.08, "effect": "warp" },
+		{ "start": 304.02, "end": 325.0, "effect": "cameo", "who": "wrath", "side": "left" },
+		{ "start": 305.66, "end": 325.0, "effect": "cameo", "who": "greed", "side": "right" },
+		{ "start": 305.66, "end": 325.0, "effect": "join", "who": "greed" },
+		{ "start": 312.98, "end": 314.7, "effect": "frame" },
+		{ "start": 336.2, "end": 337.06, "effect": "comet" },
+		{ "start": 341.68, "end": 345.1, "effect": "embers" },
+		{ "start": 347.38, "end": 348.26, "effect": "bloom" },
+		{ "start": 368.56, "end": 370.0, "effect": "stars", "hit": true },
+		{ "start": 379.34, "end": 380.48, "effect": "stars", "hit": true },
+		{ "start": 390.02, "end": 391.08, "effect": "stars", "hit": true },
+		{ "start": 400.15, "end": 401.43, "effect": "stars", "hit": true },
+		{ "start": 410.9, "end": 412.16, "effect": "stars", "hit": true },
+		{ "start": 417.02, "end": 418.82, "effect": "warp" },
+		{ "start": 429.32, "end": 432.12, "effect": "hush" },
+		{ "start": 435.9, "end": 440.2, "effect": "hush" },
+		{ "start": 439.98, "end": 441.66, "effect": "hush" },
+		{ "start": 453.0, "end": 456.0, "effect": "blink" },
+		{ "start": 454.8, "end": 458.2, "effect": "spotlight" },
+		{ "start": 456.04, "end": 460.94, "effect": "title", "text": "It's the end for real" },
+		{ "start": 458.4, "end": 462.72, "effect": "heartbeat", "image": "common/memoriaHeart" },
+		{ "start": 466.38, "end": 470.04, "effect": "vanish" },
+		{ "start": 480.28, "end": 484.72, "effect": "rain", "icon": "star" },
+		{ "start": 484.02, "end": 485.04, "effect": "bloom" }
+	],
+	"lines": [
+		{
+			"start": 6.08,
+			"end": 8.3,
+			"section": "intro",
+			"style": "serif",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "A", "start": 6.08, "end": 6.2 },
+				{ "text": "new", "start": 6.36, "end": 6.76 },
+				{ "text": "star", "start": 6.92, "end": 8.3, "effect": "star", "motif": "star", "act": "twinkle" }
+			]
+		},
+		{
+			"start": 8.64,
+			"end": 11.44,
+			"section": "intro",
+			"style": "outline",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "Shines", "start": 8.64, "end": 9.34, "effect": "shine", "motif": "sparkle", "act": "shine" },
+				{ "text": "so", "start": 9.36, "end": 9.86 },
+				{ "text": "bright", "start": 10.04, "end": 11.44, "act": "shine" }
+			]
+		},
+		{
+			"start": 11.48,
+			"end": 13.42,
+			"section": "intro",
+			"style": "serif",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "A", "start": 11.48, "end": 11.6 },
+				{ "text": "new", "start": 11.68, "end": 12.08 },
+				{ "text": "star", "start": 12.24, "end": 13.42, "effect": "star", "act": "twinkle" }
+			]
+		},
+		{
+			"start": 13.96,
+			"end": 15.82,
+			"section": "intro",
+			"style": "outline",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "Comes", "start": 13.96, "end": 14.66 },
+				{ "text": "alive", "start": 14.8, "end": 15.82, "effect": "free", "act": "pulse" }
+			]
+		},
+		{
+			"start": 16.46,
+			"end": 21.2,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "It's", "start": 16.46, "end": 16.78 },
+				{ "text": "only", "start": 16.8, "end": 17.34, "mark": "underline" },
+				{ "text": "the", "start": 17.36, "end": 17.66 },
+				{ "text": "beginning", "start": 17.68, "end": 20.3, "act": "open" }
+			],
+			"echo": [
+				{ "text": "Ah,", "start": 19.7, "end": 20.25 },
+				{ "text": "ah", "start": 20.3, "end": 21.2 }
+			]
+		},
+		{
+			"start": 21.7,
+			"end": 26.52,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "The", "start": 21.7, "end": 21.9 },
+				{ "text": "start", "start": 21.92, "end": 22.42 },
+				{ "text": "of", "start": 22.44, "end": 22.64 },
+				{ "text": "something", "start": 22.66, "end": 23.34 },
+				{ "text": "new", "start": 23.36, "end": 24.72 }
+			],
+			"echo": [
+				{ "text": "Ah,", "start": 25.02, "end": 25.57 },
+				{ "text": "ah", "start": 25.62, "end": 26.52 }
+			]
+		},
+		{
+			"start": 26.94,
+			"end": 31.42,
+			"section": "verse",
+			"style": "staff",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "Like", "start": 26.94, "end": 27.42 },
+				{ "text": "a", "start": 27.44, "end": 27.66 },
+				{ "text": "song's", "start": 27.68, "end": 28.34 },
+				{ "text": "first", "start": 28.36, "end": 29.0 },
+				{ "text": "melody", "start": 29.02, "end": 30.84, "motif": "notes", "act": "pulse" }
+			],
+			"echo": [
+				{ "text": "Ah,", "start": 30.34, "end": 30.89 },
+				{ "text": "ah", "start": 30.94, "end": 31.42 }
+			]
+		},
+		{
+			"start": 31.42,
+			"end": 36.76,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "Or", "start": 31.42, "end": 31.66 },
+				{ "text": "the", "start": 31.68, "end": 31.88 },
+				{ "text": "first", "start": 31.96, "end": 32.62 },
+				{ "text": "line", "start": 32.64, "end": 33.76 },
+				{ "text": "of", "start": 33.8, "end": 34.08 },
+				{ "text": "a", "start": 34.12, "end": 34.34 },
+				{ "text": "book", "start": 34.36, "end": 35.28, "motif": "book", "act": "open" }
+			],
+			"echo": [
+				{ "text": "Ah,", "start": 35.66, "end": 36.21 },
+				{ "text": "ah", "start": 36.26, "end": 36.76 }
+			]
+		},
+		{
+			"start": 36.76,
+			"end": 43.12,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "You", "start": 36.76, "end": 36.92 },
+				{ "text": "can", "start": 36.98, "end": 37.22 },
+				{ "text": "smell", "start": 37.24, "end": 37.7 },
+				{ "text": "the", "start": 37.72, "end": 38.04 },
+				{ "text": "excitement", "start": 38.06, "end": 40.38 }
+			],
+			"echo": [
+				{ "text": "you", "start": 39.38, "end": 39.6 },
+				{ "text": "can", "start": 39.64, "end": 39.88 },
+				{ "text": "smell", "start": 39.9, "end": 40.36 },
+				{ "text": "the", "start": 40.38, "end": 40.7 },
+				{ "text": "excitement", "start": 40.72, "end": 43.12 }
+			]
+		},
+		{
+			"start": 41.98,
+			"end": 48.04,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "Great", "start": 41.98, "end": 42.42 },
+				{ "text": "adventures", "start": 42.44, "end": 43.3 },
+				{ "text": "to", "start": 43.32, "end": 43.46 },
+				{ "text": "come", "start": 43.66, "end": 45.96 }
+			],
+			"echo": [
+				{ "text": "excitement", "start": 40.72, "end": 43.12, "carry": true },
+				{ "text": "great", "start": 44.66, "end": 45.05 },
+				{ "text": "adventures", "start": 45.12, "end": 45.98 },
+				{ "text": "to", "start": 46.0, "end": 46.3 },
+				{ "text": "come", "start": 46.32, "end": 48.04 }
+			]
+		},
+		{
+			"start": 47.36,
+			"end": 53.66,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "Oh,", "start": 47.36, "end": 47.92 },
+				{ "text": "I", "start": 47.94, "end": 47.98 },
+				{ "text": "will", "start": 47.98, "end": 48.3 },
+				{ "text": "shine", "start": 48.32, "end": 48.7, "effect": "shine", "motif": "sparkle", "act": "shine" },
+				{ "text": "the", "start": 48.72, "end": 48.98 },
+				{ "text": "brightest", "start": 49.0, "end": 51.05, "act": "shine" }
+			],
+			"echo": [
+				{ "text": "come", "start": 46.32, "end": 48.04, "carry": true },
+				{ "text": "Oh,", "start": 50.03, "end": 50.38 },
+				{ "text": "I", "start": 50.42, "end": 50.6 },
+				{ "text": "will", "start": 50.62, "end": 50.94 },
+				{ "text": "shine", "start": 50.96, "end": 51.36 },
+				{ "text": "the", "start": 51.38, "end": 51.62 },
+				{ "text": "brightest", "start": 51.64, "end": 53.66 }
+			]
+		},
+		{
+			"start": 52.68,
+			"end": 58.62,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "'Cause", "start": 52.68, "end": 53.3 },
+				{ "text": "I", "start": 53.32, "end": 53.4 },
+				{ "text": "was", "start": 53.4, "end": 53.68 },
+				{ "text": "born", "start": 53.7, "end": 54.1 },
+				{ "text": "a", "start": 54.12, "end": 54.24 },
+				{ "text": "star", "start": 54.26, "end": 56.31, "effect": "star", "motif": "star", "act": "twinkle" }
+			],
+			"echo": [
+				{ "text": "brightest", "start": 51.64, "end": 53.66, "carry": true },
+				{ "text": "'cause", "start": 55.31, "end": 55.85 },
+				{ "text": "I", "start": 55.98, "end": 56.06 },
+				{ "text": "was", "start": 56.08, "end": 56.32 },
+				{ "text": "born", "start": 56.34, "end": 56.76 },
+				{ "text": "a", "start": 56.78, "end": 56.88 },
+				{ "text": "star", "start": 56.9, "end": 58.62 }
+			]
+		},
+		{
+			"start": 59.1,
+			"end": 63.12,
+			"section": "verse",
+			"style": "serif",
+			"singers": ["lust"],
+			"words": [
+				{ "text": "Illuminating", "start": 59.1, "end": 60.7, "effect": "shine", "motif": "sparkle", "act": "shine" },
+				{ "text": "the", "start": 60.72, "end": 61.0 },
+				{ "text": "nighttime", "start": 61.02, "end": 63.12 }
+			]
+		},
+		{
+			"start": 64.88,
+			"end": 69.18,
+			"section": "verse",
+			"style": "serif",
+			"singers": ["lust"],
+			"words": [
+				{ "text": "I'll", "start": 64.88, "end": 65.02 },
+				{ "text": "be", "start": 65.04, "end": 65.22 },
+				{ "text": "guiding", "start": 65.36, "end": 66.02, "motif": "lighthouse", "act": "shine" },
+				{ "text": "the", "start": 66.04, "end": 66.36 },
+				{ "text": "way", "start": 66.38, "end": 67.68 },
+				{ "text": "home", "start": 67.7, "end": 69.18 }
+			]
+		},
+		{
+			"start": 69.7,
+			"end": 73.9,
+			"section": "verse",
+			"style": "typewriter",
+			"singers": ["lust"],
+			"words": [
+				{ "text": "When", "start": 69.7, "end": 69.9 },
+				{ "text": "great", "start": 70.02, "end": 70.42 },
+				{ "text": "adventures", "start": 70.46, "end": 71.4 },
+				{ "text": "come", "start": 71.68, "end": 72.3 },
+				{ "text": "to", "start": 72.34, "end": 72.76 },
+				{ "text": "an", "start": 72.78, "end": 73.14 },
+				{ "text": "end", "start": 73.16, "end": 73.9 }
+			]
+		},
+		{
+			"start": 73.92,
+			"end": 80.6,
+			"section": "verse",
+			"style": "spread",
+			"singers": ["lust"],
+			"words": [
+				{ "text": "I'm", "start": 73.92, "end": 74.04 },
+				{ "text": "the", "start": 74.06, "end": 74.36 },
+				{ "text": "beacon", "start": 74.38, "end": 75.42, "effect": "shine" },
+				{ "text": "of", "start": 75.44, "end": 75.68 },
+				{ "text": "light", "start": 75.7, "end": 76.3, "act": "shine" },
+				{ "text": "to", "start": 76.34, "end": 76.7 },
+				{ "text": "follow", "start": 77.0, "end": 80.6 }
+			]
+		},
+		{
+			"start": 80.62,
+			"end": 85.54,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["pride"],
+			"show": 80.27,
+			"words": [
+				{ "text": "Soaring", "start": 80.62, "end": 81.46, "effect": "sky", "act": "fly" },
+				{ "text": "across", "start": 81.48, "end": 82.0 },
+				{ "text": "the", "start": 82.04, "end": 82.24 },
+				{ "text": "sky,", "start": 82.26, "end": 82.9 },
+				{ "text": "like", "start": 83.34, "end": 83.76 },
+				{ "text": "a", "start": 83.78, "end": 83.96 },
+				{ "text": "fire", "start": 83.98, "end": 84.78, "effect": "fire", "motif": "flame" },
+				{ "text": "ignite", "start": 84.8, "end": 85.54, "effect": "fire" }
+			]
+		},
+		{
+			"start": 85.74,
+			"end": 90.68,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["pride"],
+			"words": [
+				{ "text": "Your", "start": 85.74, "end": 86.36 },
+				{ "text": "heart,", "start": 86.38, "end": 86.94, "effect": "heart", "act": "pulse" },
+				{ "text": "to", "start": 87.0, "end": 87.38 },
+				{ "text": "guide", "start": 87.66, "end": 88.36, "motif": "lighthouse", "act": "shine" },
+				{ "text": "you", "start": 88.36, "end": 88.92 },
+				{ "text": "where", "start": 88.94, "end": 89.74 },
+				{ "text": "you", "start": 89.76, "end": 90.0 },
+				{ "text": "want", "start": 90.02, "end": 90.68 }
+			]
+		},
+		{
+			"start": 91.2,
+			"end": 96.7,
+			"section": "verse",
+			"style": "serif",
+			"singers": ["pride"],
+			"words": [
+				{ "text": "Spread", "start": 91.2, "end": 91.8 },
+				{ "text": "our", "start": 91.82, "end": 92.0 },
+				{ "text": "wings", "start": 92.02, "end": 92.32, "effect": "sky", "motif": "wings", "act": "fly" },
+				{ "text": "for", "start": 92.34, "end": 92.68 },
+				{ "text": "the", "start": 92.7, "end": 92.96 },
+				{ "text": "first", "start": 92.98, "end": 93.66 },
+				{ "text": "time", "start": 93.7, "end": 94.4 },
+				{ "text": "and", "start": 94.42, "end": 94.62 },
+				{ "text": "feel", "start": 94.64, "end": 95.14 },
+				{ "text": "alive", "start": 95.16, "end": 96.7, "act": "pulse" }
+			]
+		},
+		{
+			"start": 96.72,
+			"end": 101.24,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["pride"],
+			"words": [
+				{ "text": "Everything", "start": 96.72, "end": 97.7, "mark": "underline" },
+				{ "text": "that", "start": 97.72, "end": 97.98 },
+				{ "text": "you", "start": 98.0, "end": 98.34 },
+				{ "text": "dream", "start": 98.36, "end": 98.92, "effect": "dream", "motif": "spiral" },
+				{ "text": "is", "start": 98.94, "end": 99.06 },
+				{ "text": "waiting", "start": 99.06, "end": 99.98 },
+				{ "text": "for", "start": 100.0, "end": 100.62 },
+				{ "text": "you", "start": 100.64, "end": 101.24 }
+			]
+		},
+		{
+			"start": 101.44,
+			"end": 104.02,
+			"section": "chorus",
+			"style": "plain",
+			"singers": ["lust", "pride", "lucero"],
+			"words": [
+				{ "text": "A", "start": 101.44, "end": 101.88 },
+				{ "text": "star", "start": 101.9, "end": 102.76, "effect": "star", "motif": "star", "act": "twinkle" },
+				{ "text": "in", "start": 102.78, "end": 103.0 },
+				{ "text": "the", "start": 103.02, "end": 103.24 },
+				{ "text": "sky", "start": 103.26, "end": 104.02 }
+			]
+		},
+		{
+			"start": 104.14,
+			"end": 107.08,
+			"section": "chorus",
+			"style": "highlight",
+			"singers": ["lust", "pride", "lucero"],
+			"words": [
+				{ "text": "Infinite", "start": 104.14, "end": 105.84, "effect": "free", "act": "zoomin" },
+				{ "text": "smiles", "start": 105.86, "end": 106.78 }
+			]
+		},
+		{
+			"start": 106.8,
+			"end": 108.98,
+			"section": "chorus",
+			"style": "highlight",
+			"singers": ["lust", "pride", "lucero"],
+			"words": [
+				{ "text": "I", "start": 106.8, "end": 107.0 },
+				{ "text": "feel", "start": 107.02, "end": 107.46 },
+				{ "text": "alright", "start": 107.48, "end": 108.98, "motif": "check", "act": "bounce" }
+			]
+		},
+		{
+			"start": 109.46,
+			"end": 111.68,
+			"section": "chorus",
+			"style": "plain",
+			"singers": ["lust", "pride", "lucero"],
+			"words": [
+				{ "text": "I", "start": 109.46, "end": 109.64 },
+				{ "text": "feel", "start": 109.66, "end": 110.14 },
+				{ "text": "alive", "start": 110.16, "end": 111.68, "effect": "free", "act": "pulse" }
+			]
+		},
+		{
+			"start": 112.0,
+			"end": 116.04,
+			"section": "verse",
+			"style": "serif",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "Growing", "start": 112.0, "end": 112.78 },
+				{ "text": "up", "start": 112.8, "end": 113.42, "act": "rise" },
+				{ "text": "in", "start": 113.44, "end": 113.68 },
+				{ "text": "the", "start": 113.7, "end": 113.88 },
+				{ "text": "sky", "start": 113.9, "end": 116.04, "effect": "sky" }
+			]
+		},
+		{
+			"start": 116.66,
+			"end": 121.38,
+			"section": "verse",
+			"style": "serif",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "So", "start": 116.66, "end": 117.3 },
+				{ "text": "many", "start": 117.32, "end": 118.6 },
+				{ "text": "things", "start": 118.62, "end": 119.34 },
+				{ "text": "to", "start": 119.36, "end": 119.96 },
+				{ "text": "do", "start": 119.98, "end": 121.38 }
+			]
+		},
+		{
+			"start": 122.64,
+			"end": 126.54,
+			"section": "verse",
+			"style": "spread",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "Find", "start": 122.64, "end": 123.02 },
+				{ "text": "new", "start": 123.04, "end": 123.34 },
+				{ "text": "meanings", "start": 123.36, "end": 124.38, "motif": "key", "act": "spin" },
+				{ "text": "of", "start": 124.4, "end": 124.66 },
+				{ "text": "life", "start": 124.68, "end": 126.54 }
+			]
+		},
+		{
+			"start": 127.32,
+			"end": 131.9,
+			"section": "verse",
+			"style": "typewriter",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "But", "start": 127.32, "end": 128.1 },
+				{ "text": "I", "start": 128.14, "end": 128.66 },
+				{ "text": "keep", "start": 128.68, "end": 129.34 },
+				{ "text": "the", "start": 129.36, "end": 129.94 },
+				{ "text": "same", "start": 129.98, "end": 130.66 },
+				{ "text": "room", "start": 130.7, "end": 131.9 }
+			]
+		},
+		{
+			"start": 132.78,
+			"end": 139.45,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "Ain't", "start": 132.78, "end": 133.08 },
+				{ "text": "it", "start": 133.1, "end": 133.28 },
+				{ "text": "fun", "start": 133.3, "end": 133.64 },
+				{ "text": "to", "start": 133.66, "end": 134.0 },
+				{ "text": "be", "start": 134.02, "end": 134.32 },
+				{ "text": "living?", "start": 134.34, "end": 136.72 }
+			],
+			"echo": [
+				{ "text": "Ain't", "start": 135.44, "end": 135.74 },
+				{ "text": "it", "start": 135.76, "end": 135.9 },
+				{ "text": "fun", "start": 135.96, "end": 136.22 },
+				{ "text": "to", "start": 136.3, "end": 136.46 },
+				{ "text": "be", "start": 136.68, "end": 136.8 },
+				{ "text": "living", "start": 136.98, "end": 139.45 }
+			]
+		},
+		{
+			"start": 138.1,
+			"end": 144.41,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "Outer", "start": 138.1, "end": 138.54 },
+				{ "text": "space", "start": 138.56, "end": 139.1 },
+				{ "text": "in", "start": 139.12, "end": 139.34 },
+				{ "text": "the", "start": 139.36, "end": 139.66 },
+				{ "text": "wild", "start": 139.7, "end": 141.9 }
+			],
+			"echo": [
+				{ "text": "living", "start": 136.98, "end": 139.45, "carry": true },
+				{ "text": "outer", "start": 140.7, "end": 141.15 },
+				{ "text": "space", "start": 141.22, "end": 141.76 },
+				{ "text": "in", "start": 141.78, "end": 142.0 },
+				{ "text": "the", "start": 142.02, "end": 142.34 },
+				{ "text": "wild", "start": 142.36, "end": 144.41 }
+			]
+		},
+		{
+			"start": 143.42,
+			"end": 149.8,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "All", "start": 143.42, "end": 143.66 },
+				{ "text": "the", "start": 143.7, "end": 143.94 },
+				{ "text": "things", "start": 143.98, "end": 144.36 },
+				{ "text": "that", "start": 144.38, "end": 144.7 },
+				{ "text": "I'm", "start": 144.7, "end": 144.98 },
+				{ "text": "feeling", "start": 145.0, "end": 147.02 }
+			],
+			"echo": [
+				{ "text": "wild", "start": 142.36, "end": 144.41, "carry": true },
+				{ "text": "all", "start": 146.04, "end": 146.3 },
+				{ "text": "the", "start": 146.34, "end": 146.58 },
+				{ "text": "things", "start": 146.6, "end": 147.02 },
+				{ "text": "that", "start": 147.04, "end": 147.4 },
+				{ "text": "I'm", "start": 147.42, "end": 147.64 },
+				{ "text": "feeling", "start": 147.66, "end": 149.8 }
+			]
+		},
+		{
+			"start": 148.66,
+			"end": 153.6,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "Memories", "start": 148.66, "end": 149.72, "motif": "spiral", "act": "remember" },
+				{ "text": "in", "start": 149.74, "end": 149.94 },
+				{ "text": "my", "start": 149.98, "end": 150.32 },
+				{ "text": "mind", "start": 150.34, "end": 152.49 }
+			],
+			"echo": [
+				{ "text": "feeling", "start": 147.66, "end": 149.8, "carry": true },
+				{ "text": "memories", "start": 151.26, "end": 152.35 },
+				{ "text": "in", "start": 152.4, "end": 152.62 },
+				{ "text": "my", "start": 152.64, "end": 152.98 },
+				{ "text": "mind", "start": 153.0, "end": 153.6 }
+			]
+		},
+		{
+			"start": 153.76,
+			"end": 155.64,
+			"section": "bridge",
+			"style": "stairs",
+			"singers": ["sloth"],
+			"words": [
+				{ "text": "In", "start": 153.76, "end": 154.0 },
+				{ "text": "my", "start": 154.02, "end": 154.32 },
+				{ "text": "mind", "start": 154.34, "end": 155.64 }
+			]
+		},
+		{
+			"start": 156.7,
+			"end": 160.29,
+			"section": "bridge",
+			"style": "outline",
+			"singers": ["sloth"],
+			"words": [
+				{ "text": "There's", "start": 156.7, "end": 157.3 },
+				{ "text": "far", "start": 157.32, "end": 158.16 },
+				{ "text": "and", "start": 158.18, "end": 158.58 },
+				{ "text": "few", "start": 158.6, "end": 159.32 },
+				{ "text": "between", "start": 159.34, "end": 160.29 }
+			]
+		},
+		{
+			"start": 162.1,
+			"end": 165.58,
+			"section": "bridge",
+			"style": "serif",
+			"singers": ["sloth"],
+			"words": [
+				{ "text": "Unlimited", "start": 162.1, "end": 163.66 },
+				{ "text": "realities", "start": 163.7, "end": 165.58 }
+			]
+		},
+		{
+			"start": 167.06,
+			"end": 171.62,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["sloth"],
+			"words": [
+				{ "text": "But", "start": 167.06, "end": 167.32 },
+				{ "text": "this", "start": 167.38, "end": 168.0 },
+				{ "text": "where", "start": 168.02, "end": 168.84 },
+				{ "text": "I", "start": 168.86, "end": 169.32 },
+				{ "text": "wanna", "start": 169.32, "end": 170.3 },
+				{ "text": "be", "start": 170.32, "end": 170.8 }
+			],
+			"echo": [
+				{ "text": "be", "start": 171.32, "end": 171.62 }
+			]
+		},
+		{
+			"start": 172.02,
+			"end": 176.66,
+			"section": "verse",
+			"style": "serif",
+			"singers": ["sloth"],
+			"words": [
+				{ "text": "Figuring", "start": 172.02, "end": 172.8 },
+				{ "text": "out", "start": 172.82, "end": 173.12 },
+				{ "text": "who", "start": 173.12, "end": 174.08 },
+				{ "text": "I'm", "start": 174.1, "end": 174.6 },
+				{ "text": "meant", "start": 174.62, "end": 175.3 },
+				{ "text": "to", "start": 175.32, "end": 175.46 },
+				{ "text": "be", "start": 175.62, "end": 176.66 }
+			]
+		},
+		{
+			"start": 176.68,
+			"end": 179.38,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["sloth"],
+			"words": [
+				{ "text": "My", "start": 176.68, "end": 176.96 },
+				{ "text": "thoughts", "start": 176.98, "end": 177.68, "act": "scatter" },
+				{ "text": "run", "start": 177.7, "end": 178.28 },
+				{ "text": "free", "start": 178.3, "end": 179.38, "effect": "free", "motif": "unlock", "act": "free" }
+			]
+		},
+		{
+			"start": 179.4,
+			"end": 181.78,
+			"section": "verse",
+			"style": "spread",
+			"singers": ["sloth"],
+			"words": [
+				{ "text": "Inside", "start": 179.4, "end": 180.44 },
+				{ "text": "of", "start": 180.46, "end": 180.96 },
+				{ "text": "me", "start": 180.98, "end": 181.78 }
+			]
+		},
+		{
+			"start": 182.66,
+			"end": 185.18,
+			"section": "verse",
+			"style": "typewriter",
+			"singers": ["sloth"],
+			"words": [
+				{ "text": "Subconscious", "start": 182.66, "end": 183.9 },
+				{ "text": "therapy", "start": 183.96, "end": 185.18 }
+			]
+		},
+		{
+			"start": 186.66,
+			"end": 191.34,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["gluttony"],
+			"words": [
+				{ "text": "I", "start": 186.66, "end": 187.24 },
+				{ "text": "can't", "start": 187.32, "end": 187.94 },
+				{ "text": "tell", "start": 187.98, "end": 188.64 },
+				{ "text": "how", "start": 188.66, "end": 189.3 },
+				{ "text": "far", "start": 189.32, "end": 190.02 },
+				{ "text": "we'll", "start": 190.04, "end": 190.68 },
+				{ "text": "go", "start": 190.7, "end": 191.34 }
+			]
+		},
+		{
+			"start": 191.36,
+			"end": 196.56,
+			"section": "verse",
+			"style": "spread",
+			"singers": ["gluttony"],
+			"words": [
+				{ "text": "But", "start": 191.36, "end": 192.1 },
+				{ "text": "only", "start": 192.12, "end": 193.3, "mark": "underline" },
+				{ "text": "faith", "start": 193.32, "end": 194.0 },
+				{ "text": "can", "start": 194.02, "end": 194.58 },
+				{ "text": "feed", "start": 195.0, "end": 195.52 },
+				{ "text": "your", "start": 195.54, "end": 195.98 },
+				{ "text": "soul", "start": 196.0, "end": 196.56, "act": "shine", "ink": "#d9b8ff" }
+			]
+		},
+		{
+			"start": 196.66,
+			"end": 198.44,
+			"section": "verse",
+			"style": "spread",
+			"singers": ["gluttony"],
+			"words": [
+				{ "text": "Nothing", "start": 196.66, "end": 197.04 },
+				{ "text": "even", "start": 197.06, "end": 197.34 },
+				{ "text": "matters", "start": 197.36, "end": 198.44 }
+			]
+		},
+		{
+			"start": 198.72,
+			"end": 200.38,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["gluttony"],
+			"words": [
+				{ "text": "If", "start": 198.72, "end": 198.82 },
+				{ "text": "you're", "start": 198.82, "end": 198.98 },
+				{ "text": "feeling", "start": 198.98, "end": 199.3 },
+				{ "text": "present", "start": 199.32, "end": 200.38, "act": "shine", "ink": "#ffd27a" }
+			]
+		},
+		{
+			"start": 200.68,
+			"end": 204.26,
+			"section": "verse",
+			"style": "serif",
+			"singers": ["gluttony"],
+			"words": [
+				{ "text": "Like", "start": 200.68, "end": 200.96 },
+				{ "text": "the", "start": 200.98, "end": 201.1 },
+				{ "text": "stars", "start": 201.12, "end": 201.58, "effect": "star", "motif": "star", "act": "twinkle" },
+				{ "text": "above,", "start": 201.6, "end": 202.24 },
+				{ "text": "oh,", "start": 202.44, "end": 202.84 },
+				{ "text": "you", "start": 202.86, "end": 202.98 },
+				{ "text": "know", "start": 202.98, "end": 203.5 },
+				{ "text": "you", "start": 203.52, "end": 203.64 },
+				{ "text": "know", "start": 203.64, "end": 204.26 }
+			]
+		},
+		{
+			"start": 204.72,
+			"end": 208.1,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["gluttony"],
+			"words": [
+				{ "text": "Everything", "start": 204.72, "end": 205.64, "mark": "underline" },
+				{ "text": "goes", "start": 206.0, "end": 206.68 },
+				{ "text": "with", "start": 206.7, "end": 206.92 },
+				{ "text": "the", "start": 207.0, "end": 207.28 },
+				{ "text": "flow", "start": 207.3, "end": 208.1, "effect": "wave", "act": "wave" }
+			]
+		},
+		{
+			"start": 208.12,
+			"end": 210.74,
+			"section": "chorus",
+			"style": "plain",
+			"singers": ["sloth", "gluttony", "lucero"],
+			"words": [
+				{ "text": "A", "start": 208.12, "end": 208.54 },
+				{ "text": "star", "start": 208.56, "end": 209.4, "effect": "star", "act": "twinkle" },
+				{ "text": "in", "start": 209.42, "end": 209.64 },
+				{ "text": "the", "start": 209.66, "end": 209.86 },
+				{ "text": "sky", "start": 209.88, "end": 210.74 }
+			]
+		},
+		{
+			"start": 210.76,
+			"end": 213.74,
+			"section": "chorus",
+			"style": "highlight",
+			"singers": ["sloth", "gluttony", "lucero"],
+			"words": [
+				{ "text": "Infinite", "start": 210.76, "end": 212.56, "effect": "free", "act": "zoomin" },
+				{ "text": "smiles", "start": 212.56, "end": 213.44 }
+			]
+		},
+		{
+			"start": 213.46,
+			"end": 216.42,
+			"section": "chorus",
+			"style": "highlight",
+			"singers": ["sloth", "gluttony", "lucero"],
+			"words": [
+				{ "text": "I", "start": 213.46, "end": 213.66 },
+				{ "text": "feel", "start": 213.68, "end": 214.18 },
+				{ "text": "alright", "start": 214.2, "end": 216.1, "motif": "check", "act": "bounce" }
+			],
+			"echo": [
+				{ "text": "alright", "start": 214.53, "end": 216.42 }
+			]
+		},
+		{
+			"start": 216.13,
+			"end": 218.43,
+			"section": "chorus",
+			"style": "plain",
+			"singers": ["sloth", "gluttony", "lucero"],
+			"show": 215.78,
+			"words": [
+				{ "text": "I", "start": 216.13, "end": 216.35 },
+				{ "text": "feel", "start": 216.37, "end": 216.83 },
+				{ "text": "alive", "start": 216.85, "end": 218.43, "effect": "free", "act": "pulse" }
+			],
+			"echo": [
+				{ "text": "alright", "start": 214.53, "end": 216.42, "carry": true },
+				{ "text": "alive", "start": 217.1, "end": 218.24 }
+			]
+		},
+		{
+			"start": 218.74,
+			"end": 221.34,
+			"section": "chorus",
+			"style": "plain",
+			"singers": ["sloth", "gluttony", "lucero"],
+			"words": [
+				{ "text": "A", "start": 218.74, "end": 219.22 },
+				{ "text": "star", "start": 219.24, "end": 220.06, "effect": "star", "motif": "star", "act": "twinkle" },
+				{ "text": "in", "start": 220.08, "end": 220.32 },
+				{ "text": "the", "start": 220.34, "end": 220.54 },
+				{ "text": "sky", "start": 220.56, "end": 221.34 }
+			]
+		},
+		{
+			"start": 221.36,
+			"end": 224.42,
+			"section": "chorus",
+			"style": "outline",
+			"singers": ["sloth", "gluttony", "lucero"],
+			"words": [
+				{ "text": "Lighting", "start": 221.36, "end": 222.6, "effect": "shine", "motif": "sparkle", "act": "neon" },
+				{ "text": "the", "start": 222.62, "end": 223.3 },
+				{ "text": "night", "start": 223.32, "end": 224.11, "act": "dark" }
+			]
+		},
+		{
+			"start": 224.13,
+			"end": 227.1,
+			"section": "chorus",
+			"style": "highlight",
+			"singers": ["sloth", "gluttony", "lucero"],
+			"words": [
+				{ "text": "I", "start": 224.13, "end": 224.31 },
+				{ "text": "feel", "start": 224.33, "end": 224.77 },
+				{ "text": "alright", "start": 224.77, "end": 226.77, "motif": "check", "act": "bounce" }
+			],
+			"echo": [
+				{ "text": "alright", "start": 225.11, "end": 227.1 }
+			]
+		},
+		{
+			"start": 226.8,
+			"end": 229.48,
+			"section": "chorus",
+			"style": "plain",
+			"singers": ["sloth", "gluttony", "lucero"],
+			"show": 226.45,
+			"words": [
+				{ "text": "I", "start": 226.8, "end": 226.98 },
+				{ "text": "feel", "start": 227.0, "end": 227.5 },
+				{ "text": "alive", "start": 227.52, "end": 229.18, "effect": "free", "act": "pulse" }
+			],
+			"echo": [
+				{ "text": "alright", "start": 225.11, "end": 227.1, "carry": true },
+				{ "text": "alive", "start": 227.85, "end": 229.48 }
+			]
+		},
+		{
+			"start": 230.08,
+			"end": 234.69,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "And", "start": 230.08, "end": 230.32 },
+				{ "text": "the", "start": 230.34, "end": 230.6 },
+				{ "text": "planets", "start": 230.62, "end": 231.46, "motif": "planet" },
+				{ "text": "around", "start": 231.48, "end": 232.32 },
+				{ "text": "me", "start": 232.34, "end": 234.4 }
+			],
+			"echo": [
+				{ "text": "Ah", "start": 233.02, "end": 234.69 }
+			]
+		},
+		{
+			"start": 235.3,
+			"end": 240.14,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "Maybe", "start": 235.3, "end": 236.02 },
+				{ "text": "they'll", "start": 236.04, "end": 236.44 },
+				{ "text": "disappear", "start": 236.44, "end": 239.18, "effect": "fade", "act": "dissolve" }
+			],
+			"echo": [
+				{ "text": "Ah", "start": 238.36, "end": 240.14 }
+			]
+		},
+		{
+			"start": 240.68,
+			"end": 245.47,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "'Cause", "start": 240.68, "end": 241.02 },
+				{ "text": "nothing's", "start": 241.02, "end": 241.78 },
+				{ "text": "everlasting", "start": 241.8, "end": 245.14 }
+			],
+			"echo": [
+				{ "text": "Ah", "start": 243.69, "end": 245.47 }
+			]
+		},
+		{
+			"start": 246.0,
+			"end": 250.77,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "But", "start": 246.0, "end": 246.46 },
+				{ "text": "it's", "start": 246.48, "end": 246.82 },
+				{ "text": "okay,", "start": 246.84, "end": 247.36, "motif": "check" },
+				{ "text": "no", "start": 247.38, "end": 247.66 },
+				{ "text": "fears", "start": 247.68, "end": 249.74 }
+			],
+			"echo": [
+				{ "text": "Ah", "start": 249.02, "end": 250.77 }
+			]
+		},
+		{
+			"start": 250.66,
+			"end": 252.72,
+			"section": "verse",
+			"style": "serif",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "Some", "start": 250.66, "end": 250.98 },
+				{ "text": "leave", "start": 251.0, "end": 251.34 },
+				{ "text": "sooner", "start": 251.36, "end": 251.82 },
+				{ "text": "than", "start": 251.84, "end": 252.06 },
+				{ "text": "others", "start": 252.08, "end": 252.72 }
+			]
+		},
+		{
+			"start": 253.1,
+			"end": 255.64,
+			"section": "verse",
+			"style": "serif",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "It", "start": 253.1, "end": 253.28 },
+				{ "text": "takes", "start": 253.3, "end": 253.72 },
+				{ "text": "you", "start": 253.74, "end": 254.0 },
+				{ "text": "by", "start": 254.02, "end": 254.3 },
+				{ "text": "surprise", "start": 254.32, "end": 255.64 }
+			]
+		},
+		{
+			"start": 256.24,
+			"end": 258.36,
+			"section": "verse",
+			"style": "typewriter",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "I", "start": 256.24, "end": 256.36 },
+				{ "text": "guess", "start": 256.36, "end": 256.72 },
+				{ "text": "when", "start": 256.74, "end": 257.0 },
+				{ "text": "you", "start": 257.02, "end": 257.16 },
+				{ "text": "get", "start": 257.18, "end": 257.4 },
+				{ "text": "older", "start": 257.42, "end": 258.36 }
+			]
+		},
+		{
+			"start": 258.4,
+			"end": 261.42,
+			"section": "verse",
+			"style": "serif",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "You", "start": 258.4, "end": 258.62 },
+				{ "text": "find", "start": 258.64, "end": 258.98 },
+				{ "text": "secrets", "start": 259.0, "end": 259.74, "motif": "key", "act": "spin" },
+				{ "text": "of", "start": 259.78, "end": 259.98 },
+				{ "text": "life", "start": 260.0, "end": 261.42 }
+			]
+		},
+		{
+			"start": 282.76,
+			"end": 285.26,
+			"section": "verse",
+			"style": "spread",
+			"singers": ["greed"],
+			"words": [
+				{ "text": "In", "start": 282.76, "end": 283.02 },
+				{ "text": "the", "start": 283.04, "end": 283.28 },
+				{ "text": "echoes", "start": 283.3, "end": 283.96, "act": "echo" },
+				{ "text": "of", "start": 283.98, "end": 284.22 },
+				{ "text": "the", "start": 284.24, "end": 284.46 },
+				{ "text": "past", "start": 284.56, "end": 285.26 }
+			]
+		},
+		{
+			"start": 285.34,
+			"end": 287.6,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["greed"],
+			"words": [
+				{ "text": "Casted", "start": 285.34, "end": 285.8 },
+				{ "text": "shadows", "start": 285.84, "end": 286.52, "effect": "dark", "act": "dark" },
+				{ "text": "push", "start": 286.56, "end": 286.86 },
+				{ "text": "me", "start": 286.9, "end": 287.2 },
+				{ "text": "back", "start": 287.24, "end": 287.6 }
+			]
+		},
+		{
+			"start": 288.0,
+			"end": 290.46,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["greed"],
+			"words": [
+				{ "text": "Memories", "start": 288.0, "end": 288.54 },
+				{ "text": "like", "start": 288.58, "end": 288.84 },
+				{ "text": "a", "start": 288.96, "end": 289.2 },
+				{ "text": "river", "start": 289.22, "end": 289.82, "effect": "wave", "motif": "waves", "act": "wave" },
+				{ "text": "flow", "start": 289.86, "end": 290.46, "act": "wave" }
+			]
+		},
+		{
+			"start": 290.48,
+			"end": 293.18,
+			"section": "verse",
+			"style": "serif",
+			"singers": ["greed"],
+			"words": [
+				{ "text": "Where", "start": 290.48, "end": 290.66 },
+				{ "text": "innocence", "start": 290.8, "end": 291.96 },
+				{ "text": "used", "start": 291.98, "end": 292.12 },
+				{ "text": "to", "start": 292.18, "end": 292.42 },
+				{ "text": "glow", "start": 292.46, "end": 293.18, "effect": "shine", "motif": "sparkle", "act": "shine" }
+			]
+		},
+		{
+			"start": 293.66,
+			"end": 299.19,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["greed"],
+			"words": [
+				{ "text": "New", "start": 293.66, "end": 293.98 },
+				{ "text": "problems", "start": 294.0, "end": 294.54 },
+				{ "text": "knocking", "start": 294.56, "end": 295.3, "motif": "door", "act": "open" },
+				{ "text": "on", "start": 295.32, "end": 295.54 },
+				{ "text": "the", "start": 295.56, "end": 295.86 },
+				{ "text": "door", "start": 295.9, "end": 298.06 }
+			],
+			"echo": [
+				{ "text": "the", "start": 297.66, "end": 297.85, "singers": ["wrath"] },
+				{ "text": "door", "start": 298.06, "end": 299.19, "singers": ["wrath"] }
+			]
+		},
+		{
+			"start": 298.4,
+			"end": 304.06,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["greed"],
+			"words": [
+				{ "text": "Uncharted", "start": 298.4, "end": 299.24 },
+				{ "text": "galaxies", "start": 299.38, "end": 300.68, "motif": "planet" },
+				{ "text": "I", "start": 300.7, "end": 300.82 },
+				{ "text": "explore", "start": 300.82, "end": 302.67 }
+			],
+			"echo": [
+				{ "text": "door", "start": 298.06, "end": 299.19, "singers": ["wrath"], "carry": true },
+				{ "text": "Oh,", "start": 302.4, "end": 302.7, "singers": ["wrath"] },
+				{ "text": "yeah", "start": 302.98, "end": 304.06, "singers": ["wrath"] }
+			]
+		},
+		{
+			"start": 304.02,
+			"end": 309.94,
+			"section": "verse",
+			"style": "staff",
+			"singers": ["wrath"],
+			"words": [
+				{ "text": "Life's", "start": 304.02, "end": 304.58 },
+				{ "text": "melody", "start": 304.68, "end": 306.32 },
+				{ "text": "has", "start": 306.36, "end": 306.64 },
+				{ "text": "changed", "start": 306.66, "end": 307.22 },
+				{ "text": "its", "start": 307.24, "end": 307.6 },
+				{ "text": "key", "start": 307.66, "end": 308.62, "motif": "key", "act": "spin" }
+			],
+			"echo": [
+				{ "text": "melody", "start": 305.66, "end": 307.34, "singers": ["greed"] },
+				{ "text": "its", "start": 308.4, "end": 308.62, "singers": ["greed"] },
+				{ "text": "key", "start": 308.68, "end": 309.94, "singers": ["greed"] }
+			]
+		},
+		{
+			"start": 309.3,
+			"end": 315.45,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["wrath"],
+			"words": [
+				{ "text": "From", "start": 309.3, "end": 310.0 },
+				{ "text": "the", "start": 310.02, "end": 310.3 },
+				{ "text": "black", "start": 310.34, "end": 310.92 },
+				{ "text": "hole,", "start": 310.96, "end": 311.74 },
+				{ "text": "I'm", "start": 311.76, "end": 311.92 },
+				{ "text": "breaking", "start": 311.96, "end": 312.9, "effect": "shake", "act": "break" },
+				{ "text": "free", "start": 312.98, "end": 314.3, "motif": "unlock", "act": "free" }
+			],
+			"echo": [
+				{ "text": "key", "start": 308.68, "end": 309.94, "singers": ["greed"], "carry": true },
+				{ "text": "breaking", "start": 313.7, "end": 314.26, "singers": ["greed"] },
+				{ "text": "free", "start": 314.36, "end": 315.45, "singers": ["greed"] }
+			]
+		},
+		{
+			"start": 315.0,
+			"end": 319.56,
+			"section": "verse",
+			"style": "serif",
+			"singers": ["wrath"],
+			"words": [
+				{ "text": "In", "start": 315.0, "end": 315.12 },
+				{ "text": "the", "start": 315.14, "end": 315.36 },
+				{ "text": "rhythm", "start": 315.38, "end": 315.92, "motif": "notes", "act": "pulse" },
+				{ "text": "of", "start": 315.96, "end": 316.22 },
+				{ "text": "this", "start": 316.24, "end": 316.52 },
+				{ "text": "scene,", "start": 316.54, "end": 317.0 },
+				{ "text": "now", "start": 317.34, "end": 317.8 },
+				{ "text": "I", "start": 317.82, "end": 317.92 },
+				{ "text": "am", "start": 317.92, "end": 318.18 },
+				{ "text": "lost", "start": 318.2, "end": 318.6 },
+				{ "text": "in", "start": 318.62, "end": 318.86 },
+				{ "text": "the", "start": 318.9, "end": 319.08 },
+				{ "text": "beat", "start": 319.18, "end": 319.56, "act": "pulse" }
+			],
+			"echo": [
+				{ "text": "free", "start": 314.36, "end": 315.45, "singers": ["greed"], "carry": true }
+			]
+		},
+		{
+			"start": 319.98,
+			"end": 324.88,
+			"section": "verse",
+			"style": "typewriter",
+			"singers": ["wrath"],
+			"words": [
+				{ "text": "Challenges", "start": 319.98, "end": 320.84 },
+				{ "text": "around,", "start": 321.08, "end": 321.7 },
+				{ "text": "standing", "start": 321.92, "end": 322.52, "singers": ["wrath", "greed"] },
+				{ "text": "tall,", "start": 322.54, "end": 323.56, "singers": ["wrath", "greed"] },
+				{ "text": "I", "start": 323.58, "end": 323.72, "singers": ["wrath", "greed"] },
+				{ "text": "won't", "start": 323.74, "end": 323.96, "singers": ["wrath", "greed"] },
+				{ "text": "fall", "start": 323.98, "end": 324.88, "singers": ["wrath", "greed"] }
+			]
+		},
+		{
+			"start": 325.04,
+			"end": 329.6,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["envy"],
+			"words": [
+				{ "text": "Yeah,", "start": 325.04, "end": 325.78 },
+				{ "text": "I", "start": 325.8, "end": 325.82 },
+				{ "text": "may", "start": 325.82, "end": 326.0 },
+				{ "text": "not", "start": 326.02, "end": 326.28 },
+				{ "text": "shine", "start": 326.3, "end": 326.56, "effect": "shine", "motif": "sparkle" },
+				{ "text": "as", "start": 326.58, "end": 326.66 },
+				{ "text": "bright", "start": 326.66, "end": 327.04 },
+				{ "text": "as", "start": 327.06, "end": 327.2 },
+				{ "text": "I", "start": 327.22, "end": 327.4 },
+				{ "text": "used", "start": 327.42, "end": 327.68 },
+				{ "text": "to", "start": 327.7, "end": 329.0 }
+			],
+			"echo": [
+				{ "text": "no", "start": 328.0, "end": 329.6 }
+			]
+		},
+		{
+			"start": 329.02,
+			"end": 333.3,
+			"section": "verse",
+			"style": "serif",
+			"singers": ["envy"],
+			"words": [
+				{ "text": "But", "start": 329.02, "end": 329.16 },
+				{ "text": "my", "start": 329.18, "end": 329.36 },
+				{ "text": "warm", "start": 329.38, "end": 329.68 },
+				{ "text": "rays", "start": 329.76, "end": 330.32 },
+				{ "text": "keep", "start": 330.36, "end": 330.68 },
+				{ "text": "reaching", "start": 330.7, "end": 331.0 },
+				{ "text": "deep", "start": 331.04, "end": 331.36 },
+				{ "text": "out", "start": 331.36, "end": 331.58 },
+				{ "text": "into", "start": 331.6, "end": 331.82 },
+				{ "text": "this", "start": 331.84, "end": 331.98 },
+				{ "text": "cold", "start": 332.02, "end": 332.3 },
+				{ "text": "space", "start": 332.3, "end": 333.3 }
+			],
+			"echo": [
+				{ "text": "no", "start": 328.0, "end": 329.6, "carry": true }
+			]
+		},
+		{
+			"start": 333.84,
+			"end": 338.62,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["envy"],
+			"words": [
+				{ "text": "And", "start": 333.84, "end": 333.96 },
+				{ "text": "with", "start": 334.0, "end": 334.16 },
+				{ "text": "a", "start": 334.22, "end": 334.32 },
+				{ "text": "single", "start": 334.32, "end": 334.62 },
+				{ "text": "finger", "start": 334.68, "end": 335.0 },
+				{ "text": "you", "start": 335.02, "end": 335.14 },
+				{ "text": "can", "start": 335.16, "end": 335.3 },
+				{ "text": "trace", "start": 335.32, "end": 335.74 },
+				{ "text": "all", "start": 335.76, "end": 335.94 },
+				{ "text": "the", "start": 335.96, "end": 336.18 },
+				{ "text": "asteroid", "start": 336.2, "end": 336.66, "motif": "planet" },
+				{ "text": "fields", "start": 336.68, "end": 336.98 },
+				{ "text": "that", "start": 337.02, "end": 337.22 },
+				{ "text": "I", "start": 337.24, "end": 337.36 },
+				{ "text": "been", "start": 337.36, "end": 337.64 },
+				{ "text": "through", "start": 337.7, "end": 338.62 }
+			]
+		},
+		{
+			"start": 338.64,
+			"end": 343.52,
+			"section": "verse",
+			"style": "plain",
+			"singers": ["envy"],
+			"words": [
+				{ "text": "Oh,", "start": 338.64, "end": 339.66 },
+				{ "text": "but", "start": 339.68, "end": 339.82 },
+				{ "text": "I'm", "start": 339.82, "end": 339.94 },
+				{ "text": "still", "start": 339.96, "end": 340.36 },
+				{ "text": "here,", "start": 340.38, "end": 340.96 },
+				{ "text": "I", "start": 340.98, "end": 341.06 },
+				{ "text": "ain't", "start": 341.06, "end": 341.36 },
+				{ "text": "never", "start": 341.36, "end": 341.66, "mark": "underline" },
+				{ "text": "burning", "start": 341.68, "end": 342.1, "effect": "fire", "motif": "flame" },
+				{ "text": "out", "start": 342.12, "end": 342.42 },
+				{ "text": "in", "start": 342.44, "end": 342.54 },
+				{ "text": "the", "start": 342.54, "end": 342.76 },
+				{ "text": "atmosphere", "start": 342.78, "end": 343.52 }
+			]
+		},
+		{
+			"start": 343.7,
+			"end": 346.86,
+			"section": "verse",
+			"style": "serif",
+			"singers": ["envy"],
+			"words": [
+				{ "text": "Gotta", "start": 343.7, "end": 343.96 },
+				{ "text": "persevere,", "start": 344.0, "end": 345.04 },
+				{ "text": "yeah", "start": 345.06, "end": 346.86 }
+			]
+		},
+		{
+			"start": 346.88,
+			"end": 349.3,
+			"section": "bridge",
+			"style": "outline",
+			"singers": ["lucero"],
+			"show": 346.53,
+			"words": [
+				{ "text": "I", "start": 346.88, "end": 346.96 },
+				{ "text": "bring", "start": 346.96, "end": 347.36 },
+				{ "text": "light", "start": 347.38, "end": 347.86, "effect": "shine", "motif": "sparkle", "act": "shine" },
+				{ "text": "to", "start": 347.96, "end": 348.32 },
+				{ "text": "the", "start": 348.34, "end": 348.58 },
+				{ "text": "darkness", "start": 348.68, "end": 349.3, "effect": "dark", "act": "dark" }
+			]
+		},
+		{
+			"start": 349.36,
+			"end": 351.96,
+			"section": "bridge",
+			"style": "outline",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "Now", "start": 349.36, "end": 349.68 },
+				{ "text": "that", "start": 349.7, "end": 350.1 },
+				{ "text": "I've", "start": 350.12, "end": 350.64 },
+				{ "text": "settled", "start": 350.66, "end": 351.34 },
+				{ "text": "down", "start": 351.36, "end": 351.96 }
+			]
+		},
+		{
+			"start": 351.98,
+			"end": 354.92,
+			"section": "bridge",
+			"style": "serif",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "Some", "start": 351.98, "end": 352.34 },
+				{ "text": "days", "start": 352.36, "end": 352.78 },
+				{ "text": "are", "start": 352.8, "end": 353.32 },
+				{ "text": "less", "start": 353.34, "end": 353.72 },
+				{ "text": "exciting", "start": 353.74, "end": 354.92 }
+			]
+		},
+		{
+			"start": 355.04,
+			"end": 357.56,
+			"section": "bridge",
+			"style": "outline",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "Now", "start": 355.04, "end": 355.34 },
+				{ "text": "routines", "start": 355.36, "end": 356.12 },
+				{ "text": "are", "start": 356.14, "end": 356.5 },
+				{ "text": "around", "start": 356.5, "end": 357.56 }
+			]
+		},
+		{
+			"start": 357.58,
+			"end": 360.24,
+			"section": "bridge",
+			"style": "serif",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "I", "start": 357.58, "end": 357.68 },
+				{ "text": "watch", "start": 357.68, "end": 358.1 },
+				{ "text": "over", "start": 358.12, "end": 359.02 },
+				{ "text": "the", "start": 359.04, "end": 359.26 },
+				{ "text": "planets", "start": 359.28, "end": 360.24, "motif": "planet" }
+			]
+		},
+		{
+			"start": 360.26,
+			"end": 362.62,
+			"section": "bridge",
+			"style": "outline",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "I", "start": 360.26, "end": 360.34 },
+				{ "text": "don't", "start": 360.34, "end": 360.66 },
+				{ "text": "complain", "start": 360.68, "end": 361.8 },
+				{ "text": "at", "start": 361.82, "end": 362.14 },
+				{ "text": "all", "start": 362.16, "end": 362.62 }
+			]
+		},
+		{
+			"start": 362.66,
+			"end": 365.68,
+			"section": "bridge",
+			"style": "serif",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "'Cause", "start": 362.66, "end": 363.08 },
+				{ "text": "it's", "start": 363.1, "end": 363.36 },
+				{ "text": "nice", "start": 363.38, "end": 363.98 },
+				{ "text": "to", "start": 364.0, "end": 364.3 },
+				{ "text": "feel", "start": 364.32, "end": 364.88 },
+				{ "text": "older", "start": 364.9, "end": 365.68 }
+			]
+		},
+		{
+			"start": 365.7,
+			"end": 368.1,
+			"section": "bridge",
+			"style": "serif",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "When", "start": 365.7, "end": 365.9 },
+				{ "text": "I'm", "start": 365.92, "end": 366.24 },
+				{ "text": "still", "start": 366.26, "end": 366.74 },
+				{ "text": "in", "start": 366.76, "end": 366.98 },
+				{ "text": "control", "start": 367.0, "end": 368.1 }
+			]
+		},
+		{
+			"start": 368.12,
+			"end": 370.8,
+			"section": "chorus",
+			"style": "plain",
+			"singers": ["greed", "wrath", "envy", "lucero"],
+			"words": [
+				{ "text": "A", "start": 368.12, "end": 368.54 },
+				{ "text": "star", "start": 368.56, "end": 369.6, "effect": "star", "motif": "star", "act": "twinkle" },
+				{ "text": "in", "start": 369.62, "end": 369.74 },
+				{ "text": "the", "start": 369.74, "end": 369.9 },
+				{ "text": "sky", "start": 369.92, "end": 370.8 }
+			]
+		},
+		{
+			"start": 370.82,
+			"end": 373.82,
+			"section": "chorus",
+			"style": "highlight",
+			"singers": ["greed", "wrath", "envy", "lucero"],
+			"words": [
+				{ "text": "Infinite", "start": 370.82, "end": 372.56, "effect": "free", "act": "zoomin" },
+				{ "text": "smiles", "start": 372.58, "end": 373.44 }
+			]
+		},
+		{
+			"start": 373.46,
+			"end": 375.5,
+			"section": "chorus",
+			"style": "highlight",
+			"singers": ["greed", "wrath", "envy", "lucero"],
+			"words": [
+				{ "text": "I", "start": 373.46, "end": 373.6 },
+				{ "text": "feel", "start": 373.62, "end": 374.1 },
+				{ "text": "alright", "start": 374.12, "end": 375.5, "motif": "check", "act": "bounce" }
+			]
+		},
+		{
+			"start": 376.13,
+			"end": 378.09,
+			"section": "chorus",
+			"style": "plain",
+			"singers": ["greed", "wrath", "envy", "lucero"],
+			"words": [
+				{ "text": "I", "start": 376.13, "end": 376.25 },
+				{ "text": "feel", "start": 376.29, "end": 376.77 },
+				{ "text": "alive", "start": 376.79, "end": 378.09, "effect": "free", "act": "pulse" }
+			]
+		},
+		{
+			"start": 378.44,
+			"end": 381.32,
+			"section": "chorus",
+			"style": "plain",
+			"singers": ["greed", "wrath", "envy", "lucero"],
+			"words": [
+				{ "text": "A", "start": 378.44, "end": 378.88 },
+				{ "text": "star", "start": 379.34, "end": 380.08, "effect": "star", "motif": "star", "act": "twinkle" },
+				{ "text": "in", "start": 380.08, "end": 380.36 },
+				{ "text": "the", "start": 380.56, "end": 380.74 },
+				{ "text": "sky", "start": 380.9, "end": 381.32 }
+			]
+		},
+		{
+			"start": 381.32,
+			"end": 384.42,
+			"section": "chorus",
+			"style": "outline",
+			"singers": ["greed", "wrath", "envy", "lucero"],
+			"words": [
+				{ "text": "Lighting", "start": 381.32, "end": 382.66, "effect": "shine", "motif": "sparkle", "act": "neon" },
+				{ "text": "the", "start": 382.68, "end": 383.32 },
+				{ "text": "night", "start": 383.34, "end": 384.11, "act": "dark" }
+			]
+		},
+		{
+			"start": 384.13,
+			"end": 386.27,
+			"section": "chorus",
+			"style": "highlight",
+			"singers": ["greed", "wrath", "envy", "lucero"],
+			"words": [
+				{ "text": "I", "start": 384.13, "end": 384.33 },
+				{ "text": "feel", "start": 384.35, "end": 384.81 },
+				{ "text": "alright", "start": 384.83, "end": 386.27, "motif": "check", "act": "bounce" }
+			]
+		},
+		{
+			"start": 386.8,
+			"end": 388.82,
+			"section": "chorus",
+			"style": "plain",
+			"singers": ["greed", "wrath", "envy", "lucero"],
+			"words": [
+				{ "text": "I", "start": 386.8, "end": 386.94 },
+				{ "text": "feel", "start": 386.96, "end": 387.42 },
+				{ "text": "alive", "start": 387.44, "end": 388.82, "effect": "free", "act": "pulse" }
+			]
+		},
+		{
+			"start": 389.14,
+			"end": 392.28,
+			"section": "chorus",
+			"style": "plain",
+			"singers": ["lucero", "lust", "pride", "sloth", "gluttony", "greed", "wrath", "envy"],
+			"words": [
+				{ "text": "A", "start": 389.14, "end": 389.4 },
+				{ "text": "star", "start": 390.02, "end": 390.68, "effect": "star", "motif": "star", "act": "twinkle" },
+				{ "text": "in", "start": 390.68, "end": 390.88 },
+				{ "text": "the", "start": 391.16, "end": 391.36 },
+				{ "text": "sky", "start": 391.4, "end": 392.11 }
+			]
+		},
+		{
+			"start": 392.13,
+			"end": 393.83,
+			"section": "chorus",
+			"style": "highlight",
+			"singers": ["lucero", "lust", "pride", "sloth", "gluttony", "greed", "wrath", "envy"],
+			"words": [
+				{ "text": "Infinite", "start": 392.13, "end": 393.11, "effect": "free", "act": "zoomin" },
+				{ "text": "smiles", "start": 393.11, "end": 393.83 }
+			]
+		},
+		{
+			"start": 394.62,
+			"end": 396.8,
+			"section": "chorus",
+			"style": "highlight",
+			"singers": ["lucero", "lust", "pride", "sloth", "gluttony", "greed", "wrath", "envy"],
+			"words": [
+				{ "text": "I", "start": 394.62, "end": 394.82 },
+				{ "text": "feel", "start": 394.84, "end": 395.28 },
+				{ "text": "alright", "start": 395.3, "end": 396.8, "motif": "check", "act": "bounce" }
+			]
+		},
+		{
+			"start": 397.14,
+			"end": 399.36,
+			"section": "chorus",
+			"style": "plain",
+			"singers": ["lucero", "lust", "pride", "sloth", "gluttony", "greed", "wrath", "envy"],
+			"words": [
+				{ "text": "I", "start": 397.14, "end": 397.32 },
+				{ "text": "feel", "start": 397.34, "end": 397.82 },
+				{ "text": "alive", "start": 397.84, "end": 399.36, "effect": "free", "act": "pulse" }
+			]
+		},
+		{
+			"start": 400.13,
+			"end": 402.05,
+			"section": "chorus",
+			"style": "plain",
+			"singers": ["lucero", "lust", "pride", "sloth", "gluttony", "greed", "wrath", "envy"],
+			"words": [
+				{ "text": "A", "start": 400.13, "end": 400.15 },
+				{ "text": "star", "start": 400.15, "end": 401.03, "effect": "star", "motif": "star", "act": "twinkle" },
+				{ "text": "in", "start": 401.05, "end": 401.23 },
+				{ "text": "the", "start": 401.25, "end": 401.45 },
+				{ "text": "sky", "start": 401.47, "end": 402.05 }
+			]
+		},
+		{
+			"start": 402.82,
+			"end": 405.4,
+			"section": "chorus",
+			"style": "outline",
+			"singers": ["lucero", "lust", "pride", "sloth", "gluttony", "greed", "wrath", "envy"],
+			"words": [
+				{ "text": "Lighting", "start": 402.82, "end": 403.92, "effect": "shine", "motif": "sparkle", "act": "neon" },
+				{ "text": "the", "start": 403.92, "end": 404.52 },
+				{ "text": "night", "start": 404.8, "end": 405.4, "act": "dark" }
+			]
+		},
+		{
+			"start": 405.4,
+			"end": 407.58,
+			"section": "chorus",
+			"style": "highlight",
+			"singers": ["lucero", "lust", "pride", "sloth", "gluttony", "greed", "wrath", "envy"],
+			"words": [
+				{ "text": "I", "start": 405.4, "end": 405.6 },
+				{ "text": "feel", "start": 405.62, "end": 406.06 },
+				{ "text": "alright", "start": 406.08, "end": 407.58, "motif": "check", "act": "bounce" }
+			]
+		},
+		{
+			"start": 407.88,
+			"end": 410.1,
+			"section": "chorus",
+			"style": "plain",
+			"singers": ["lucero", "lust", "pride", "sloth", "gluttony", "greed", "wrath", "envy"],
+			"words": [
+				{ "text": "I", "start": 407.88, "end": 408.06 },
+				{ "text": "feel", "start": 408.08, "end": 408.56 },
+				{ "text": "alive", "start": 408.58, "end": 410.1, "effect": "free", "act": "pulse" }
+			]
+		},
+		{
+			"start": 410.44,
+			"end": 413.02,
+			"section": "chorus",
+			"style": "plain",
+			"singers": ["lucero", "lust", "pride", "sloth", "gluttony", "greed", "wrath", "envy"],
+			"words": [
+				{ "text": "A", "start": 410.44, "end": 410.88 },
+				{ "text": "star", "start": 410.9, "end": 411.76, "effect": "star", "motif": "star", "act": "twinkle" },
+				{ "text": "in", "start": 411.78, "end": 412.0 },
+				{ "text": "the", "start": 412.02, "end": 412.24 },
+				{ "text": "sky", "start": 412.26, "end": 413.02 }
+			]
+		},
+		{
+			"start": 416.48,
+			"end": 418.42,
+			"section": "hook",
+			"style": "outline",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "Something's", "start": 416.48, "end": 417.0 },
+				{ "text": "changing", "start": 417.02, "end": 418.42 }
+			]
+		},
+		{
+			"start": 418.78,
+			"end": 420.76,
+			"section": "hook",
+			"style": "spread",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "I", "start": 418.78, "end": 419.14 },
+				{ "text": "won't", "start": 419.16, "end": 419.56 },
+				{ "text": "cry", "start": 419.66, "end": 420.76 }
+			]
+		},
+		{
+			"start": 421.34,
+			"end": 423.6,
+			"section": "hook",
+			"style": "outline",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "Something's", "start": 421.34, "end": 422.34 },
+				{ "text": "changing", "start": 422.36, "end": 423.6 }
+			]
+		},
+		{
+			"start": 423.98,
+			"end": 425.86,
+			"section": "hook",
+			"style": "spread",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "Time", "start": 423.98, "end": 424.6 },
+				{ "text": "to", "start": 424.62, "end": 424.9 },
+				{ "text": "fly", "start": 424.92, "end": 425.86, "effect": "sky", "motif": "wings", "act": "fly" }
+			]
+		},
+		{
+			"start": 426.64,
+			"end": 429.3,
+			"section": "hook",
+			"style": "spread",
+			"singers": ["lucero"],
+			"words": [
+				{ "text": "'Cause", "start": 426.64, "end": 427.34 },
+				{ "text": "my", "start": 427.34, "end": 427.68 },
+				{ "text": "light", "start": 427.7, "end": 429.3, "effect": "shine", "motif": "sparkle", "act": "shine" }
+			]
+		},
+		{
+			"start": 429.32,
+			"end": 431.96,
+			"section": "hook",
+			"style": "highlight",
+			"singers": ["lucero"],
+			"show": 428.97,
+			"words": [
+				{ "text": "Fades", "start": 429.32, "end": 430.12, "effect": "fade", "act": "fade" },
+				{ "text": "away", "start": 430.14, "end": 431.96 }
+			]
+		},
+		{
+			"start": 431.98,
+			"end": 434.8,
+			"section": "hook",
+			"style": "highlight",
+			"singers": ["lucero"],
+			"show": 431.63,
+			"words": [
+				{ "text": "No", "start": 431.98, "end": 432.64 },
+				{ "text": "surprise", "start": 432.66, "end": 434.8 }
+			]
+		},
+		{
+			"start": 434.8,
+			"end": 438.7,
+			"section": "hook",
+			"style": "outline",
+			"singers": ["lucero"],
+			"show": 434.45,
+			"words": [
+				{ "text": "I", "start": 434.8, "end": 435.32 },
+				{ "text": "can't", "start": 435.34, "end": 435.88 },
+				{ "text": "stay", "start": 435.9, "end": 438.7, "act": "crack" }
+			]
+		},
+		{
+			"start": 438.7,
+			"end": 453.6,
+			"section": "hook",
+			"style": "hand",
+			"singers": ["lucero"],
+			"backing": true,
+			"show": 438.35,
+			"words": [
+				{ "text": "I", "start": 438.7, "end": 438.82 },
+				{ "text": "can't", "start": 439.12, "end": 439.38 },
+				{ "text": "stay,", "start": 439.64, "end": 441.17 },
+				{ "text": "I", "start": 441.3, "end": 441.6 },
+				{ "text": "can't", "start": 441.64, "end": 441.76 },
+				{ "text": "stay,", "start": 442.18, "end": 443.85 },
+				{ "text": "I", "start": 443.92, "end": 444.25 },
+				{ "text": "can't", "start": 444.38, "end": 444.62 },
+				{ "text": "stay", "start": 444.86, "end": 446.19 }
+			],
+			"echo": [
+				{ "text": "I", "start": 446.73, "end": 446.95, "act": "broken1" },
+				{ "text": "can't", "start": 446.98, "end": 447.35, "act": "broken1" },
+				{ "text": "stay", "start": 447.4, "end": 447.85, "act": "broken1" },
+				{ "text": "I", "start": 447.87, "end": 448.1, "act": "broken2" },
+				{ "text": "can't", "start": 448.12, "end": 448.6, "act": "broken2" },
+				{ "text": "stay", "start": 449.45, "end": 451.35, "act": "broken2" },
+				{ "text": "I", "start": 451.45, "end": 451.75, "act": "broken3" },
+				{ "text": "can't", "start": 451.8, "end": 452.4, "act": "broken3" },
+				{ "text": "stay", "start": 452.45, "end": 453.6, "act": "broken3" }
+			]
+		},
+		{
+			"start": 454.1,
+			"end": 456.94,
+			"section": "outro",
+			"style": "serif",
+			"words": [
+				{ "text": "It's", "start": 454.1, "end": 454.32 },
+				{ "text": "the", "start": 454.36, "end": 454.78 },
+				{ "text": "end", "start": 454.8, "end": 455.2 },
+				{ "text": "for", "start": 455.32, "end": 456.02 },
+				{ "text": "real", "start": 456.04, "end": 456.94 }
+			]
+		},
+		{
+			"start": 457.22,
+			"end": 460.4,
+			"section": "outro",
+			"style": "outline",
+			"words": [
+				{ "text": "I", "start": 457.22, "end": 457.36 },
+				{ "text": "hope", "start": 457.38, "end": 457.9 },
+				{ "text": "you", "start": 457.92, "end": 458.38 },
+				{ "text": "remember", "start": 458.4, "end": 459.72, "motif": "spiral", "act": "remember" },
+				{ "text": "me", "start": 459.74, "end": 460.4 }
+			]
+		},
+		{
+			"start": 461.48,
+			"end": 464.5,
+			"section": "outro",
+			"style": "stairs",
+			"words": [
+				{ "text": "It's", "start": 461.48, "end": 461.96 },
+				{ "text": "so", "start": 461.98, "end": 462.7 },
+				{ "text": "bittersweet", "start": 462.72, "end": 464.5 }
+			]
+		},
+		{
+			"start": 465.0,
+			"end": 473.9,
+			"section": "outro",
+			"style": "plain",
+			"words": [
+				{ "text": "'Cause", "start": 465.0, "end": 465.72 },
+				{ "text": "I'm", "start": 465.74, "end": 466.36 },
+				{ "text": "gone,", "start": 466.38, "end": 467.54, "act": "fade" },
+				{ "text": "but", "start": 467.7, "end": 468.34 },
+				{ "text": "I", "start": 468.36, "end": 468.5 },
+				{ "text": "am", "start": 468.52, "end": 468.9 },
+				{ "text": "free", "start": 468.92, "end": 470.84, "effect": "free", "motif": "unlock", "act": "free" }
+			],
+			"echo": [
+				{ "text": "but", "start": 469.62, "end": 469.9 },
+				{ "text": "I", "start": 469.92, "end": 470.2 },
+				{ "text": "am", "start": 470.38, "end": 470.9 },
+				{ "text": "free", "start": 471.99, "end": 473.9 }
+			]
+		},
+		{
+			"start": 475.06,
+			"end": 477.26,
+			"section": "outro",
+			"style": "serif",
+			"words": [
+				{ "text": "My", "start": 475.06, "end": 475.28 },
+				{ "text": "job", "start": 475.36, "end": 475.72 },
+				{ "text": "here", "start": 475.74, "end": 476.16 },
+				{ "text": "is", "start": 476.18, "end": 476.38 },
+				{ "text": "done", "start": 476.4, "end": 477.26 }
+			]
+		},
+		{
+			"start": 477.28,
+			"end": 479.96,
+			"section": "outro",
+			"style": "serif",
+			"words": [
+				{ "text": "I", "start": 477.28, "end": 477.38 },
+				{ "text": "had", "start": 477.38, "end": 477.72 },
+				{ "text": "the", "start": 477.74, "end": 478.0 },
+				{ "text": "time", "start": 478.02, "end": 478.5 },
+				{ "text": "of", "start": 478.52, "end": 478.76 },
+				{ "text": "my", "start": 478.78, "end": 479.04 },
+				{ "text": "life", "start": 479.06, "end": 479.96 }
+			]
+		},
+		{
+			"start": 479.98,
+			"end": 482.22,
+			"section": "outro",
+			"style": "outline",
+			"words": [
+				{ "text": "A", "start": 479.98, "end": 480.0 },
+				{ "text": "new", "start": 480.0, "end": 480.26 },
+				{ "text": "star", "start": 480.28, "end": 480.72, "effect": "star", "motif": "star", "act": "twinkle" },
+				{ "text": "will", "start": 480.74, "end": 481.02 },
+				{ "text": "come", "start": 481.04, "end": 482.22 }
+			]
+		},
+		{
+			"start": 482.68,
+			"end": 486.38,
+			"section": "outro",
+			"style": "serif",
+			"words": [
+				{ "text": "Take", "start": 482.68, "end": 483.02 },
+				{ "text": "my", "start": 483.04, "end": 483.24 },
+				{ "text": "place", "start": 483.34, "end": 483.76 },
+				{ "text": "and", "start": 483.78, "end": 484.0 },
+				{ "text": "shine", "start": 484.02, "end": 484.64, "effect": "shine", "motif": "sparkle", "act": "shine" },
+				{ "text": "so", "start": 484.66, "end": 485.28 },
+				{ "text": "bright", "start": 485.3, "end": 486.38, "act": "shine" }
+			]
+		},
+		{
+			"start": 486.08,
+			"end": 488.3,
+			"section": "outro",
+			"style": "serif",
+			"words": [
+				{ "text": "A", "start": 486.08, "end": 486.32 },
+				{ "text": "new", "start": 486.34, "end": 486.86 },
+				{ "text": "star", "start": 486.88, "end": 488.3, "effect": "star", "act": "twinkle" }
+			]
+		},
+		{
+			"start": 488.66,
+			"end": 491.3,
+			"section": "outro",
+			"style": "outline",
+			"words": [
+				{ "text": "Shines", "start": 488.66, "end": 488.88, "effect": "shine", "act": "shine" },
+				{ "text": "so", "start": 489.2, "end": 489.32 },
+				{ "text": "bright", "start": 490.02, "end": 491.3, "act": "shine" }
+			]
+		},
+		{
+			"start": 491.44,
+			"end": 493.8,
+			"section": "outro",
+			"style": "serif",
+			"words": [
+				{ "text": "A", "start": 491.44, "end": 491.68 },
+				{ "text": "new", "start": 491.78, "end": 491.9 },
+				{ "text": "star", "start": 492.24, "end": 493.8, "effect": "star", "motif": "star", "act": "twinkle" }
+			]
+		},
+		{
+			"start": 493.96,
+			"end": 496.9,
+			"section": "outro",
+			"style": "outline",
+			"words": [
+				{ "text": "Comes", "start": 493.96, "end": 494.78 },
+				{ "text": "alive", "start": 494.82, "end": 496.9, "effect": "free", "act": "pulse" }
+			]
+		}
+	]
+}

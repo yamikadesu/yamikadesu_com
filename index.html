@@ -5,24 +5,24 @@
 		<title>YamikaDesu</title>
 		<meta name="viewport" content="width=device-width,initial-scale=1" />
 		<meta name="color-scheme" content="light dark" />
-		<meta name="description" content="YamikaDesu is a Music Producer, Game Developer and Engine Programmer who loves to create cute songs. Anima propter Musica." />
+		<meta name="description" data-content="siteDescription" content="YamikaDesu is a Music Producer, Game Developer and Engine Programmer who loves to create cute songs. Anima propter Musica." />
 		<meta property="og:site_name" content="YamikaDesu" />
 		<meta property="og:title" content="YamikaDesu" />
 		<meta property="og:type" content="website" />
-		<meta property="og:description" content="Music Producer, Game Developer and Engine Programmer. Anima propter Musica." />
-		<meta property="og:image" content="https://yamikadesu.com/assets/images/share.jpg" />
+		<meta property="og:description" data-content="siteSummary" content="Music Producer, Game Developer and Engine Programmer. Anima propter Musica." />
+		<meta property="og:image" content="https://yamikadesu.com/assets/images/site/share.jpg" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500..700&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Nothing+You+Could+Do&family=Petrona:ital,wght@0,300..600;1,300..500&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet" />
-		<link rel="icon" type="image/png" href="assets/images/favicon.png" />
-		<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="stylesheet" href="assets/css/home.css" data-page-style />
-		<link rel="stylesheet" href="assets/css/latestRelease.css" data-page-style />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		<script src="assets/js/theme.js"></script>
-		<script src="assets/js/language.js"></script>
+		<link rel="icon" type="image/png" href="assets/images/site/favicon.png" />
+		<link rel="apple-touch-icon" href="assets/images/site/appleTouchIcon.png" />
+		<link rel="stylesheet" href="assets/css/main.css?v=9c71b4a3" />
+		<link rel="stylesheet" href="assets/css/home.css?v=058d7244" data-page-style />
+		<link rel="stylesheet" href="assets/css/play.css?v=f6d5cbab" data-page-style />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css?v=d8e688c9" /></noscript>
+		<script src="assets/js/theme.js?v=ba62cfd3"></script>
+		<script src="assets/js/language.js?v=c62fec26"></script>
 	</head>
 	<body data-page="home">
 		<div id="page">
@@ -39,7 +39,7 @@
 				</div>
 			</div>
 			<header class="site-header">
-				<a href="index.html" class="site-logo"><img src="assets/images/logo.png" alt="YamikaDesu" width="1400" height="357" /></a>
+				<a href="index.html" class="site-logo"><img src="assets/images/site/logo.png" alt="YamikaDesu" width="1400" height="357" /></a>
 				<nav class="site-nav">
 					<a href="index.html" class="is-active" data-text="home">Home</a>
 					<a href="about.html" data-text="about">About</a>
@@ -57,21 +57,22 @@
 			<main>
 				<section class="hero">
 					<figure class="hero-art" data-reveal="fade-in">
-						<img src="assets/images/hero.jpg" srcset="assets/images/hero.jpg 1800w, assets/images/hero-large.jpg 3200w" sizes="(min-width: 961px) 50vw, 100vw" alt="Yami playing the guitar" data-alt="heroAlt" width="1800" height="1125" fetchpriority="high" />
+						<img src="assets/images/site/hero.jpg" srcset="assets/images/site/hero.jpg 1800w, assets/images/site/heroLarge.jpg 3200w" sizes="(min-width: 961px) 50vw, 100vw" alt="Yami playing the guitar" data-alt="heroAlt" width="1800" height="1125" fetchpriority="high" />
 						<span class="sparkle sparkle-top"></span>
 						<span class="sparkle sparkle-bottom"></span>
+						<figcaption class="art-credit"><span data-text="illustrationBy">Illustration by</span> <a data-person="tequila" href="https://www.instagram.com/tequilaloveszorudoro/" target="_blank" rel="noopener">Tequila</a></figcaption>
 					</figure>
 					<div class="hero-info">
 						<div class="hero-heading">
-							<h1 class="hero-title" data-reveal="fade-left" data-delay="250"><img src="assets/images/logo.png" srcset="assets/images/logo.png 1400w, assets/images/logo-large.png 2600w" sizes="(min-width: 961px) 40vw, 90vw" alt="YamikaDesu" width="1400" height="357" fetchpriority="high" /></h1>
+							<h1 class="hero-title" data-reveal="fade-left" data-delay="250"><img src="assets/images/site/logo.png" srcset="assets/images/site/logo.png 1400w, assets/images/site/logoLarge.png 2600w" sizes="(min-width: 961px) 40vw, 90vw" alt="YamikaDesu" width="1400" height="357" fetchpriority="high" /></h1>
 							<p class="motto" data-reveal="fade-left" data-delay="500">Anima propter Musica</p>
 						</div>
 						<p class="roles" data-reveal="fade-in" data-delay="750"><span data-text="roleMusic">Music Producer</span><span data-text="roleGames">Game Developer</span><span data-text="roleEngine">Engine Programmer</span></p>
 						<div class="hero-actions">
 							<div class="buttons" data-reveal="fade-in" data-delay="1000">
-								<button id="latest-release-button" class="button button-primary" type="button"><svg aria-hidden="true"><use href="assets/icons.svg#play"></use></svg><span>Play</span></button>
-								<a href="music.html" class="button"><svg aria-hidden="true"><use href="assets/icons.svg#music"></use></svg><span data-text="music">Music</span></a>
-								<a href="yamiproject.html" class="button"><svg aria-hidden="true"><use href="assets/icons.svg#paw"></use></svg><span>Yami's Project</span></a>
+								<button id="latest-release-button" class="button button-primary" type="button"><svg aria-hidden="true"><use href="assets/images/icons.svg#play"></use></svg><span>Play</span></button>
+								<a href="music.html" class="button"><svg aria-hidden="true"><use href="assets/images/icons.svg#music"></use></svg><span data-text="music">Music</span></a>
+								<a href="yamiproject.html" class="button"><svg aria-hidden="true"><use href="assets/images/icons.svg#paw"></use></svg><span>Yami's Project</span></a>
 							</div>
 							<p class="hero-hint" data-reveal="fade-in" data-delay="1000" data-html="heroHint">Press the <strong>Play</strong> button to enjoy an audiovisual experience!</p>
 						</div>
@@ -108,18 +109,18 @@
 			<div id="countdown"></div>
 			<div id="timeline-container" class="timeline-container"></div>
 		</div>
-		<script src="assets/js/main.js"></script>
-		<script src="assets/js/sky.js"></script>
-		<script src="assets/js/sound.js"></script>
-		<script src="assets/js/player.js"></script>
-		<script src="assets/js/releases.js"></script>
-		<script src="assets/js/characters.js"></script>
-		<script src="assets/js/latestRelease.js"></script>
-		<script src="assets/js/music.js"></script>
-		<script src="assets/js/lyrics.js"></script>
-		<script src="assets/js/stage.js"></script>
-		<script src="assets/js/rhythm.js"></script>
-		<script src="assets/js/project.js"></script>
-		<script src="assets/js/router.js"></script>
+		<script src="assets/js/main.js?v=9b278d8f"></script>
+		<script src="assets/js/sky.js?v=4242eb98"></script>
+		<script src="assets/js/sound.js?v=56eebe44"></script>
+		<script src="assets/js/player.js?v=215f1267"></script>
+		<script src="assets/js/releases.js?v=a92fe27a"></script>
+		<script src="assets/js/characters.js?v=6cbc3a90"></script>
+		<script src="assets/js/play.js?v=99d0c0a2"></script>
+		<script src="assets/js/music.js?v=611b6aed"></script>
+		<script src="assets/js/lyrics.js?v=0d5b9c42"></script>
+		<script src="assets/js/stage.js?v=bb9b8b16"></script>
+		<script src="assets/js/rhythm.js?v=4d2b4c75"></script>
+		<script src="assets/js/project.js?v=3e263286"></script>
+		<script src="assets/js/router.js?v=bea22f14"></script>
 	</body>
 </html>

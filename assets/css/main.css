@@ -10,6 +10,9 @@
 	--color-pink-soft: #efb3c9;
 	--color-soft: #f7f3f8;
 	--color-pink: #e76492;
+	--cameo-narrow: clamp(4.5rem, 11vw, 7rem);
+	--stage-kevin: #c26bff;
+	--stage-khaos: #ff2fa8;
 	--color-cyan: #74c6e3;
 	--font-title: "Petrona", Georgia, serif;
 	--font-text: "DM Sans", "Helvetica Neue", Arial, sans-serif;
@@ -712,6 +715,40 @@ main,
 		opacity: 0.45;
 		transform: scale(0.7) rotate(20deg);
 	}
+}
+
+img.is-missing {
+	opacity: 0 !important;
+}
+
+main :has(> img.is-missing) {
+	background-color: var(--color-soft);
+}
+
+.art-credit {
+	position: absolute;
+	top: 100%;
+	right: 0;
+	margin-top: 0.45rem;
+	color: var(--color-muted);
+	font-size: 0.78rem;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+	text-shadow: 0 0 0.4em var(--color-bg), 0 0 0.15em var(--color-bg);
+}
+
+.art-credit a {
+	color: var(--color-text);
+	text-decoration: underline;
+	text-decoration-color: var(--color-line-strong);
+	text-underline-offset: 0.2em;
+	transition: color 0.3s ease, text-decoration-color 0.3s ease;
+}
+
+.art-credit a:hover,
+.art-credit a:focus-visible {
+	color: var(--color-pink);
+	text-decoration-color: currentColor;
 }
 
 .button {

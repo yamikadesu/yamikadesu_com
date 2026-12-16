@@ -22,15 +22,12 @@ let heartImage = null;
 let heartJump = null;
 let heartJumpFrame = 0;
 
-const releaseData = timelineData.concat(musicOnlyData).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
-const releasedData = releaseData.filter((item) => Date.parse(item.date) <= Date.now());
-const upcomingData = releaseData.filter((item) => Date.parse(item.date) > Date.now());
 
 function createCover(item, canPreview) {
 	const cover = createElement(canPreview ? "button" : "div", "cover");
 	const image = createElement("img");
 
-	image.src = item.cover || item.image;
+	image.src = item.cover;
 	image.alt = item.name;
 	image.decoding = "async";
 	cover.appendChild(image);
@@ -102,6 +99,10 @@ function renderLatestRelease() {
 	const container = document.getElementById("latest-release");
 	const isUpcoming = upcomingData.length > 0;
 	const item = isUpcoming ? upcomingData[0] : releasedData[releasedData.length - 1];
+	if (!item) {
+		container.replaceChildren();
+		return;
+	}
 	const cover = createCover(item, !isUpcoming);
 	const info = createElement("div", "latest-info");
 	const label = createElement("p", "eyebrow", getText(isUpcoming ? "comingSoon" : "latestRelease"));

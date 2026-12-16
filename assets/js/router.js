@@ -12,6 +12,7 @@ let currentPath = location.pathname;
 
 function startPage() {
 	const init = pageInits[document.body.dataset.page];
+	fillLinks();
 	pageController = new AbortController();
 	if (init) init(pageController.signal);
 }
@@ -78,6 +79,12 @@ function swapPage(nextDocument, hrefs) {
 
 async function navigate(url, isHistory) {
 	const id = ++navigationId;
+	const isReady = await pageReady.then(() => true, () => false);
+	if (id !== navigationId || !isRouterActive()) return;
+	if (!isReady) {
+		location.href = url;
+		return;
+	}
 	const leaving = new Promise((resolve) => setTimeout(resolve, pageLeaveTime));
 
 	document.querySelector("main").classList.add("is-leaving");
@@ -88,7 +95,7 @@ async function navigate(url, isHistory) {
 		const nextDocument = new DOMParser().parseFromString(await response.text(), "text/html");
 		const hrefs = await loadStyles(nextDocument);
 		await leaving;
-		if (id !== navigationId) return;
+		if (id !== navigationId || !isRouterActive()) return;
 		if (!isHistory) history.pushState(null, "", url);
 		currentPath = location.pathname;
 		swapPage(nextDocument, hrefs);
@@ -119,4 +126,6 @@ window.addEventListener("popstate", () => {
 	navigate(location.href, true);
 });
 
-startPage();
+peopleReady.then(renderSocialIcons);
+
+const pageReady = Promise.all([languageReady, songsReady, charactersReady, peopleReady]).then(startPage);

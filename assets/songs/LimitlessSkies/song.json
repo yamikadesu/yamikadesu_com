@@ -1,0 +1,53 @@
+{
+	"name": "Limitless Skies",
+	"date": "2024-12-29",
+	"bpm": 90,
+	"beatOffset": 0.012,
+	"choruses": [[33, 76], [97, 140], [199, 244]],
+	"drops": [4.01],
+	"bassy": [[76, 97], [178, 199]],
+	"tempoChanges": [
+		{ "start": 177.2, "bpm": 90, "beatOffset": 0.32 },
+		{ "start": 243.45, "bpm": 90, "beatOffset": 0.07 }
+	],
+	"transitions": [
+		{
+			"start": 268.9,
+			"end": 284.6,
+			"beats": [269.364, 270.119, 270.94, 271.727, 272.531, 273.425, 274.191, 274.963, 275.73, 276.574, 277.309, 278.124, 278.87, 279.636, 280.414, 281.259, 282.153, 282.71, 283.636]
+		}
+	],
+	"finalHit": 284.27,
+	"youtube": "https://www.youtube.com/watch?v=O0JgaLK2QOQ",
+	"spotify": "https://open.spotify.com/track/6Z8pT0yROu8tqQLMyMxVN4",
+	"apple": "https://music.apple.com/us/album/limitless-skies/1785747961?i=1785747969",
+	"scale": 1,
+	"xOffset": -1100,
+	"yOffset": -1800,
+	"credits": {
+		"music": [
+			{
+				"role": "creditWriting",
+				"people": ["yamikaDesu", "vigilabo"]
+			},
+			{
+				"role": "creditMixMaster",
+				"people": ["genuine"]
+			}
+		],
+		"art": [
+			{
+				"role": "creditCoverBackground",
+				"people": ["shikikey"]
+			},
+			{
+				"role": "creditLogo",
+				"people": ["anitaMystic"]
+			},
+			{
+				"role": "creditCharacters",
+				"people": ["maika"]
+			}
+		]
+	}
+}

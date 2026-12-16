@@ -1,0 +1,60 @@
+{
+	"name": "My Anima",
+	"date": "2025-07-31",
+	"bpm": 140,
+	"beatOffset": 0.046,
+	"tempoChanges": [
+		{ "start": 206.2, "bpm": 127, "beatOffset": 200.266 }
+	],
+	"choruses": [[55, 110], [137, 178], [260, 290]],
+	"drops": [6.9],
+	"bassy": [[224, 260]],
+	"transitions": [
+		{
+			"start": 200,
+			"end": 212,
+			"beats": [200.191, 200.622, 201.052, 201.482, 201.911, 202.34, 202.769, 203.197, 203.624, 204.052, 204.479, 204.905, 205.331, 205.757, 206.182, 206.608, 207.039, 207.473, 207.912, 208.355, 208.803, 209.256, 209.713, 210.175, 210.642, 211.115, 211.593]
+		}
+	],
+	"finalHit": 297.6,
+	"youtube": "https://www.youtube.com/watch?v=3H4nwlDepsY",
+	"spotify": "https://open.spotify.com/track/5sEbvhi2UubWw6YDPDrqch",
+	"apple": "https://music.apple.com/us/album/my-anima/1827407065?i=1827407066",
+	"scale": 1,
+	"xOffset": -600,
+	"yOffset": -1750,
+	"credits": {
+		"music": [
+			{
+				"role": "creditWriting",
+				"people": ["yamikaDesu", "vigilabo"]
+			}
+		],
+		"art": [
+			{
+				"role": "creditCoverImage",
+				"people": ["sataen"]
+			},
+			{
+				"role": "creditCoverDetails",
+				"people": ["yaku"]
+			},
+			{
+				"role": "creditLogo",
+				"people": ["cubyto"]
+			},
+			{
+				"role": "creditExtraBackground",
+				"people": ["villRaccoon"]
+			},
+			{
+				"role": "creditOtherCovers",
+				"people": ["alikiwi", "ragedK9", "shikikey", "cubyto", "damadafoz"]
+			},
+			{
+				"role": "creditCharacters",
+				"people": ["maika"]
+			}
+		]
+	}
+}

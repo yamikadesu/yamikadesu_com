@@ -1,0 +1,40 @@
+{
+	"name": "Anima MemoriA",
+	"date": "2021-12-29",
+	"bpm": 120,
+	"beatOffset": 0.016,
+	"choruses": [[104, 136], [258, 282]],
+	"drops": [22.02, 96.02, 140.02, 250.02],
+	"transitions": [
+		{
+			"start": 282,
+			"end": 308.4,
+			"beats": [282.004, 282.497, 282.994, 283.497, 284.004, 284.517, 285.036, 285.56, 286.09, 286.626, 287.168, 287.716, 288.272, 288.834, 289.404, 289.981, 290.566, 291.159, 291.761, 292.371, 292.991, 293.62, 294.26, 294.91, 295.572, 296.245, 296.931, 297.63, 298.344, 299.072, 299.816, 300.578, 301.357, 302.157, 302.977, 303.82, 304.689, 305.584, 306.51, 307.468]
+		}
+	],
+	"finalHit": 300.45,
+	"youtube": "https://www.youtube.com/watch?v=8SKOE_SFINA",
+	"spotify": "https://open.spotify.com/track/68ph2GFUoZMw5vj2MjwtJ1",
+	"apple": "https://music.apple.com/us/album/anima-memoria/6794317290?i=6794317294",
+	"scale": 1,
+	"xOffset": -2350,
+	"yOffset": -2500,
+	"credits": {
+		"music": [
+			{
+				"role": "creditWriting",
+				"people": ["yamikaDesu"]
+			}
+		],
+		"art": [
+			{
+				"role": "creditCover",
+				"people": ["damadafoz"]
+			},
+			{
+				"role": "creditCharacters",
+				"people": ["maika"]
+			}
+		]
+	}
+}

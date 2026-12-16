@@ -1,0 +1,33 @@
+{
+	"name": "Parasites",
+	"date": "2024-06-06",
+	"bpm": 150,
+	"beatOffset": 0.028,
+	"choruses": [[13, 38], [64, 90], [185, 212]],
+	"drops": [9.63, 48.03, 171.23, 227.23],
+	"finalHit": 223.65,
+	"youtube": "https://www.youtube.com/watch?v=dbTAHNilLw0",
+	"spotify": "https://open.spotify.com/track/4ShFsw2COXPPeHAisX8tGp",
+	"apple": "https://music.apple.com/us/album/parasites/1745943392?i=1745943394",
+	"scale": 1,
+	"xOffset": -600,
+	"yOffset": -1900,
+	"credits": {
+		"music": [
+			{
+				"role": "creditWriting",
+				"people": ["yamikaDesu"]
+			}
+		],
+		"art": [
+			{
+				"role": "creditCoverLogoScenes",
+				"people": ["anitaMystic"]
+			},
+			{
+				"role": "creditCharacters",
+				"people": ["maika"]
+			}
+		]
+	}
+}

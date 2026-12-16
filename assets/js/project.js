@@ -4,14 +4,6 @@ let characterGrid = null;
 let characterLayout = null;
 let characterNav = null;
 
-function getCharacterImage(character) {
-	return `assets/project/characters/${character.id}.webp`;
-}
-
-function getCharacterPortrait(character) {
-	return `assets/project/portraits/${character.id}.jpg`;
-}
-
 function createCharacterLink(character) {
 	const listItem = createElement("li");
 	const link = createElement("a", "character-link");
@@ -31,10 +23,12 @@ function createSongCard(song) {
 	const link = createElement("a");
 	const image = createElement("img");
 
-	link.href = song.link;
-	link.target = "_blank";
-	link.rel = "noopener";
-	image.src = song.image;
+	if (song.youtube) {
+		link.href = song.youtube;
+		link.target = "_blank";
+		link.rel = "noopener";
+	}
+	image.src = song.cover;
 	image.alt = "";
 	image.loading = "lazy";
 	link.append(image, createElement("span", "song-name", song.name));
@@ -61,7 +55,7 @@ function renderCharacter(character) {
 	const portrait = createElement("img", "character-portrait");
 	const info = createElement("div", "character-info");
 	const name = createElement("h1", "character-name", character.name);
-	const quote = createElement("blockquote", "character-quote", `“${getLocalized(character.quote)}”`);
+	const quote = createElement("blockquote", "character-quote", `“${getText(character.quote)}”`);
 	const songsTitle = createElement("h2", "eyebrow", getText("songs"));
 
 	songsTitle.dataset.text = "songs";
@@ -112,7 +106,7 @@ function showPageFromHash() {
 function translateCharacter() {
 	const character = getCharacterFromHash();
 	const quote = characterLayout.querySelector(".character-quote");
-	if (character && quote) quote.textContent = `“${getLocalized(character.quote)}”`;
+	if (character && quote) quote.textContent = `“${getText(character.quote)}”`;
 }
 
 function initProject(signal) {
@@ -129,5 +123,5 @@ function initProject(signal) {
 	signal.addEventListener("abort", () => setSkyAnchors([]));
 
 	showPageFromHash();
-	afterLoad(() => warmImages(characterData.flatMap((character) => [getCharacterPortrait(character)].concat(character.songs.map((song) => song.image)))));
+	afterLoad(() => warmImages(characterData.flatMap((character) => [getCharacterPortrait(character)].concat(character.songs.map((song) => song.cover)))));
 }

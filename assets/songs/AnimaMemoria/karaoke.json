@@ -1,0 +1,823 @@
+{
+	"name": "Anima MemoriA",
+	"palette": { "accent": "#ffb3dc", "second": "#9fdcd8" },
+	"stage": { "ambient": ["hearts"], "cameo": ["yami"], "bow": ["yami"], "start": 25.0, "logo": 6.7901, "cover": "AnimaMemoria/cover" },
+	"cues": [
+		{ "start": 22.76, "end": 26.5, "effect": "cameo", "who": "yami", "side": "left", "scene": true },
+		{ "start": 25.0, "end": 31.88, "effect": "film", "stay": true },
+		{ "start": 30.7, "end": 31.38, "effect": "warp" },
+		{ "start": 36.0, "end": 38.44, "effect": "mirror" },
+		{ "start": 39.88, "end": 49.78, "effect": "cameo", "who": "lust", "side": "right", "row": "top", "look": "blind" },
+		{ "start": 39.88, "end": 49.78, "effect": "cameo", "who": "lux", "side": "right", "row": "bottom", "look": "blind" },
+		{ "start": 39.88, "end": 43.58, "effect": "focus" },
+		{ "start": 52.98, "end": 55.74, "effect": "sink" },
+		{ "start": 54.36, "end": 57.6, "effect": "hush" },
+		{ "start": 54.36, "end": 58.6, "effect": "vanish" },
+		{ "start": 57.72, "end": 69.0, "effect": "cameo", "who": "lust", "side": "right", "row": "top" },
+		{ "start": 57.72, "end": 69.0, "effect": "cameo", "who": "lux", "side": "right", "row": "bottom" },
+		{ "start": 58.38, "end": 59.84, "effect": "title" },
+		{ "start": 71.44, "end": 75.32, "effect": "spotlight" },
+		{ "start": 75.52, "end": 77.4, "effect": "bloom" },
+		{ "start": 83.54, "end": 85.49, "effect": "bloom" },
+		{ "start": 93.98, "end": 98.02, "effect": "rain", "icon": "note" },
+		{ "start": 105.04, "end": 110.04, "effect": "heartbeat", "image": "common/memoriaHeart" },
+		{ "start": 110.0, "end": 116.15, "effect": "heartbeat", "image": "common/memoriaHeart" },
+		{ "start": 113.04, "end": 118.04, "effect": "heartbeat", "image": "common/memoriaHeart" },
+		{ "start": 117.98, "end": 124.28, "effect": "heartbeat", "image": "common/memoriaHeart" },
+		{ "start": 126.0, "end": 132.15, "effect": "heartbeat", "image": "common/memoriaHeart" },
+		{ "start": 133.98, "end": 140.28, "effect": "heartbeat", "image": "common/memoriaHeart" },
+		{ "start": 150.0, "end": 153.62, "effect": "heartbeat" },
+		{ "start": 163.74, "end": 168.2, "effect": "rain", "icon": "sparkle" },
+		{ "start": 169.9, "end": 170.88, "effect": "stars", "hit": true },
+		{ "start": 179.36, "end": 181.64, "effect": "bloom" },
+		{ "start": 182.92, "end": 185.22, "effect": "blink" },
+		{ "start": 185.98, "end": 186.88, "effect": "stars", "hit": true },
+		{ "start": 198.92, "end": 201.22, "effect": "blink" },
+		{ "start": 201.9, "end": 202.88, "effect": "stars", "hit": true },
+		{ "start": 214.92, "end": 217.22, "effect": "blink" },
+		{ "start": 226.98, "end": 228.1, "effect": "warp" },
+		{ "start": 232.5, "end": 235.84, "effect": "road" },
+		{ "start": 235.48, "end": 238.46, "effect": "focus" },
+		{ "start": 240.7, "end": 243.22, "effect": "hush" },
+		{ "start": 245.72, "end": 247.0, "effect": "page" },
+		{ "start": 255.4, "end": 260.5, "effect": "heartbeat", "image": "common/memoriaHeart" },
+		{ "start": 257.94, "end": 259.66, "effect": "bloom" },
+		{ "start": 264.7, "end": 268.92, "effect": "rain", "icon": "sparkle" },
+		{ "start": 288.22, "end": 295.28, "effect": "heartbeat", "image": "common/memoriaHeart" },
+		{ "start": 297.52, "end": 304.2, "effect": "heartbeat", "image": "common/memoriaHeart" }
+	],
+	"lines": [
+		{
+			"start": 22.76,
+			"end": 25.88,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "I", "start": 22.76, "end": 22.94 },
+				{ "text": "feel", "start": 22.98, "end": 23.48 },
+				{ "text": "like", "start": 23.5, "end": 23.84 },
+				{ "text": "I'm", "start": 23.86, "end": 24.04 },
+				{ "text": "watching", "start": 24.06, "end": 24.8 },
+				{ "text": "a", "start": 24.82, "end": 24.98 },
+				{ "text": "movie", "start": 25.0, "end": 25.88 }
+			]
+		},
+		{
+			"start": 26.7,
+			"end": 29.68,
+			"section": "verse",
+			"style": "serif",
+			"words": [
+				{ "text": "Filled", "start": 26.7, "end": 27.04 },
+				{ "text": "with", "start": 27.06, "end": 27.36 },
+				{ "text": "memories", "start": 27.38, "end": 28.3, "motif": "spiral", "act": "remember" },
+				{ "text": "from", "start": 28.32, "end": 28.68 },
+				{ "text": "my", "start": 28.7, "end": 28.98 },
+				{ "text": "life", "start": 29.0, "end": 29.68 }
+			]
+		},
+		{
+			"start": 30.7,
+			"end": 34.0,
+			"section": "verse",
+			"style": "typewriter",
+			"words": [
+				{ "text": "Time", "start": 30.7, "end": 30.98 },
+				{ "text": "passes", "start": 31.0, "end": 31.78 },
+				{ "text": "and", "start": 31.8, "end": 32.08 },
+				{ "text": "I", "start": 32.1, "end": 32.32 },
+				{ "text": "must", "start": 32.34, "end": 32.68 },
+				{ "text": "keep", "start": 32.72, "end": 32.9 },
+				{ "text": "moving", "start": 33.0, "end": 34.0 }
+			]
+		},
+		{
+			"start": 34.74,
+			"end": 37.88,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "But", "start": 34.74, "end": 35.08 },
+				{ "text": "I'm", "start": 35.12, "end": 35.34 },
+				{ "text": "looking", "start": 35.36, "end": 35.98 },
+				{ "text": "back", "start": 36.0, "end": 36.44, "mark": "circle", "act": "shine" },
+				{ "text": "all", "start": 36.48, "end": 36.72 },
+				{ "text": "the", "start": 36.74, "end": 36.88 },
+				{ "text": "time", "start": 36.98, "end": 37.88 }
+			]
+		},
+		{
+			"start": 37.98,
+			"end": 41.78,
+			"section": "verse",
+			"style": "serif",
+			"words": [
+				{ "text": "People", "start": 37.98, "end": 38.82 },
+				{ "text": "I", "start": 38.84, "end": 39.02 },
+				{ "text": "loved", "start": 39.02, "end": 39.54 },
+				{ "text": "are", "start": 39.56, "end": 39.88 },
+				{ "text": "strangers", "start": 39.88, "end": 40.98 },
+				{ "text": "now", "start": 41.0, "end": 41.78 }
+			]
+		},
+		{
+			"start": 41.96,
+			"end": 45.74,
+			"section": "verse",
+			"style": "spread",
+			"words": [
+				{ "text": "Funny", "start": 41.96, "end": 42.72 },
+				{ "text": "how", "start": 42.74, "end": 43.0 },
+				{ "text": "life", "start": 43.02, "end": 43.4 },
+				{ "text": "turns", "start": 43.46, "end": 43.9 },
+				{ "text": "things", "start": 43.96, "end": 44.6 },
+				{ "text": "around", "start": 44.62, "end": 45.74, "act": "spin" }
+			]
+		},
+		{
+			"start": 46.18,
+			"end": 49.78,
+			"section": "verse",
+			"style": "typewriter",
+			"words": [
+				{ "text": "I", "start": 46.18, "end": 46.3 },
+				{ "text": "can't", "start": 46.34, "end": 46.7 },
+				{ "text": "go", "start": 46.72, "end": 47.0 },
+				{ "text": "back", "start": 47.02, "end": 47.5 },
+				{ "text": "and", "start": 47.58, "end": 47.96 },
+				{ "text": "make", "start": 47.98, "end": 48.58 },
+				{ "text": "it", "start": 48.6, "end": 48.86 },
+				{ "text": "count", "start": 48.96, "end": 49.78 }
+			]
+		},
+		{
+			"start": 50.18,
+			"end": 53.74,
+			"section": "verse",
+			"style": "serif",
+			"words": [
+				{ "text": "I", "start": 50.18, "end": 50.3 },
+				{ "text": "try", "start": 50.32, "end": 50.72 },
+				{ "text": "to", "start": 50.74, "end": 50.92 },
+				{ "text": "swim", "start": 50.94, "end": 51.48 },
+				{ "text": "but", "start": 51.5, "end": 52.1 },
+				{ "text": "I", "start": 52.12, "end": 52.36 },
+				{ "text": "just", "start": 52.48, "end": 52.92 },
+				{ "text": "drown", "start": 52.98, "end": 53.74, "act": "wave" }
+			]
+		},
+		{
+			"start": 53.76,
+			"end": 57.08,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "When", "start": 53.76, "end": 54.06 },
+				{ "text": "I", "start": 54.08, "end": 54.34 },
+				{ "text": "disappear", "start": 54.36, "end": 55.6, "effect": "fade", "act": "fade" },
+				{ "text": "one", "start": 55.62, "end": 55.98 },
+				{ "text": "day", "start": 56.0, "end": 57.08 }
+			]
+		},
+		{
+			"start": 57.72,
+			"end": 61.16,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "Will", "start": 57.72, "end": 58.0 },
+				{ "text": "they", "start": 58.02, "end": 58.36 },
+				{ "text": "remember", "start": 58.38, "end": 59.44, "motif": "spiral", "act": "remember" },
+				{ "text": "my", "start": 59.46, "end": 59.96 },
+				{ "text": "name?", "start": 59.98, "end": 61.16 }
+			]
+		},
+		{
+			"start": 61.74,
+			"end": 64.62,
+			"section": "verse",
+			"style": "serif",
+			"words": [
+				{ "text": "Will", "start": 61.74, "end": 61.98 },
+				{ "text": "my", "start": 62.0, "end": 62.32 },
+				{ "text": "soul", "start": 62.34, "end": 62.66, "act": "shine", "ink": "#d9b8ff" },
+				{ "text": "still", "start": 62.68, "end": 63.02 },
+				{ "text": "be", "start": 63.04, "end": 63.46 },
+				{ "text": "somewhere", "start": 63.48, "end": 64.62 }
+			]
+		},
+		{
+			"start": 65.0,
+			"end": 69.0,
+			"section": "verse",
+			"style": "typewriter",
+			"words": [
+				{ "text": "Living", "start": 65.0, "end": 65.56 },
+				{ "text": "inside", "start": 65.58, "end": 66.46 },
+				{ "text": "the", "start": 66.74, "end": 67.06 },
+				{ "text": "ones", "start": 67.08, "end": 67.36 },
+				{ "text": "who", "start": 67.4, "end": 67.62 },
+				{ "text": "care?", "start": 67.74, "end": 69.0 }
+			]
+		},
+		{
+			"start": 69.02,
+			"end": 73.32,
+			"section": "verse",
+			"style": "serif",
+			"words": [
+				{ "text": "No", "start": 69.02, "end": 69.42 },
+				{ "text": "one", "start": 69.46, "end": 69.66 },
+				{ "text": "can", "start": 69.68, "end": 70.02 },
+				{ "text": "live", "start": 70.04, "end": 71.04 },
+				{ "text": "forever", "start": 71.44, "end": 73.32, "mark": "circle" }
+			]
+		},
+		{
+			"start": 73.74,
+			"end": 77.0,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "But", "start": 73.74, "end": 74.24 },
+				{ "text": "I", "start": 74.26, "end": 74.38 },
+				{ "text": "wanna", "start": 74.4, "end": 74.98 },
+				{ "text": "be", "start": 75.0, "end": 75.5 },
+				{ "text": "remembered", "start": 75.52, "end": 77.0 }
+			]
+		},
+		{
+			"start": 77.02,
+			"end": 81.34,
+			"section": "verse",
+			"style": "serif",
+			"words": [
+				{ "text": "No", "start": 77.02, "end": 77.42 },
+				{ "text": "one", "start": 77.46, "end": 77.66 },
+				{ "text": "can", "start": 77.68, "end": 78.02 },
+				{ "text": "live", "start": 78.04, "end": 79.12 },
+				{ "text": "forever", "start": 79.46, "end": 81.34, "mark": "circle" }
+			]
+		},
+		{
+			"start": 81.76,
+			"end": 86.05,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "But", "start": 81.76, "end": 82.14 },
+				{ "text": "I", "start": 82.16, "end": 82.4 },
+				{ "text": "wanna", "start": 82.42, "end": 83.02 },
+				{ "text": "be", "start": 83.04, "end": 83.52 },
+				{ "text": "remembered", "start": 83.54, "end": 85.09 }
+			],
+			"echo": [
+				{ "text": "remembered", "start": 85.48, "end": 86.05 }
+			]
+		},
+		{
+			"start": 93.98,
+			"end": 97.52,
+			"section": "preChorus",
+			"style": "staff",
+			"words": [
+				{ "text": "Na-na,", "start": 93.98, "end": 94.52, "motif": "notes", "act": "bounce" },
+				{ "text": "na-na,", "start": 94.96, "end": 95.5, "act": "bounce" },
+				{ "text": "na-na,", "start": 95.98, "end": 96.52, "act": "bounce" },
+				{ "text": "na-na", "start": 97.0, "end": 97.52, "act": "bounce" }
+			]
+		},
+		{
+			"start": 97.94,
+			"end": 102.1,
+			"section": "preChorus",
+			"style": "staff",
+			"words": [
+				{ "text": "Na-na,", "start": 97.94, "end": 98.54, "act": "bounce" },
+				{ "text": "na-na,", "start": 98.95, "end": 99.55, "act": "bounce" },
+				{ "text": "na-na,", "start": 99.98, "end": 100.54, "act": "bounce" },
+				{ "text": "na-na", "start": 100.95, "end": 101.6, "act": "bounce" }
+			],
+			"echo": [
+				{ "text": "na-na,", "start": 100.52, "end": 101.0, "ink": "#8fd8ff" },
+				{ "text": "na-na", "start": 101.5, "end": 102.1, "ink": "#ffffff" }
+			]
+		},
+		{
+			"start": 105.04,
+			"end": 112.15,
+			"section": "chorus",
+			"style": "highlight",
+			"words": [
+				{ "text": "Anima,", "start": 105.04, "end": 106.04, "effect": "anima" },
+				{ "text": "Anima,", "start": 106.06, "end": 108.0, "effect": "anima" },
+				{ "text": "Anima", "start": 109.02, "end": 109.98, "effect": "anima" },
+				{ "text": "MemoriA", "start": 110.0, "end": 112.15, "effect": "anima" }
+			]
+		},
+		{
+			"start": 113.04,
+			"end": 120.28,
+			"section": "chorus",
+			"style": "highlight",
+			"words": [
+				{ "text": "Anima,", "start": 113.04, "end": 114.04, "effect": "anima" },
+				{ "text": "Anima,", "start": 114.06, "end": 115.92, "effect": "anima" },
+				{ "text": "Anima", "start": 117.02, "end": 117.96, "effect": "anima" },
+				{ "text": "MemoriA", "start": 117.98, "end": 120.28, "effect": "anima" }
+			]
+		},
+		{
+			"start": 121.04,
+			"end": 129.04,
+			"section": "chorus",
+			"style": "highlight",
+			"words": [
+				{ "text": "Anima,", "start": 121.04, "end": 122.04, "effect": "anima" },
+				{ "text": "Anima,", "start": 122.06, "end": 124.56, "effect": "anima" },
+				{ "text": "Anima", "start": 125.02, "end": 125.98, "effect": "anima" },
+				{ "text": "MemoriA", "start": 126.0, "end": 128.15, "effect": "anima" }
+			],
+			"echo": [
+				{ "text": "Ooh,", "start": 123.5, "end": 125.02 },
+				{ "text": "ooh", "start": 127.5, "end": 129.04 }
+			]
+		},
+		{
+			"start": 129.04,
+			"end": 137.04,
+			"section": "chorus",
+			"style": "highlight",
+			"words": [
+				{ "text": "Anima,", "start": 129.04, "end": 130.04, "effect": "anima" },
+				{ "text": "Anima,", "start": 130.06, "end": 132.01, "effect": "anima" },
+				{ "text": "Anima", "start": 133.02, "end": 133.94, "effect": "anima" },
+				{ "text": "MemoriA", "start": 133.98, "end": 136.28, "effect": "anima" }
+			],
+			"echo": [
+				{ "text": "Ooh,", "start": 131.5, "end": 133.02 },
+				{ "text": "ooh", "start": 135.5, "end": 137.04 }
+			]
+		},
+		{
+			"start": 138.98,
+			"end": 144.93,
+			"section": "verse",
+			"style": "serif",
+			"words": [
+				{ "text": "Growing", "start": 138.98, "end": 139.54 },
+				{ "text": "old", "start": 139.56, "end": 139.94 },
+				{ "text": "doesn't", "start": 139.96, "end": 140.44 },
+				{ "text": "have", "start": 140.48, "end": 140.68 },
+				{ "text": "to", "start": 140.72, "end": 140.94 },
+				{ "text": "be", "start": 140.98, "end": 141.44 },
+				{ "text": "so", "start": 141.46, "end": 141.94 },
+				{ "text": "bad,", "start": 141.98, "end": 142.88, "mood": "fear" },
+				{ "text": "so", "start": 143.44, "end": 143.92 },
+				{ "text": "bad", "start": 143.98, "end": 144.93, "mood": "fear" }
+			]
+		},
+		{
+			"start": 146.8,
+			"end": 153.12,
+			"section": "verse",
+			"style": "serif",
+			"words": [
+				{ "text": "As", "start": 146.8, "end": 147.02 },
+				{ "text": "long", "start": 147.04, "end": 147.32 },
+				{ "text": "as", "start": 147.34, "end": 147.66 },
+				{ "text": "someone", "start": 147.7, "end": 148.68 },
+				{ "text": "keeps", "start": 148.72, "end": 149.24 },
+				{ "text": "you", "start": 149.26, "end": 149.54 },
+				{ "text": "in", "start": 149.56, "end": 149.7 },
+				{ "text": "their", "start": 149.72, "end": 149.98 },
+				{ "text": "heart,", "start": 150.0, "end": 150.62, "effect": "heart", "motif": "heartLock", "act": "pulse" },
+				{ "text": "heart", "start": 151.24, "end": 153.12, "act": "pulse" }
+			]
+		},
+		{
+			"start": 154.98,
+			"end": 160.78,
+			"section": "verse",
+			"style": "serif",
+			"words": [
+				{ "text": "Growing", "start": 154.98, "end": 155.54 },
+				{ "text": "old", "start": 155.56, "end": 155.94 },
+				{ "text": "doesn't", "start": 155.96, "end": 156.44 },
+				{ "text": "have", "start": 156.48, "end": 156.68 },
+				{ "text": "to", "start": 156.72, "end": 156.94 },
+				{ "text": "be", "start": 156.98, "end": 157.44 },
+				{ "text": "so", "start": 157.46, "end": 157.94 },
+				{ "text": "bad,", "start": 157.98, "end": 158.9, "mood": "fear" },
+				{ "text": "so", "start": 159.44, "end": 159.86 },
+				{ "text": "bad", "start": 159.98, "end": 160.78, "mood": "fear" }
+			]
+		},
+		{
+			"start": 162.74,
+			"end": 169.26,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "We'll", "start": 162.74, "end": 163.02 },
+				{ "text": "live", "start": 163.04, "end": 163.34 },
+				{ "text": "in", "start": 163.36, "end": 163.72 },
+				{ "text": "memories", "start": 163.74, "end": 165.2, "motif": "spiral", "act": "remember" },
+				{ "text": "made", "start": 165.22, "end": 165.56 },
+				{ "text": "in", "start": 165.58, "end": 165.72 },
+				{ "text": "the", "start": 165.74, "end": 165.9 },
+				{ "text": "past,", "start": 165.98, "end": 166.84 },
+				{ "text": "past", "start": 167.22, "end": 169.26 }
+			]
+		},
+		{
+			"start": 169.72,
+			"end": 173.14,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "These", "start": 169.72, "end": 169.9 },
+				{ "text": "sparks", "start": 169.9, "end": 170.48, "effect": "spark", "motif": "flame", "act": "burn" },
+				{ "text": "will", "start": 170.5, "end": 170.96 },
+				{ "text": "never", "start": 170.98, "end": 171.7, "mark": "underline" },
+				{ "text": "die", "start": 171.72, "end": 173.14 }
+			]
+		},
+		{
+			"start": 173.74,
+			"end": 177.14,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "We", "start": 173.74, "end": 173.96 },
+				{ "text": "know", "start": 173.98, "end": 174.6 },
+				{ "text": "it,", "start": 174.62, "end": 174.98 },
+				{ "text": "you", "start": 175.0, "end": 175.32 },
+				{ "text": "and", "start": 175.34, "end": 175.7 },
+				{ "text": "I", "start": 175.72, "end": 177.14 }
+			]
+		},
+		{
+			"start": 177.72,
+			"end": 181.24,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "We'll", "start": 177.72, "end": 178.0 },
+				{ "text": "keep", "start": 178.02, "end": 178.46 },
+				{ "text": "being", "start": 178.48, "end": 179.34 },
+				{ "text": "alive", "start": 179.36, "end": 181.24, "effect": "free", "act": "pulse" }
+			]
+		},
+		{
+			"start": 181.74,
+			"end": 185.42,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "After", "start": 181.74, "end": 182.44 },
+				{ "text": "we", "start": 182.46, "end": 182.9 },
+				{ "text": "close", "start": 182.92, "end": 183.42 },
+				{ "text": "our", "start": 183.44, "end": 183.8 },
+				{ "text": "eyes", "start": 183.82, "end": 185.42 }
+			]
+		},
+		{
+			"start": 185.72,
+			"end": 189.5,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "These", "start": 185.72, "end": 185.96 },
+				{ "text": "sparks", "start": 185.98, "end": 186.48, "effect": "spark", "motif": "flame", "act": "burn" },
+				{ "text": "will", "start": 186.5, "end": 186.96 },
+				{ "text": "never", "start": 186.98, "end": 187.7, "mark": "underline" },
+				{ "text": "die", "start": 187.72, "end": 189.12 }
+			],
+			"echo": [
+				{ "text": "Anima", "start": 187.54, "end": 189.5 }
+			]
+		},
+		{
+			"start": 189.74,
+			"end": 193.62,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "We", "start": 189.74, "end": 189.96 },
+				{ "text": "know", "start": 189.98, "end": 190.6 },
+				{ "text": "it,", "start": 190.62, "end": 190.98 },
+				{ "text": "you", "start": 191.0, "end": 191.3 },
+				{ "text": "and", "start": 191.32, "end": 191.7 },
+				{ "text": "I", "start": 191.72, "end": 193.1 }
+			],
+			"echo": [
+				{ "text": "MemoriA", "start": 191.96, "end": 193.62 }
+			]
+		},
+		{
+			"start": 193.72,
+			"end": 197.24,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "We'll", "start": 193.72, "end": 194.0 },
+				{ "text": "keep", "start": 194.02, "end": 194.46 },
+				{ "text": "being", "start": 194.48, "end": 195.36 },
+				{ "text": "alive", "start": 195.38, "end": 197.24, "effect": "free", "act": "pulse" }
+			],
+			"echo": [
+				{ "text": "Anima", "start": 195.54, "end": 197.1 }
+			]
+		},
+		{
+			"start": 197.74,
+			"end": 201.66,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "After", "start": 197.74, "end": 198.44 },
+				{ "text": "we", "start": 198.46, "end": 198.86 },
+				{ "text": "close", "start": 198.92, "end": 199.42 },
+				{ "text": "our", "start": 199.44, "end": 199.8 },
+				{ "text": "eyes", "start": 199.82, "end": 201.42 }
+			],
+			"echo": [
+				{ "text": "MemoriA", "start": 199.94, "end": 201.66 }
+			]
+		},
+		{
+			"start": 201.72,
+			"end": 205.14,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "These", "start": 201.72, "end": 201.9 },
+				{ "text": "sparks", "start": 201.9, "end": 202.48, "effect": "spark", "motif": "flame", "act": "burn" },
+				{ "text": "will", "start": 202.5, "end": 202.96 },
+				{ "text": "never", "start": 202.98, "end": 203.7, "mark": "underline" },
+				{ "text": "die", "start": 203.72, "end": 205.14 }
+			],
+			"echo": [
+				{ "text": "Anima", "start": 203.54, "end": 205.1 }
+			]
+		},
+		{
+			"start": 205.74,
+			"end": 209.62,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "We", "start": 205.74, "end": 205.94 },
+				{ "text": "know", "start": 205.96, "end": 206.6 },
+				{ "text": "it,", "start": 206.62, "end": 206.98 },
+				{ "text": "you", "start": 207.0, "end": 207.32 },
+				{ "text": "and", "start": 207.34, "end": 207.7 },
+				{ "text": "I", "start": 207.72, "end": 209.1 }
+			],
+			"echo": [
+				{ "text": "MemoriA", "start": 207.96, "end": 209.62 }
+			]
+		},
+		{
+			"start": 209.7,
+			"end": 213.26,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "We'll", "start": 209.7, "end": 210.0 },
+				{ "text": "keep", "start": 210.02, "end": 210.46 },
+				{ "text": "being", "start": 210.48, "end": 211.34 },
+				{ "text": "alive", "start": 211.36, "end": 213.26, "effect": "free", "act": "pulse" }
+			],
+			"echo": [
+				{ "text": "Anima", "start": 211.54, "end": 213.1 }
+			]
+		},
+		{
+			"start": 213.74,
+			"end": 217.66,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "After", "start": 213.74, "end": 214.44 },
+				{ "text": "we", "start": 214.46, "end": 214.86 },
+				{ "text": "close", "start": 214.92, "end": 215.42 },
+				{ "text": "our", "start": 215.44, "end": 215.8 },
+				{ "text": "eyes", "start": 215.82, "end": 217.4 }
+			],
+			"echo": [
+				{ "text": "MemoriA", "start": 215.96, "end": 217.66 }
+			]
+		},
+		{
+			"start": 226.54,
+			"end": 229.74,
+			"section": "bridge",
+			"style": "serif",
+			"words": [
+				{ "text": "Aunque", "start": 226.54, "end": 226.84 },
+				{ "text": "el", "start": 226.86, "end": 226.98 },
+				{ "text": "tiempo", "start": 226.98, "end": 227.7 },
+				{ "text": "nunca", "start": 227.72, "end": 228.46, "mark": "underline" },
+				{ "text": "se", "start": 228.48, "end": 228.62 },
+				{ "text": "pare", "start": 228.72, "end": 229.74 }
+			]
+		},
+		{
+			"start": 230.5,
+			"end": 233.84,
+			"section": "bridge",
+			"style": "outline",
+			"words": [
+				{ "text": "Hay", "start": 230.5, "end": 230.66 },
+				{ "text": "que", "start": 230.72, "end": 230.94 },
+				{ "text": "seguir", "start": 230.96, "end": 231.78 },
+				{ "text": "hacia", "start": 231.8, "end": 232.48 },
+				{ "text": "delante", "start": 232.5, "end": 233.84 }
+			]
+		},
+		{
+			"start": 234.48,
+			"end": 237.82,
+			"section": "bridge",
+			"style": "serif",
+			"words": [
+				{ "text": "Todos", "start": 234.48, "end": 234.94 },
+				{ "text": "los", "start": 235.0, "end": 235.46 },
+				{ "text": "recuerdos", "start": 235.48, "end": 236.46, "motif": "spiral", "act": "remember" },
+				{ "text": "de", "start": 236.5, "end": 236.84 },
+				{ "text": "antes", "start": 236.86, "end": 237.82 }
+			]
+		},
+		{
+			"start": 238.44,
+			"end": 241.72,
+			"section": "bridge",
+			"style": "outline",
+			"words": [
+				{ "text": "Serán", "start": 238.44, "end": 238.92 },
+				{ "text": "mi", "start": 238.98, "end": 239.2 },
+				{ "text": "casa", "start": 239.32, "end": 240.06 },
+				{ "text": "cuando", "start": 240.18, "end": 240.62 },
+				{ "text": "falte", "start": 240.7, "end": 241.72 }
+			]
+		},
+		{
+			"start": 241.74,
+			"end": 244.78,
+			"section": "bridge",
+			"style": "serif",
+			"words": [
+				{ "text": "Y", "start": 241.74, "end": 241.76 },
+				{ "text": "no", "start": 241.76, "end": 241.98 },
+				{ "text": "debo", "start": 242.0, "end": 242.64 },
+				{ "text": "tener", "start": 242.74, "end": 243.7 },
+				{ "text": "miedo", "start": 243.72, "end": 244.78 }
+			]
+		},
+		{
+			"start": 245.72,
+			"end": 248.92,
+			"section": "bridge",
+			"style": "outline",
+			"words": [
+				{ "text": "Nostalgia", "start": 245.72, "end": 246.6, "act": "remember" },
+				{ "text": "es", "start": 246.62, "end": 246.76 },
+				{ "text": "lo", "start": 246.78, "end": 247.16 },
+				{ "text": "que", "start": 247.26, "end": 247.68 },
+				{ "text": "siento", "start": 247.7, "end": 248.92 }
+			]
+		},
+		{
+			"start": 249.8,
+			"end": 253.02,
+			"section": "verse",
+			"style": "serif",
+			"words": [
+				{ "text": "Y", "start": 249.8, "end": 249.92 },
+				{ "text": "cuando", "start": 249.98, "end": 250.66 },
+				{ "text": "llegue", "start": 250.68, "end": 251.3 },
+				{ "text": "el", "start": 251.32, "end": 251.48 },
+				{ "text": "momento", "start": 251.5, "end": 253.02 }
+			]
+		},
+		{
+			"start": 253.72,
+			"end": 257.5,
+			"section": "verse",
+			"style": "spread",
+			"words": [
+				{ "text": "Yo", "start": 253.72, "end": 253.86 },
+				{ "text": "en", "start": 253.88, "end": 254.0 },
+				{ "text": "ti", "start": 254.02, "end": 254.34 },
+				{ "text": "seguiré", "start": 254.36, "end": 255.38 },
+				{ "text": "viviendo", "start": 255.4, "end": 257.5 }
+			]
+		},
+		{
+			"start": 257.94,
+			"end": 261.92,
+			"section": "chorus",
+			"style": "plain",
+			"words": [
+				{ "text": "Siempre,", "start": 257.94, "end": 259.26, "act": "flip" },
+				{ "text": "seguiré", "start": 259.48, "end": 260.24 },
+				{ "text": "viviendo", "start": 260.26, "end": 260.92 },
+				{ "text": "siempre", "start": 260.96, "end": 261.92 }
+			]
+		},
+		{
+			"start": 261.94,
+			"end": 265.92,
+			"section": "chorus",
+			"style": "highlight",
+			"words": [
+				{ "text": "Siempre,", "start": 261.94, "end": 263.3 },
+				{ "text": "siempre", "start": 263.46, "end": 263.98 },
+				{ "text": "estaré", "start": 264.0, "end": 264.68 },
+				{ "text": "presente", "start": 264.7, "end": 265.92, "mark": "circle" }
+			]
+		},
+		{
+			"start": 265.96,
+			"end": 269.92,
+			"section": "chorus",
+			"style": "plain",
+			"words": [
+				{ "text": "Siempre,", "start": 265.96, "end": 267.26, "act": "flip" },
+				{ "text": "seguiré", "start": 267.48, "end": 268.24 },
+				{ "text": "viviendo", "start": 268.26, "end": 268.92 },
+				{ "text": "siempre", "start": 268.96, "end": 269.92 }
+			],
+			"echo": [
+				{ "text": "Anima", "start": 267.54, "end": 269.1 }
+			]
+		},
+		{
+			"start": 269.94,
+			"end": 273.92,
+			"section": "chorus",
+			"style": "highlight",
+			"words": [
+				{ "text": "Siempre,", "start": 269.94, "end": 271.24 },
+				{ "text": "siempre", "start": 271.46, "end": 272.0 },
+				{ "text": "estaré", "start": 272.02, "end": 272.7 },
+				{ "text": "presente", "start": 272.72, "end": 273.92, "mark": "circle" }
+			],
+			"echo": [
+				{ "text": "MemoriA", "start": 271.96, "end": 273.62 }
+			]
+		},
+		{
+			"start": 273.96,
+			"end": 277.92,
+			"section": "chorus",
+			"style": "plain",
+			"words": [
+				{ "text": "Siempre,", "start": 273.96, "end": 275.26, "act": "flip" },
+				{ "text": "seguiré", "start": 275.48, "end": 276.24 },
+				{ "text": "viviendo", "start": 276.26, "end": 276.92 },
+				{ "text": "siempre", "start": 276.96, "end": 277.92 }
+			],
+			"echo": [
+				{ "text": "Anima", "start": 275.54, "end": 277.1 }
+			]
+		},
+		{
+			"start": 277.94,
+			"end": 282.17,
+			"section": "chorus",
+			"style": "highlight",
+			"words": [
+				{ "text": "Siempre,", "start": 277.94, "end": 279.26 },
+				{ "text": "siempre", "start": 279.46, "end": 279.98 },
+				{ "text": "estaré", "start": 280.0, "end": 280.7 },
+				{ "text": "presente", "start": 280.72, "end": 282.17, "mark": "circle" }
+			],
+			"echo": [
+				{ "text": "MemoriA", "start": 279.94, "end": 281.66 }
+			]
+		},
+		{
+			"start": 283.6,
+			"end": 291.28,
+			"section": "outro",
+			"style": "outline",
+			"words": [
+				{ "text": "Anima", "start": 283.6, "end": 287.26, "effect": "anima" },
+				{ "text": "MemoriA", "start": 288.22, "end": 291.28, "effect": "anima" }
+			]
+		},
+		{
+			"start": 292.36,
+			"end": 300.2,
+			"section": "outro",
+			"style": "outline",
+			"words": [
+				{ "text": "Anima", "start": 292.36, "end": 296.66, "effect": "anima" },
+				{ "text": "MemoriA", "start": 297.52, "end": 300.2, "effect": "anima" }
+			]
+		}
+	]
+}

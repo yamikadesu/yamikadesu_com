@@ -1,0 +1,865 @@
+{
+	"name": "Summer Sunrise",
+	"palette": { "accent": "#ffc65c", "second": "#7fd6e8" },
+	"stage": { "backdrop": "SummerSunrise/summerNight", "ambient": ["stars"], "cameo": ["sloth"], "backdropOpacity": 0.35, "bow": ["sloth"], "backdropFade": 2.4, "logo": 1.7635, "cover": "SummerSunrise/cover" },
+	"cues": [
+		{ "start": 2.68, "end": 6.22, "effect": "spotlight" },
+		{ "start": 9.4, "end": 10.38, "effect": "wave" },
+		{ "start": 24.74, "end": 28.02, "effect": "blink" },
+		{ "start": 28.5, "end": 29.38, "effect": "bloom" },
+		{ "start": 28.5, "end": 31.98, "effect": "cameo", "who": "sloth", "side": "right" },
+		{ "start": 40.46, "end": 41.71, "effect": "spark" },
+		{ "start": 64.66, "end": 65.52, "effect": "stars", "hit": true },
+		{ "start": 97.22, "end": 101.36, "effect": "rain", "icon": "sparkle" },
+		{ "start": 113.28, "end": 114.9, "effect": "spark" },
+		{ "start": 155.96, "end": 157.56, "effect": "spark" },
+		{ "start": 168.4, "end": 170.8, "effect": "backdrop", "image": "SummerSunrise/summerDay", "stay": true },
+		{ "start": 171.2, "end": 171.96, "effect": "bloom" },
+		{ "start": 192.04, "end": 193.18, "effect": "wave" },
+		{ "start": 201.68, "end": 204.18, "effect": "hush" },
+		{ "start": 211.86, "end": 212.78, "effect": "bloom" }
+	],
+	"lines": [
+		{
+			"start": 1.02,
+			"end": 3.22,
+			"section": "intro",
+			"style": "outline",
+			"words": [
+				{ "text": "Beneath", "start": 1.02, "end": 1.66 },
+				{ "text": "the", "start": 1.7, "end": 1.98 },
+				{ "text": "moon's", "start": 2.0, "end": 2.66 },
+				{ "text": "glow", "start": 2.68, "end": 3.22, "effect": "shine", "motif": "sparkle", "act": "shine" }
+			]
+		},
+		{
+			"start": 3.78,
+			"end": 6.0,
+			"section": "intro",
+			"style": "outline",
+			"words": [
+				{ "text": "I", "start": 3.78, "end": 3.96 },
+				{ "text": "find", "start": 3.98, "end": 4.36 },
+				{ "text": "myself", "start": 4.36, "end": 5.1 },
+				{ "text": "alone", "start": 5.12, "end": 6.0 }
+			]
+		},
+		{
+			"start": 6.32,
+			"end": 8.54,
+			"section": "intro",
+			"style": "serif",
+			"words": [
+				{ "text": "When", "start": 6.32, "end": 6.58 },
+				{ "text": "standing", "start": 6.6, "end": 7.32 },
+				{ "text": "near", "start": 7.34, "end": 7.68 },
+				{ "text": "the", "start": 7.7, "end": 7.96 },
+				{ "text": "shore", "start": 7.98, "end": 8.54, "motif": "waves", "act": "wave" }
+			]
+		},
+		{
+			"start": 9.02,
+			"end": 11.16,
+			"section": "intro",
+			"style": "serif",
+			"words": [
+				{ "text": "These", "start": 9.02, "end": 9.38 },
+				{ "text": "waves", "start": 9.4, "end": 9.98, "effect": "wave", "act": "wave" },
+				{ "text": "I", "start": 10.0, "end": 10.08 },
+				{ "text": "yearn", "start": 10.08, "end": 10.34 },
+				{ "text": "for", "start": 10.36, "end": 10.68 },
+				{ "text": "more", "start": 10.7, "end": 11.16 }
+			]
+		},
+		{
+			"start": 11.78,
+			"end": 14.02,
+			"section": "intro",
+			"style": "outline",
+			"words": [
+				{ "text": "I", "start": 11.78, "end": 11.94 },
+				{ "text": "feel", "start": 11.96, "end": 12.34 },
+				{ "text": "when", "start": 12.36, "end": 12.68 },
+				{ "text": "night", "start": 12.7, "end": 13.06, "act": "dark" },
+				{ "text": "comes", "start": 13.08, "end": 13.34 },
+				{ "text": "close", "start": 13.36, "end": 14.02 }
+			]
+		},
+		{
+			"start": 14.4,
+			"end": 16.66,
+			"section": "intro",
+			"style": "outline",
+			"words": [
+				{ "text": "The", "start": 14.4, "end": 14.64 },
+				{ "text": "sand", "start": 14.66, "end": 15.06 },
+				{ "text": "beneath", "start": 15.08, "end": 15.62 },
+				{ "text": "my", "start": 15.68, "end": 15.94 },
+				{ "text": "toes", "start": 15.98, "end": 16.66 }
+			]
+		},
+		{
+			"start": 17.04,
+			"end": 19.26,
+			"section": "intro",
+			"style": "serif",
+			"words": [
+				{ "text": "This", "start": 17.04, "end": 17.32 },
+				{ "text": "peace", "start": 17.38, "end": 17.8 },
+				{ "text": "is", "start": 17.82, "end": 18.1 },
+				{ "text": "all", "start": 18.12, "end": 18.6 },
+				{ "text": "I", "start": 18.62, "end": 18.74 },
+				{ "text": "want", "start": 18.76, "end": 19.26 }
+			]
+		},
+		{
+			"start": 19.7,
+			"end": 21.16,
+			"section": "intro",
+			"style": "outline",
+			"words": [
+				{ "text": "Be", "start": 19.7, "end": 19.9 },
+				{ "text": "quiet,", "start": 19.96, "end": 20.68, "act": "shrink" },
+				{ "text": "wonder", "start": 20.7, "end": 21.16 }
+			]
+		},
+		{
+			"start": 21.18,
+			"end": 25.52,
+			"section": "verse",
+			"style": "typewriter",
+			"words": [
+				{ "text": "As", "start": 21.18, "end": 21.46 },
+				{ "text": "I", "start": 21.48, "end": 21.68 },
+				{ "text": "lay", "start": 21.7, "end": 22.0 },
+				{ "text": "down", "start": 22.02, "end": 22.32 },
+				{ "text": "to", "start": 22.36, "end": 22.68 },
+				{ "text": "rest", "start": 23.02, "end": 23.68 },
+				{ "text": "my", "start": 23.7, "end": 24.02 },
+				{ "text": "weary", "start": 24.04, "end": 24.72 },
+				{ "text": "eyes", "start": 24.74, "end": 25.52 }
+			]
+		},
+		{
+			"start": 27.02,
+			"end": 30.86,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "In", "start": 27.02, "end": 27.16 },
+				{ "text": "the", "start": 27.18, "end": 27.36 },
+				{ "text": "realm", "start": 27.38, "end": 28.16 },
+				{ "text": "of", "start": 28.28, "end": 28.44 },
+				{ "text": "dreams", "start": 28.5, "end": 28.98, "effect": "dream" },
+				{ "text": "my", "start": 29.04, "end": 29.2 },
+				{ "text": "spirit", "start": 29.22, "end": 29.9 },
+				{ "text": "flies", "start": 29.94, "end": 30.86, "effect": "sky", "motif": "wings", "act": "fly" }
+			]
+		},
+		{
+			"start": 31.68,
+			"end": 36.24,
+			"section": "verse",
+			"style": "typewriter",
+			"words": [
+				{ "text": "I'm", "start": 31.68, "end": 31.9 },
+				{ "text": "transported", "start": 31.96, "end": 33.32 },
+				{ "text": "to", "start": 33.68, "end": 33.98 },
+				{ "text": "shoes", "start": 34.0, "end": 34.44 },
+				{ "text": "on", "start": 34.48, "end": 34.66 },
+				{ "text": "summer", "start": 34.68, "end": 35.26, "ink": "#ffb35c" },
+				{ "text": "days", "start": 35.3, "end": 36.24 }
+			]
+		},
+		{
+			"start": 37.0,
+			"end": 41.58,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "When", "start": 37.0, "end": 37.26 },
+				{ "text": "laughter", "start": 37.3, "end": 38.02 },
+				{ "text": "and", "start": 38.04, "end": 38.32 },
+				{ "text": "love", "start": 38.34, "end": 38.66, "effect": "heart" },
+				{ "text": "set", "start": 39.02, "end": 39.38 },
+				{ "text": "our", "start": 39.74, "end": 39.94 },
+				{ "text": "hearts", "start": 39.98, "end": 40.44, "act": "pulse" },
+				{ "text": "ablaze", "start": 40.46, "end": 41.31, "effect": "fire", "motif": "flame" }
+			],
+			"echo": [
+				{ "text": "hearts", "start": 40.01, "end": 40.46 },
+				{ "text": "ablaze", "start": 40.49, "end": 41.58 }
+			]
+		},
+		{
+			"start": 43.04,
+			"end": 46.54,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "In", "start": 43.04, "end": 43.16 },
+				{ "text": "the", "start": 43.2, "end": 43.32 },
+				{ "text": "dreams", "start": 43.34, "end": 43.78, "effect": "dream" },
+				{ "text": "embrace", "start": 43.8, "end": 44.74 },
+				{ "text": "we", "start": 44.78, "end": 45.2 },
+				{ "text": "reunite", "start": 45.22, "end": 46.47, "act": "together" }
+			],
+			"echo": [
+				{ "text": "reunite", "start": 45.25, "end": 46.54 }
+			]
+		},
+		{
+			"start": 48.36,
+			"end": 52.0,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "Reliving", "start": 48.36, "end": 49.04 },
+				{ "text": "those", "start": 49.06, "end": 49.36 },
+				{ "text": "moments", "start": 49.38, "end": 50.38 },
+				{ "text": "love", "start": 50.4, "end": 50.64, "effect": "heart" },
+				{ "text": "shining", "start": 50.66, "end": 51.3, "motif": "sparkle", "act": "shine" },
+				{ "text": "bright", "start": 51.32, "end": 52.0, "act": "shine" }
+			],
+			"echo": [
+				{ "text": "shining", "start": 50.69, "end": 51.32 },
+				{ "text": "bright", "start": 51.35, "end": 52.0 }
+			]
+		},
+		{
+			"start": 53.66,
+			"end": 57.3,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "In", "start": 53.66, "end": 53.78 },
+				{ "text": "the", "start": 53.8, "end": 53.92 },
+				{ "text": "still", "start": 53.94, "end": 54.38 },
+				{ "text": "of", "start": 54.4, "end": 54.52 },
+				{ "text": "the", "start": 54.52, "end": 54.68 },
+				{ "text": "night", "start": 54.7, "end": 55.08, "act": "dark" },
+				{ "text": "your", "start": 55.1, "end": 55.26 },
+				{ "text": "presence", "start": 55.32, "end": 56.0 },
+				{ "text": "sublime", "start": 56.02, "end": 57.3 }
+			],
+			"echo": [
+				{ "text": "sublime", "start": 56.05, "end": 57.0 }
+			]
+		},
+		{
+			"start": 58.5,
+			"end": 62.92,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "I'm", "start": 58.5, "end": 58.64 },
+				{ "text": "dreaming", "start": 58.66, "end": 59.26, "effect": "dream" },
+				{ "text": "of", "start": 59.28, "end": 59.5 },
+				{ "text": "the", "start": 59.52, "end": 59.64 },
+				{ "text": "good", "start": 59.68, "end": 60.2 },
+				{ "text": "old", "start": 60.44, "end": 60.88 },
+				{ "text": "summer", "start": 61.34, "end": 61.88, "ink": "#ffb35c" },
+				{ "text": "nights", "start": 61.9, "end": 62.92 }
+			],
+			"echo": [
+				{ "text": "summer", "start": 61.3, "end": 61.97 },
+				{ "text": "nights", "start": 62.0, "end": 62.78 }
+			]
+		},
+		{
+			"start": 64.32,
+			"end": 67.52,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "These", "start": 64.32, "end": 64.64 },
+				{ "text": "stars", "start": 64.66, "end": 65.12, "effect": "star", "motif": "star", "act": "rainbow" },
+				{ "text": "are", "start": 65.14, "end": 65.32 },
+				{ "text": "bright", "start": 65.34, "end": 65.94, "act": "shine" },
+				{ "text": "we", "start": 66.04, "end": 66.34 },
+				{ "text": "see", "start": 66.36, "end": 66.74 },
+				{ "text": "them", "start": 66.76, "end": 67.06 },
+				{ "text": "all", "start": 67.1, "end": 67.52 }
+			],
+			"echo": [
+				{ "text": "all", "start": 67.13, "end": 67.52 }
+			]
+		},
+		{
+			"start": 69.72,
+			"end": 72.89,
+			"section": "verse",
+			"style": "serif",
+			"words": [
+				{ "text": "Last", "start": 69.72, "end": 70.04 },
+				{ "text": "time", "start": 70.06, "end": 70.34 },
+				{ "text": "we", "start": 70.36, "end": 70.56 },
+				{ "text": "spent", "start": 70.58, "end": 71.34 },
+				{ "text": "these", "start": 71.36, "end": 71.68 },
+				{ "text": "nights", "start": 71.7, "end": 72.12 },
+				{ "text": "alone", "start": 72.14, "end": 72.89 }
+			]
+		},
+		{
+			"start": 75.18,
+			"end": 78.42,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "I", "start": 75.18, "end": 75.3 },
+				{ "text": "think", "start": 75.3, "end": 75.64 },
+				{ "text": "we", "start": 75.66, "end": 76.0 },
+				{ "text": "lived", "start": 76.02, "end": 76.64 },
+				{ "text": "so", "start": 76.66, "end": 76.96 },
+				{ "text": "crazy", "start": 76.98, "end": 77.68 },
+				{ "text": "lives", "start": 77.7, "end": 78.42 }
+			],
+			"echo": [
+				{ "text": "lives", "start": 77.73, "end": 78.42 }
+			]
+		},
+		{
+			"start": 80.32,
+			"end": 83.96,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "Last", "start": 80.32, "end": 80.72 },
+				{ "text": "holidays", "start": 80.72, "end": 82.12 },
+				{ "text": "I", "start": 82.14, "end": 82.36 },
+				{ "text": "realised", "start": 82.38, "end": 83.58 }
+			],
+			"echo": [
+				{ "text": "realised", "start": 82.41, "end": 83.96 }
+			]
+		},
+		{
+			"start": 86.22,
+			"end": 89.16,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "I", "start": 86.22, "end": 86.34 },
+				{ "text": "remember", "start": 86.34, "end": 87.84, "motif": "spiral", "act": "remember" },
+				{ "text": "your", "start": 87.86, "end": 88.4 },
+				{ "text": "smile", "start": 88.42, "end": 89.12 }
+			],
+			"echo": [
+				{ "text": "your", "start": 87.89, "end": 88.42 },
+				{ "text": "smile", "start": 88.45, "end": 89.16 }
+			]
+		},
+		{
+			"start": 91.42,
+			"end": 94.46,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "As", "start": 91.42, "end": 91.72 },
+				{ "text": "we", "start": 91.74, "end": 92.06 },
+				{ "text": "danced", "start": 92.08, "end": 92.94, "act": "bounce" },
+				{ "text": "through", "start": 92.96, "end": 93.36 },
+				{ "text": "the", "start": 93.38, "end": 93.66 },
+				{ "text": "night", "start": 93.68, "end": 94.28, "act": "dark" }
+			],
+			"echo": [
+				{ "text": "night", "start": 93.71, "end": 94.46 }
+			]
+		},
+		{
+			"start": 96.36,
+			"end": 99.9,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "Underneath", "start": 96.36, "end": 97.02 },
+				{ "text": "the", "start": 97.02, "end": 97.2 },
+				{ "text": "starlit", "start": 97.22, "end": 98.36, "effect": "star", "motif": "star", "act": "twinkle" },
+				{ "text": "skies", "start": 98.38, "end": 98.82 },
+				{ "text": "so", "start": 98.84, "end": 99.08 },
+				{ "text": "clear", "start": 99.14, "end": 99.9 }
+			],
+			"echo": [
+				{ "text": "so", "start": 98.87, "end": 99.08 },
+				{ "text": "clear", "start": 99.17, "end": 99.9 }
+			]
+		},
+		{
+			"start": 101.6,
+			"end": 105.1,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "I", "start": 101.6, "end": 101.68 },
+				{ "text": "hold", "start": 101.68, "end": 102.12 },
+				{ "text": "onto", "start": 102.14, "end": 102.48 },
+				{ "text": "these", "start": 102.5, "end": 102.74 },
+				{ "text": "memories", "start": 102.76, "end": 104.12, "motif": "spiral", "act": "remember" },
+				{ "text": "so", "start": 104.14, "end": 104.56 },
+				{ "text": "dear", "start": 104.58, "end": 105.1 }
+			],
+			"echo": [
+				{ "text": "so", "start": 104.17, "end": 104.58 },
+				{ "text": "dear", "start": 104.61, "end": 105.1 }
+			]
+		},
+		{
+			"start": 107.08,
+			"end": 110.4,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "Underneath", "start": 107.08, "end": 107.74 },
+				{ "text": "the", "start": 107.74, "end": 107.94 },
+				{ "text": "stars", "start": 107.96, "end": 108.8, "effect": "star" },
+				{ "text": "our", "start": 108.82, "end": 109.14 },
+				{ "text": "hearts", "start": 109.16, "end": 109.54, "act": "pulse" },
+				{ "text": "took", "start": 109.56, "end": 109.76 },
+				{ "text": "flight", "start": 109.78, "end": 110.38, "motif": "wings", "act": "fly" }
+			],
+			"echo": [
+				{ "text": "hearts", "start": 109.14, "end": 109.52 },
+				{ "text": "took", "start": 109.56, "end": 109.74 },
+				{ "text": "flight", "start": 109.78, "end": 110.4 }
+			]
+		},
+		{
+			"start": 112.36,
+			"end": 115.9,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "With", "start": 112.36, "end": 112.78 },
+				{ "text": "every", "start": 112.8, "end": 113.26 },
+				{ "text": "twinkle", "start": 113.28, "end": 114.5, "effect": "star", "motif": "star", "act": "twinkle" },
+				{ "text": "we", "start": 114.52, "end": 114.8 },
+				{ "text": "felt", "start": 114.82, "end": 115.24 },
+				{ "text": "light", "start": 115.26, "end": 115.9, "act": "shine" }
+			],
+			"echo": [
+				{ "text": "felt", "start": 114.85, "end": 115.26 },
+				{ "text": "light", "start": 115.29, "end": 115.9 }
+			]
+		},
+		{
+			"start": 117.74,
+			"end": 121.2,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "In", "start": 117.74, "end": 117.84 },
+				{ "text": "the", "start": 117.84, "end": 117.98 },
+				{ "text": "warmth", "start": 118.0, "end": 118.46 },
+				{ "text": "of", "start": 118.48, "end": 118.66 },
+				{ "text": "glaze", "start": 118.68, "end": 119.48 },
+				{ "text": "everything", "start": 119.5, "end": 120.18, "mark": "underline" },
+				{ "text": "felt", "start": 120.24, "end": 120.58 },
+				{ "text": "right", "start": 120.6, "end": 121.2 }
+			],
+			"echo": [
+				{ "text": "felt", "start": 120.27, "end": 120.6 },
+				{ "text": "right", "start": 120.63, "end": 121.2 }
+			]
+		},
+		{
+			"start": 123.02,
+			"end": 126.34,
+			"section": "verse",
+			"style": "plain",
+			"words": [
+				{ "text": "Those", "start": 123.02, "end": 123.4 },
+				{ "text": "summer", "start": 123.42, "end": 123.96, "ink": "#ffb35c" },
+				{ "text": "nights", "start": 123.98, "end": 124.72 },
+				{ "text": "a", "start": 124.74, "end": 124.94 },
+				{ "text": "sweet", "start": 124.96, "end": 125.4 },
+				{ "text": "delight", "start": 125.42, "end": 126.17 }
+			],
+			"echo": [
+				{ "text": "sweet", "start": 124.99, "end": 125.42 },
+				{ "text": "delight", "start": 125.45, "end": 126.34 }
+			]
+		},
+		{
+			"start": 128.9,
+			"end": 131.83,
+			"section": "bridge",
+			"style": "plain",
+			"words": [
+				{ "text": "I", "start": 128.9, "end": 129.02 },
+				{ "text": "remember", "start": 129.02, "end": 130.5, "motif": "spiral", "act": "remember" },
+				{ "text": "your", "start": 130.52, "end": 131.06 },
+				{ "text": "smile", "start": 131.08, "end": 131.78 }
+			],
+			"echo": [
+				{ "text": "your", "start": 130.45, "end": 131.0 },
+				{ "text": "smile", "start": 131.1, "end": 131.83 }
+			]
+		},
+		{
+			"start": 134.08,
+			"end": 136.94,
+			"section": "bridge",
+			"style": "plain",
+			"words": [
+				{ "text": "As", "start": 134.08, "end": 134.38 },
+				{ "text": "we", "start": 134.4, "end": 134.72 },
+				{ "text": "danced", "start": 134.74, "end": 135.6, "act": "bounce" },
+				{ "text": "through", "start": 135.64, "end": 136.02 },
+				{ "text": "the", "start": 136.04, "end": 136.32 },
+				{ "text": "night", "start": 136.34, "end": 136.94, "act": "dark" }
+			],
+			"echo": [
+				{ "text": "night", "start": 136.34, "end": 136.9 }
+			]
+		},
+		{
+			"start": 139.04,
+			"end": 142.6,
+			"section": "bridge",
+			"style": "plain",
+			"words": [
+				{ "text": "Underneath", "start": 139.04, "end": 139.7 },
+				{ "text": "the", "start": 139.7, "end": 139.86 },
+				{ "text": "starlit", "start": 139.88, "end": 141.04, "effect": "star", "motif": "star", "act": "twinkle" },
+				{ "text": "skies", "start": 141.06, "end": 141.48 },
+				{ "text": "so", "start": 141.5, "end": 141.78 },
+				{ "text": "clear", "start": 141.8, "end": 142.6 }
+			],
+			"echo": [
+				{ "text": "so", "start": 141.5, "end": 141.72 },
+				{ "text": "clear", "start": 141.85, "end": 142.39 }
+			]
+		},
+		{
+			"start": 144.26,
+			"end": 147.85,
+			"section": "bridge",
+			"style": "plain",
+			"words": [
+				{ "text": "I", "start": 144.26, "end": 144.32 },
+				{ "text": "hold", "start": 144.32, "end": 144.8 },
+				{ "text": "onto", "start": 144.82, "end": 145.14 },
+				{ "text": "these", "start": 145.16, "end": 145.38 },
+				{ "text": "memories", "start": 145.42, "end": 146.78, "motif": "spiral", "act": "remember" },
+				{ "text": "so", "start": 146.8, "end": 147.24 },
+				{ "text": "dear", "start": 147.26, "end": 147.78 }
+			],
+			"echo": [
+				{ "text": "so", "start": 146.82, "end": 147.22 },
+				{ "text": "dear", "start": 147.3, "end": 147.85 }
+			]
+		},
+		{
+			"start": 149.74,
+			"end": 153.06,
+			"section": "preChorus",
+			"style": "plain",
+			"words": [
+				{ "text": "Underneath", "start": 149.74, "end": 150.4 },
+				{ "text": "the", "start": 150.4, "end": 150.6 },
+				{ "text": "stars", "start": 150.64, "end": 151.48, "effect": "star" },
+				{ "text": "our", "start": 151.5, "end": 151.8 },
+				{ "text": "hearts", "start": 151.82, "end": 152.2, "act": "pulse" },
+				{ "text": "took", "start": 152.22, "end": 152.44 },
+				{ "text": "flight", "start": 152.46, "end": 153.06, "motif": "wings", "act": "fly" }
+			],
+			"echo": [
+				{ "text": "hearts", "start": 151.85, "end": 152.22 },
+				{ "text": "took", "start": 152.25, "end": 152.46 },
+				{ "text": "flight", "start": 152.49, "end": 153.06 }
+			]
+		},
+		{
+			"start": 155.04,
+			"end": 158.58,
+			"section": "preChorus",
+			"style": "plain",
+			"words": [
+				{ "text": "With", "start": 155.04, "end": 155.44 },
+				{ "text": "every", "start": 155.46, "end": 155.9 },
+				{ "text": "twinkle", "start": 155.96, "end": 157.16, "effect": "star", "motif": "star", "act": "twinkle" },
+				{ "text": "we", "start": 157.18, "end": 157.48 },
+				{ "text": "felt", "start": 157.5, "end": 157.88 },
+				{ "text": "light", "start": 157.92, "end": 158.58, "act": "shine" }
+			],
+			"echo": [
+				{ "text": "felt", "start": 157.53, "end": 157.92 },
+				{ "text": "light", "start": 157.95, "end": 158.58 }
+			]
+		},
+		{
+			"start": 160.4,
+			"end": 163.86,
+			"section": "preChorus",
+			"style": "plain",
+			"words": [
+				{ "text": "In", "start": 160.4, "end": 160.5 },
+				{ "text": "the", "start": 160.5, "end": 160.64 },
+				{ "text": "warmth", "start": 160.66, "end": 161.1 },
+				{ "text": "of", "start": 161.14, "end": 161.34 },
+				{ "text": "glaze", "start": 161.36, "end": 162.14 },
+				{ "text": "everything", "start": 162.16, "end": 162.86, "mark": "underline" },
+				{ "text": "felt", "start": 162.9, "end": 163.26 },
+				{ "text": "right", "start": 163.28, "end": 163.86 }
+			],
+			"echo": [
+				{ "text": "felt", "start": 162.93, "end": 163.28 },
+				{ "text": "right", "start": 163.31, "end": 163.86 }
+			]
+		},
+		{
+			"start": 165.68,
+			"end": 169.02,
+			"section": "preChorus",
+			"style": "plain",
+			"words": [
+				{ "text": "Those", "start": 165.68, "end": 166.06 },
+				{ "text": "summer", "start": 166.08, "end": 166.66, "ink": "#ffb35c" },
+				{ "text": "nights", "start": 166.68, "end": 167.38 },
+				{ "text": "a", "start": 167.4, "end": 167.62 },
+				{ "text": "sweet", "start": 167.64, "end": 168.08 },
+				{ "text": "delight", "start": 168.08, "end": 169.02 }
+			],
+			"echo": [
+				{ "text": "sweet", "start": 167.67, "end": 168.08 },
+				{ "text": "delight", "start": 168.11, "end": 169.02 }
+			]
+		},
+		{
+			"start": 170.56,
+			"end": 173.0,
+			"section": "chorus",
+			"style": "outline",
+			"words": [
+				{ "text": "I", "start": 170.56, "end": 170.66 },
+				{ "text": "wake", "start": 170.66, "end": 170.84 },
+				{ "text": "to", "start": 170.84, "end": 170.96 },
+				{ "text": "the", "start": 170.98, "end": 171.1 },
+				{ "text": "dawn", "start": 171.2, "end": 171.56, "motif": "sun", "act": "rise" },
+				{ "text": "the", "start": 171.58, "end": 171.8 },
+				{ "text": "sunrise's", "start": 171.82, "end": 172.56, "act": "zoomin" },
+				{ "text": "now", "start": 172.58, "end": 173.0 }
+			]
+		},
+		{
+			"start": 173.22,
+			"end": 175.66,
+			"section": "chorus",
+			"style": "outline",
+			"words": [
+				{ "text": "A", "start": 173.22, "end": 173.34 },
+				{ "text": "new", "start": 173.42, "end": 173.86 },
+				{ "text": "days", "start": 173.9, "end": 174.36 },
+				{ "text": "promise", "start": 174.48, "end": 175.04, "mark": "circle" },
+				{ "text": "in", "start": 175.06, "end": 175.18 },
+				{ "text": "bliss", "start": 175.18, "end": 175.66 }
+			]
+		},
+		{
+			"start": 175.86,
+			"end": 178.26,
+			"section": "chorus",
+			"style": "highlight",
+			"words": [
+				{ "text": "The", "start": 175.86, "end": 176.02 },
+				{ "text": "world", "start": 176.04, "end": 176.4 },
+				{ "text": "awakens", "start": 176.42, "end": 177.04 },
+				{ "text": "in", "start": 177.06, "end": 177.18 },
+				{ "text": "gold", "start": 177.18, "end": 177.56, "act": "shine", "ink": "#f2b63c" },
+				{ "text": "and", "start": 177.58, "end": 177.76 },
+				{ "text": "pink", "start": 177.84, "end": 178.26, "act": "shine", "ink": "#ff7eb6" }
+			]
+		},
+		{
+			"start": 178.52,
+			"end": 180.98,
+			"section": "chorus",
+			"style": "outline",
+			"words": [
+				{ "text": "A", "start": 178.52, "end": 178.64 },
+				{ "text": "fresh", "start": 178.68, "end": 179.12 },
+				{ "text": "time,", "start": 179.18, "end": 179.84 },
+				{ "text": "moment", "start": 179.86, "end": 180.32 },
+				{ "text": "to", "start": 180.36, "end": 180.48 },
+				{ "text": "think", "start": 180.52, "end": 180.98 }
+			]
+		},
+		{
+			"start": 181.18,
+			"end": 183.66,
+			"section": "chorus",
+			"style": "outline",
+			"words": [
+				{ "text": "I", "start": 181.18, "end": 181.3 },
+				{ "text": "wake", "start": 181.3, "end": 181.5 },
+				{ "text": "to", "start": 181.5, "end": 181.62 },
+				{ "text": "the", "start": 181.64, "end": 181.76 },
+				{ "text": "dawn", "start": 181.84, "end": 182.22, "motif": "sun", "act": "rise" },
+				{ "text": "the", "start": 182.24, "end": 182.48 },
+				{ "text": "sunrise's", "start": 182.5, "end": 183.24, "act": "zoomin" },
+				{ "text": "now", "start": 183.24, "end": 183.66 }
+			]
+		},
+		{
+			"start": 183.9,
+			"end": 186.32,
+			"section": "chorus",
+			"style": "outline",
+			"words": [
+				{ "text": "A", "start": 183.9, "end": 184.02 },
+				{ "text": "new", "start": 184.08, "end": 184.54 },
+				{ "text": "days", "start": 184.56, "end": 185.04 },
+				{ "text": "promise", "start": 185.16, "end": 185.7, "mark": "circle" },
+				{ "text": "in", "start": 185.72, "end": 185.84 },
+				{ "text": "bliss", "start": 185.84, "end": 186.32 }
+			]
+		},
+		{
+			"start": 186.54,
+			"end": 189.14,
+			"section": "chorus",
+			"style": "highlight",
+			"words": [
+				{ "text": "The", "start": 186.54, "end": 186.68 },
+				{ "text": "world", "start": 186.7, "end": 187.06 },
+				{ "text": "awakens", "start": 187.08, "end": 187.7 },
+				{ "text": "in", "start": 187.72, "end": 187.84 },
+				{ "text": "gold", "start": 187.86, "end": 188.24, "act": "shine", "ink": "#f2b63c" },
+				{ "text": "and", "start": 188.26, "end": 188.44 },
+				{ "text": "pink", "start": 188.5, "end": 189.14, "act": "shine", "ink": "#ff7eb6" }
+			]
+		},
+		{
+			"start": 189.2,
+			"end": 191.66,
+			"section": "chorus",
+			"style": "outline",
+			"words": [
+				{ "text": "A", "start": 189.2, "end": 189.32 },
+				{ "text": "fresh", "start": 189.34, "end": 189.78 },
+				{ "text": "time,", "start": 189.84, "end": 190.36 },
+				{ "text": "moment", "start": 190.54, "end": 190.98 },
+				{ "text": "to", "start": 191.02, "end": 191.14 },
+				{ "text": "think", "start": 191.18, "end": 191.66 }
+			]
+		},
+		{
+			"start": 191.72,
+			"end": 194.34,
+			"section": "chorus",
+			"style": "plain",
+			"words": [
+				{ "text": "As", "start": 191.72, "end": 191.84 },
+				{ "text": "the", "start": 191.84, "end": 192.02 },
+				{ "text": "sunrise", "start": 192.04, "end": 192.78, "effect": "shine", "motif": "sun", "act": "rise" },
+				{ "text": "paints", "start": 192.84, "end": 193.1 },
+				{ "text": "the", "start": 193.1, "end": 193.26 },
+				{ "text": "sky", "start": 193.28, "end": 193.6 },
+				{ "text": "so", "start": 193.62, "end": 193.88 },
+				{ "text": "wide", "start": 193.9, "end": 194.34 }
+			]
+		},
+		{
+			"start": 194.54,
+			"end": 196.96,
+			"section": "chorus",
+			"style": "plain",
+			"words": [
+				{ "text": "I", "start": 194.54, "end": 194.66 },
+				{ "text": "sense", "start": 194.68, "end": 195.02 },
+				{ "text": "the", "start": 195.02, "end": 195.14 },
+				{ "text": "passage", "start": 195.2, "end": 195.92 },
+				{ "text": "of", "start": 195.94, "end": 196.16 },
+				{ "text": "the", "start": 196.18, "end": 196.38 },
+				{ "text": "time", "start": 196.48, "end": 196.96 }
+			]
+		},
+		{
+			"start": 197.16,
+			"end": 199.64,
+			"section": "chorus",
+			"style": "outline",
+			"words": [
+				{ "text": "The", "start": 197.16, "end": 197.32 },
+				{ "text": "memories", "start": 197.34, "end": 197.96, "motif": "spiral", "act": "remember" },
+				{ "text": "of", "start": 197.98, "end": 198.18 },
+				{ "text": "those", "start": 198.2, "end": 198.5 },
+				{ "text": "summer", "start": 198.52, "end": 199.14, "ink": "#ffb35c" },
+				{ "text": "days", "start": 199.16, "end": 199.64 }
+			]
+		},
+		{
+			"start": 199.66,
+			"end": 202.18,
+			"section": "chorus",
+			"style": "highlight",
+			"words": [
+				{ "text": "They", "start": 199.66, "end": 199.96 },
+				{ "text": "gleam,", "start": 199.98, "end": 200.42, "effect": "shine", "motif": "sparkle", "act": "shine" },
+				{ "text": "it", "start": 200.8, "end": 200.96 },
+				{ "text": "was", "start": 200.98, "end": 201.18 },
+				{ "text": "just", "start": 201.2, "end": 201.56 },
+				{ "text": "a", "start": 201.58, "end": 201.68 },
+				{ "text": "dream", "start": 201.68, "end": 202.18, "effect": "dream" }
+			]
+		},
+		{
+			"start": 202.5,
+			"end": 205.02,
+			"section": "chorus",
+			"style": "spread",
+			"words": [
+				{ "text": "With", "start": 202.5, "end": 202.8 },
+				{ "text": "each", "start": 202.82, "end": 203.16 },
+				{ "text": "sunset", "start": 203.18, "end": 203.86 },
+				{ "text": "memories", "start": 203.88, "end": 204.48, "act": "remember" },
+				{ "text": "kept", "start": 204.52, "end": 205.02 }
+			]
+		},
+		{
+			"start": 205.04,
+			"end": 207.7,
+			"section": "chorus",
+			"style": "outline",
+			"words": [
+				{ "text": "In", "start": 205.04, "end": 205.16 },
+				{ "text": "the", "start": 205.16, "end": 205.28 },
+				{ "text": "beautiful", "start": 205.34, "end": 205.86 },
+				{ "text": "night", "start": 205.88, "end": 206.24, "act": "dark" },
+				{ "text": "our", "start": 206.26, "end": 206.42 },
+				{ "text": "dreams", "start": 206.48, "end": 206.84, "effect": "dream" },
+				{ "text": "we", "start": 206.86, "end": 207.16 },
+				{ "text": "leapt", "start": 207.18, "end": 207.7 }
+			]
+		},
+		{
+			"start": 207.86,
+			"end": 210.22,
+			"section": "chorus",
+			"style": "spread",
+			"words": [
+				{ "text": "Until", "start": 207.86, "end": 208.32 },
+				{ "text": "next", "start": 208.34, "end": 208.64 },
+				{ "text": "summer", "start": 208.66, "end": 209.02, "ink": "#ffb35c" },
+				{ "text": "we", "start": 209.04, "end": 209.18 },
+				{ "text": "hope", "start": 209.2, "end": 209.48 },
+				{ "text": "to", "start": 209.52, "end": 209.8 },
+				{ "text": "be", "start": 209.84, "end": 210.22 }
+			]
+		},
+		{
+			"start": 210.52,
+			"end": 212.98,
+			"section": "chorus",
+			"style": "outline",
+			"words": [
+				{ "text": "A", "start": 210.52, "end": 210.64 },
+				{ "text": "part", "start": 210.68, "end": 211.12 },
+				{ "text": "of", "start": 211.24, "end": 211.5 },
+				{ "text": "these", "start": 211.52, "end": 211.82 },
+				{ "text": "moments", "start": 211.86, "end": 212.38, "mark": "circle", "act": "shine" },
+				{ "text": "indeed", "start": 212.4, "end": 212.98 }
+			]
+		}
+	]
+}

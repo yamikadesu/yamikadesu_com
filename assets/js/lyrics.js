@@ -20,29 +20,29 @@ const lyricsParticles = {
 };
 
 const lyricsMotifs = {
-	book: { frames: ["book-1", "book-2", "book-3", "book-4", "book-5"], place: "flank", size: 2.2, time: 0.8 },
-	"book-closed": { frames: ["book-1"], place: "flank", size: 2.2 },
+	book: { frames: ["book1", "book2", "book3", "book4", "book5"], place: "flank", size: 2.2, time: 0.8 },
+	"bookClosed": { frames: ["book1"], place: "flank", size: 2.2 },
 	feather: { frames: ["feather"], place: "flank", size: 1.9, move: "write" },
-	door: { frames: ["door-1", "door-2", "door-3", "door-4"], place: "flank", size: 2.1, time: 1, knock: true },
-	lighthouse: { frames: ["lighthouse", "lighthouse-beam"], place: "flank", size: 2.2, time: 0.9, loop: true, move: "rise" },
-	unlock: { frames: ["lock", "lock-open"], place: "flank", size: 1.7, time: 0.6 },
+	door: { frames: ["door1", "door2", "door3", "door4"], place: "flank", size: 2.1, time: 1, knock: true },
+	lighthouse: { frames: ["lighthouse", "lighthouseBeam"], place: "flank", size: 2.2, time: 0.9, loop: true, move: "rise" },
+	unlock: { frames: ["lock", "lockOpen"], place: "flank", size: 1.7, time: 0.6 },
 	bars: { frames: ["bars"], place: "around", size: 1.4, move: "drop" },
 	key: { frames: ["key"], place: "flank", size: 1.9, move: "turn" },
-	flame: { frames: ["flame-1", "flame-2", "flame-3", "flame-4", "flame-5"], place: "flank", size: 1.9, time: 0.6, loop: true },
-	wings: { frames: ["wing-1", "wing-2"], place: "around", size: 2.3, time: 0.45, loop: true },
-	shooting: { frames: ["shooting-star"], place: "pass", size: 1.6, variants: ["pass", "over"] },
+	flame: { frames: ["flame1", "flame2", "flame3", "flame4", "flame5"], place: "flank", size: 1.9, time: 0.6, loop: true },
+	wings: { frames: ["wing1", "wing2"], place: "around", size: 2.3, time: 0.45, loop: true },
+	shooting: { frames: ["shootingStar"], place: "pass", size: 1.6, variants: ["pass", "over"] },
 	constellation: { frames: ["constellation"], place: "flank", size: 2.2, move: "draw" },
-	moon: { frames: ["moon-full", "moon-gibbous", "moon-crescent", "moon-gibbous"], place: "flank", size: 1.8, time: 1.6, loop: true },
+	moon: { frames: ["moonFull", "moonGibbous", "moonCrescent", "moonGibbous"], place: "flank", size: 1.8, time: 1.6, loop: true },
 	sun: { frames: ["sun"], place: "around", size: 1.8, move: "rise" },
-	planet: { frames: ["ringed-planet"], place: "orbit", size: 0.9 },
-	"black-hole": { frames: ["black-hole"], place: "around", size: 2, move: "spin" },
+	planet: { frames: ["ringedPlanet"], place: "orbit", size: 0.9 },
+	"blackHole": { frames: ["blackHole"], place: "around", size: 2, move: "spin" },
 	waves: { frames: ["waves"], place: "under", size: 1.8, move: "drift" },
 	wind: { frames: ["wind"], place: "pass", size: 2.4 },
-	notes: { frames: ["note-eighth", "note-double", "notes-two"], place: "notes", size: 0.75 },
+	notes: { frames: ["noteEighth", "noteDouble", "notesTwo"], place: "notes", size: 0.75 },
 	signal: { frames: ["signal"], place: "flank", size: 1.7, move: "pulse" },
-	"heart-lock": { frames: ["heart-lock"], place: "flank", size: 1.7, move: "pop" },
+	"heartLock": { frames: ["heartLock"], place: "flank", size: 1.7, move: "pop" },
 	star: { frames: ["star"], place: "corner", size: 0.85, move: "twinkle", variants: ["corner", "over"] },
-	"star-side": { frames: ["star"], place: "flank", size: 1.5, move: "twinkle" },
+	"starSide": { frames: ["star"], place: "flank", size: 1.5, move: "twinkle" },
 	sparkle: { frames: ["sparkle"], place: "corner", size: 0.95, move: "twinkle", variants: ["corner", "over"] },
 	spiral: { frames: ["spiral"], place: "flank", size: 1.7, move: "rewind" },
 	check: { frames: ["check"], place: "flank", size: 1.6, move: "draw" },
@@ -51,9 +51,9 @@ const lyricsMotifs = {
 const lyricsLetterActs = new Set(["spectrum", "fall", "rise", "break", "burn", "wave", "blow", "fade", "scatter", "together", "free", "remember", "open", "write", "shine", "twinkle", "pull", "bounce", "flip", "zoomin", "spiral", "neon", "rainbow", "scramble", "explode", "dissolve", "crack", "broken1", "broken2", "broken3"]);
 
 const lyricsRain = {
-	star: ["star", "sparkle-small"],
-	sparkle: ["sparkle", "sparkle-small", "sparkle-thin"],
-	note: ["note-eighth", "note-double", "notes-two"],
+	star: ["star", "sparkleSmall"],
+	sparkle: ["sparkle", "sparkleSmall", "sparkleThin"],
+	note: ["noteEighth", "noteDouble", "notesTwo"],
 	wind: ["wind"],
 	petal: [],
 };
@@ -77,6 +77,7 @@ const lyricsLoaded = new Set();
 const lyricsCueSeen = new Set();
 const lyricsFailed = new Map();
 const lyricsLoading = new Set();
+const lyricsWarmed = new Set();
 
 let lyricsBox = null;
 let lyricsData = null;
@@ -88,10 +89,6 @@ let lyricsCueTime = 0;
 let lyricsShownAt = 0;
 let lyricsGradeUntil = 0;
 let lyricsGlitchTimer = 0;
-
-function getSongSlug(name) {
-	return name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-}
 
 function isLyricsWord(word) {
 	return Boolean(word) && typeof word.text === "string" && Number.isFinite(word.start) && Number.isFinite(word.end)
@@ -124,10 +121,22 @@ function loadLyrics(song) {
 		lyricsData = lyricsCache.get(song.name) || null;
 		lyricsLine = -1;
 		clearLyrics();
+		warmLyrics(song, lyricsData);
 	}
-	if (lyricsCache.has(song.name) || lyricsLoading.has(song.name) || performance.now() < (lyricsFailed.get(song.name) || 0)) return;
+	fetchLyrics(song);
+}
+
+function warmLyrics(song, data) {
+	if (!data || lyricsWarmed.has(song.name)) return;
+	lyricsWarmed.add(song.name);
+	preloadMotifs(data);
+	preloadStage(data, song);
+}
+
+function fetchLyrics(song) {
+	if (!song || lyricsCache.has(song.name) || lyricsLoading.has(song.name) || performance.now() < (lyricsFailed.get(song.name) || 0)) return;
 	lyricsLoading.add(song.name);
-	fetch(`assets/songs/${getSongSlug(song.name)}.json`)
+	fetch(`assets/songs/${song.folder || getSongFile(song.name)}/karaoke.json`)
 		.then((response) => {
 			if (response.status === 404) return null;
 			if (!response.ok) throw new Error("lyrics");
@@ -135,13 +144,10 @@ function loadLyrics(song) {
 		})
 		.then((data) => {
 			const valid = isLyricsData(data) ? data : null;
-			if (valid) {
-				preloadMotifs(valid);
-				preloadStage(valid);
-			}
 			lyricsCache.set(song.name, valid);
 			if (lyricsName === song.name) {
 				lyricsData = valid;
+				warmLyrics(song, valid);
 				syncStageData();
 			}
 		})
@@ -810,3 +816,5 @@ function initLyrics(signal) {
 		lyricsLine = -1;
 	});
 }
+
+previewAudio.addEventListener("play", () => fetchLyrics(releaseData.find((item) => item.audio === previewSource && item.bpm)));

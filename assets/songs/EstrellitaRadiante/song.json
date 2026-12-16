@@ -1,0 +1,41 @@
+{
+	"name": "Estrellita Radiante",
+	"date": "2023-05-30",
+	"bpm": 130,
+	"beatOffset": 0.002,
+	"choruses": [[48, 70], [90, 120]],
+	"drops": [48, 90.46],
+	"finalHit": 123.48,
+	"youtube": "https://www.youtube.com/watch?v=zidZRMA4XK4",
+	"spotify": "https://open.spotify.com/track/6nB99cN9l7mvOpTcZdKQwa",
+	"apple": "https://music.apple.com/us/album/estrellita-radiante-feat-nekane/6798237318?i=6798237323",
+	"scale": 1,
+	"xOffset": -1300,
+	"yOffset": -2000,
+	"credits": {
+		"music": [
+			{
+				"role": "creditWriting",
+				"people": ["yamikaDesu"]
+			}
+		],
+		"art": [
+			{
+				"role": "creditCoverImage",
+				"people": ["alikiwi"]
+			},
+			{
+				"role": "creditLogo",
+				"people": ["ragedK9"]
+			},
+			{
+				"role": "creditBackdrops",
+				"people": ["anitaMystic"]
+			},
+			{
+				"role": "creditCharacters",
+				"people": ["maika"]
+			}
+		]
+	}
+}

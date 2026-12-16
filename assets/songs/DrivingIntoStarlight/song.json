@@ -1,0 +1,80 @@
+{
+	"name": "Driving Into Starlight",
+	"date": "2026-07-18",
+	"bpm": 110,
+	"beatOffset": 0.539,
+	"choruses": [[45, 79], [114, 149], [184, 219]],
+	"finalHit": 228.04,
+	"youtube": "https://www.youtube.com/watch?v=eJ_QEjIQ-0E",
+	"spotify": "https://open.spotify.com/track/451Vef9ShYe0FimR97NqFI",
+	"apple": "https://music.apple.com/us/album/driving-into-starlight/6791543739?i=6791543743",
+	"scale": 1,
+	"xOffset": -700,
+	"yOffset": -1750,
+	"credits": {
+		"music": [
+			{
+				"role": "creditWriting",
+				"people": ["yamikaDesu"]
+			},
+			{
+				"role": "creditMixing",
+				"people": ["genuine"]
+			},
+			{
+				"role": "creditMastering",
+				"people": ["tenkitsune"]
+			},
+			{
+				"role": "creditPiano",
+				"people": ["vigilabo"]
+			},
+			{
+				"role": "creditGuitars",
+				"people": ["ivanKrnic"]
+			},
+			{
+				"role": "creditSaxophones",
+				"people": ["dimaFaustov"]
+			},
+			{
+				"role": "creditBrass",
+				"people": ["levBorovskiy"]
+			},
+			{
+				"role": "creditViolin",
+				"people": ["joylin"]
+			},
+			{
+				"role": "creditAccordion",
+				"people": ["martinKutnar"]
+			},
+			{
+				"role": "creditDrums",
+				"people": ["francescaPrattico"]
+			},
+			{
+				"role": "creditLyricsHelp",
+				"people": ["rei"]
+			}
+		],
+		"art": [
+			{
+				"role": "creditCover",
+				"people": ["erizkun"]
+			},
+			{
+				"role": "creditVideo",
+				"people": ["drowllineStudio"]
+			},
+			{
+				"role": "creditBackgrounds",
+				"people": ["tequila"]
+			},
+			{
+				"role": "creditCharacters",
+				"people": ["maika"]
+			}
+		]
+	}
+}

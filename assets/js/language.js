@@ -9,100 +9,29 @@ const languageMotion = {
 	selector: ".site-header a, .site-header button, main h1, main h2, main p, main li, main a, main button, main blockquote, main figure, main img, main span, .site-footer p, .site-footer li",
 };
 
-const textData = {
-	en: {
-		home: "Home",
-		about: "About",
-		music: "Music",
-		changeLanguage: "Change language",
-		toggleTheme: "Toggle dark mode",
-		heroAlt: "Yami playing the guitar",
-		roleMusic: "Music Producer",
-		roleGames: "Game Developer",
-		roleEngine: "Engine Programmer",
-		heroHint: "Press the <strong>Play</strong> button to enjoy an audiovisual experience!",
-		myMusic: "My Music",
-		mySocial: "My Social Media",
-		supportMe: "Support Me",
-		aboutTitle: "About · YamikaDesu",
-		aboutIntro: "Hi! I'm Yami, a Spanish music producer and programmer who loves to create cute songs.",
-		aboutMusic: "Since 2020 I have been producing music, exploring different genres to keep improving. Some of my notable tracks are <a href=\"https://www.youtube.com/watch?v=dbTAHNilLw0\" target=\"_blank\" rel=\"noopener\">Parasites</a>, <a href=\"https://www.youtube.com/watch?v=C6lXttGfy2k\" target=\"_blank\" rel=\"noopener\">Collapsed Palace</a> and <a href=\"https://www.youtube.com/watch?v=zidZRMA4XK4\" target=\"_blank\" rel=\"noopener\">Estrellita Radiante</a>. My dream is to create music that touches people's hearts and conveys a variety of emotions.",
-		aboutAlbum: "I also took part in <a href=\"https://en.wikifur.com/wiki/Our_Summer_Dreams_(album)\" target=\"_blank\" rel=\"noopener\">Our Summer Dreams</a>, a collaborative album with <a href=\"https://en.wikifur.com/wiki/YonKaGor\" target=\"_blank\" rel=\"noopener\">YonKaGor</a> and other furry musicians, with my song <a href=\"https://www.youtube.com/watch?v=eJ_QEjIQ-0E\" target=\"_blank\" rel=\"noopener\">Driving Into Starlight</a>.",
-		aboutProject: "Most of my songs are part of <a href=\"yamiproject.html\">Yami's Project</a>, a mini-universe of characters where the deadly sins clash with the light and darkness, with stories told through music.",
-		aboutCode: "With over 10 years of experience, I specialize in engine, VR and multiplatform programming. I have developed VR technology and worked on games for different video game companies.",
-		musicTitle: "Music · YamikaDesu",
-		discography: "Discography",
-		latestRelease: "Latest Release",
-		comingSoon: "Coming Soon",
-		outOn: "Out on {date}",
-		listenTo: "Listen to {name}",
-		mute: "Mute",
-		unmute: "Unmute",
-		volume: "Volume",
-		effects: "Sound effects",
-		effectsOn: "Turn on sound effects",
-		effectsOff: "Turn off sound effects",
-		pauseSong: "Pause the song",
-		restartSong: "Back to the start",
-		playSong: "Play the song",
-		stopSong: "Stop the song",
-		projectText: "Exploring the complexity of human emotions through the music. The deadly sins clash with the light and darkness on a unique story",
-		back: "Back",
-		songs: "Songs",
-		changeHeart: "Change the heart color",
-		heartJump: "Back to the heart",
-		flashWarning: "Photosensitivity warning: flashing lights ahead",
-		months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-	},
-	es: {
-		home: "Inicio",
-		about: "Sobre mí",
-		music: "Música",
-		changeLanguage: "Cambiar idioma",
-		toggleTheme: "Activar o desactivar el modo oscuro",
-		heroAlt: "Yami tocando la guitarra",
-		roleMusic: "Producción musical",
-		roleGames: "Videojuegos",
-		roleEngine: "Motores gráficos",
-		heroHint: "¡Pulsa el botón <strong>Play</strong> para disfrutar de una experiencia audiovisual!",
-		myMusic: "Mi música",
-		mySocial: "Mis redes",
-		supportMe: "Apóyame",
-		aboutTitle: "Sobre mí · YamikaDesu",
-		aboutIntro: "¡Hola! Soy Yami, soy de España y me dedico a la producción musical y a la programación, y me encanta crear canciones bonitas.",
-		aboutMusic: "Produzco música desde 2020 y exploro distintos géneros para seguir mejorando. Algunos de mis temas más destacados son <a href=\"https://www.youtube.com/watch?v=dbTAHNilLw0\" target=\"_blank\" rel=\"noopener\">Parasites</a>, <a href=\"https://www.youtube.com/watch?v=C6lXttGfy2k\" target=\"_blank\" rel=\"noopener\">Collapsed Palace</a> y <a href=\"https://www.youtube.com/watch?v=zidZRMA4XK4\" target=\"_blank\" rel=\"noopener\">Estrellita Radiante</a>. Mi sueño es crear música que llegue al corazón de la gente y transmita todo tipo de emociones.",
-		aboutAlbum: "También participé en <a href=\"https://en.wikifur.com/wiki/Our_Summer_Dreams_(album)\" target=\"_blank\" rel=\"noopener\">Our Summer Dreams</a>, un álbum colaborativo junto a <a href=\"https://en.wikifur.com/wiki/YonKaGor\" target=\"_blank\" rel=\"noopener\">YonKaGor</a> y otros artistas furry, con mi canción <a href=\"https://www.youtube.com/watch?v=eJ_QEjIQ-0E\" target=\"_blank\" rel=\"noopener\">Driving Into Starlight</a>.",
-		aboutProject: "La mayoría de mis canciones forman parte de <a href=\"yamiproject.html\">Yami's Project</a>, un pequeño universo de personajes donde los pecados capitales chocan con la luz y la oscuridad, con historias contadas a través de la música.",
-		aboutCode: "Con más de 10 años de experiencia, me especializo también en programación de motores, realidad virtual y multiplataforma. He desarrollado tecnología de realidad virtual y he trabajado en juegos para distintas empresas de videojuegos.",
-		musicTitle: "Música · YamikaDesu",
-		discography: "Discografía",
-		latestRelease: "Último lanzamiento",
-		comingSoon: "Próximamente",
-		outOn: "Sale el {date}",
-		listenTo: "Escuchar {name}",
-		mute: "Silenciar",
-		unmute: "Activar sonido",
-		volume: "Volumen",
-		effects: "Efectos de sonido",
-		effectsOn: "Activar efectos de sonido",
-		effectsOff: "Desactivar efectos de sonido",
-		pauseSong: "Pausar la canción",
-		restartSong: "Volver al inicio",
-		playSong: "Reanudar la canción",
-		stopSong: "Parar la canción",
-		projectText: "Explorando la complejidad de las emociones humanas a través de la música. Los pecados capitales chocan con la luz y la oscuridad en una historia única",
-		back: "Volver",
-		songs: "Canciones",
-		changeHeart: "Cambiar el color del corazón",
-		heartJump: "Volver al corazón",
-		flashWarning: "Aviso de fotosensibilidad: incluye luces parpadeantes",
-		months: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
-	},
-};
+const textData = {};
+
+const textLoads = {};
+
+let languageTarget = "";
+
+function loadTexts(language) {
+	if (!textLoads[language]) {
+		textLoads[language] = fetch(new URL(`assets/lang/${language}.json`, document.baseURI))
+			.then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
+			.then((texts) => {
+				textData[language] = texts;
+			})
+			.catch(() => {
+				delete textLoads[language];
+			});
+	}
+	return textLoads[language];
+}
 
 function getBrowserLanguage() {
-	const language = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
-	return language.toLowerCase().startsWith("es") ? "es" : "en";
+	const languages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+	return languages.map((language) => language.toLowerCase().split("-")[0]).find((language) => languageCodes.includes(language)) || "en";
 }
 
 function getStoredLanguage() {
@@ -118,14 +47,15 @@ function getLanguage() {
 	return languageCodes.includes(language) ? language : getBrowserLanguage();
 }
 
-function getText(key, values = {}) {
-	const texts = textData[document.documentElement.lang] || textData.en;
-	const text = key in texts ? texts[key] : textData.en[key];
-	return typeof text === "string" ? text.replace(/\{(\w+)\}/g, (match, name) => values[name]) : text;
+function hasText(key) {
+	return key in (textData[document.documentElement.lang] || {}) || key in (textData.en || {});
 }
 
-function getLocalized(value) {
-	return typeof value === "string" ? value : value[document.documentElement.lang] || value.en;
+function getText(key, values = {}) {
+	const texts = textData[document.documentElement.lang] || {};
+	const text = key in texts ? texts[key] : (textData.en || {})[key];
+	if (text === undefined) return "";
+	return typeof text === "string" ? text.replace(/\{(\w+)\}/g, (match, name) => values[name] ?? "") : text;
 }
 
 function getTextValues(element) {
@@ -136,11 +66,28 @@ function getTextValues(element) {
 }
 
 function translatePage(root = document) {
-	root.querySelectorAll("[data-text]").forEach((element) => { element.textContent = getText(element.dataset.text, getTextValues(element)); });
+	root.querySelectorAll("[data-text]").forEach((element) => {
+		if (hasText(element.dataset.text)) element.textContent = getText(element.dataset.text, getTextValues(element));
+	});
 	root.querySelectorAll("[data-date]:not([data-text])").forEach((element) => { element.textContent = formatDate(element.dataset.date); });
-	root.querySelectorAll("[data-html]").forEach((element) => { element.innerHTML = getText(element.dataset.html); });
-	root.querySelectorAll("[data-label]").forEach((element) => element.setAttribute("aria-label", getText(element.dataset.label, getTextValues(element))));
-	root.querySelectorAll("[data-alt]").forEach((element) => { element.alt = getText(element.dataset.alt); });
+	root.querySelectorAll("[data-html]").forEach((element) => {
+		if (!hasText(element.dataset.html)) return;
+		const filled = new Map([...element.querySelectorAll("a[data-song], a[data-person]")].filter((link) => link.textContent).map((link) => [link.dataset.song || link.dataset.person, link]));
+		element.innerHTML = getText(element.dataset.html);
+		element.querySelectorAll("a[data-song], a[data-person]").forEach((link) => {
+			const id = link.dataset.song || link.dataset.person;
+			const old = filled.get(id);
+			if (!old || link.textContent) return;
+			filled.delete(id);
+			link.replaceWith(old);
+		});
+	});
+	root.querySelectorAll("[data-label]").forEach((element) => {
+		if (hasText(element.dataset.label)) element.setAttribute("aria-label", getText(element.dataset.label, getTextValues(element)));
+	});
+	root.querySelectorAll("[data-alt]").forEach((element) => {
+		if (hasText(element.dataset.alt)) element.alt = getText(element.dataset.alt);
+	});
 	if (root === document) document.documentElement.classList.remove("is-translating");
 }
 
@@ -192,9 +139,12 @@ function nameMovingElements() {
 function syncLanguage(event) {
 	const language = getLanguage();
 	if (!event.persisted || language === document.documentElement.lang) return;
-	document.documentElement.lang = language;
-	translatePage();
-	document.dispatchEvent(new Event("translate"));
+	loadTexts(language).then(() => {
+		if (!textData[language]) return;
+		document.documentElement.lang = language;
+		translatePage();
+		document.dispatchEvent(new Event("translate"));
+	});
 }
 
 function saveLanguage(language) {
@@ -217,8 +167,17 @@ function applyLanguage(language) {
 }
 
 function toggleLanguage() {
-	const language = document.documentElement.lang === "es" ? "en" : "es";
+	const current = languageTarget || document.documentElement.lang;
+	const language = languageCodes[(languageCodes.indexOf(current) + 1) % languageCodes.length];
+	languageTarget = language;
+	loadTexts(language).then(() => {
+		if (languageTarget !== language) return;
+		languageTarget = "";
+		if (textData[language]) switchLanguage(language);
+	});
+}
 
+function switchLanguage(language) {
 	if (reducedMotion) {
 		applyLanguage(language);
 		return;
@@ -244,4 +203,8 @@ function toggleLanguage() {
 
 document.documentElement.lang = getLanguage();
 document.documentElement.classList.toggle("is-translating", document.documentElement.lang !== "en");
+const languageReady = Promise.all([loadTexts("en"), loadTexts(document.documentElement.lang)]).then(() => {
+	if (!textData[document.documentElement.lang]) document.documentElement.lang = "en";
+	languageCodes.forEach(loadTexts);
+});
 window.addEventListener("pageshow", syncLanguage);

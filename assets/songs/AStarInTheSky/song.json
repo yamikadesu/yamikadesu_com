@@ -1,0 +1,48 @@
+{
+	"name": "A Star in the Sky",
+	"date": "2024-02-16",
+	"bpm": 90,
+	"beatOffset": 0.05,
+	"choruses": [[101, 112], [208, 229], [368, 416]],
+	"drops": [8.05],
+	"transitions": [
+		{
+			"start": 494,
+			"end": 503.3,
+			"beats": [494.016, 494.695, 495.428, 496.234, 497.137, 498.18, 499.452, 500.819, 502.117]
+		}
+	],
+	"finalHit": 499.23,
+	"youtube": "https://www.youtube.com/watch?v=1UNWBtjoAaE",
+	"spotify": "https://open.spotify.com/track/5dkXD5N2JClgB3OWN7uXGF",
+	"apple": "https://music.apple.com/us/album/a-star-in-the-sky-feat-nekane-nikki-simmons-serena/6798127012?i=6798127017",
+	"scale": 1,
+	"xOffset": -1250,
+	"yOffset": -830,
+	"credits": {
+		"music": [
+			{
+				"role": "creditWriting",
+				"people": ["yamikaDesu"]
+			},
+			{
+				"role": "creditVocalsGroup",
+				"people": ["nekane", "nikkiSimmons", "serena"]
+			}
+		],
+		"art": [
+			{
+				"role": "creditCover",
+				"people": ["ragedK9"]
+			},
+			{
+				"role": "creditHeart",
+				"people": ["damadafoz"]
+			},
+			{
+				"role": "creditCharacters",
+				"people": ["maika"]
+			}
+		]
+	}
+}

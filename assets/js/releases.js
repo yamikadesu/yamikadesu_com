@@ -1,253 +1,111 @@
 const targetDateUTC = Date.UTC(2026, 0, 28, 23, 0, 0);
 
-const logoImgURL = "assets/latestRelease/logoRecortado.png";
-const backgroundMusicURL = "assets/latestRelease/We Will Meet Again (Slower Instrumental).mp3";
-const backgroundImageURL = "assets/latestRelease/WWMA Background.jpg";
+const logoImgURL = "assets/images/play/logo.png";
+const backgroundMusicURL = "assets/songs/WeWillMeetAgain/WeWillMeetAgainSlowerInstrumental.mp3";
+const backgroundImageURL = "assets/images/play/background.jpg";
 const backgroundImageSize = 3000;
 
-const timelineData = [
-	{
-		date: "2021-12-29",
-		name: "Anima MemoriA",
-		image: "assets/latestRelease/Anima Memoria 2.0.png",
-		cover: "assets/images/covers/anima-memoria.jpg",
-		audio: "assets/latestRelease/Anima MemoriA.mp3",
-		bpm: 120,
-		beatOffset: 0.016,
-		choruses: [[104, 136], [258, 282]],
-		drops: [22.02, 96.02, 140.02, 250.02],
-		transitions: [{ start: 282, end: 308.4, beats: [282.004, 282.497, 282.994, 283.497, 284.004, 284.517, 285.036, 285.56, 286.09, 286.626, 287.168, 287.716, 288.272, 288.834, 289.404, 289.981, 290.566, 291.159, 291.761, 292.371, 292.991, 293.62, 294.26, 294.91, 295.572, 296.245, 296.931, 297.63, 298.344, 299.072, 299.816, 300.578, 301.357, 302.157, 302.977, 303.82, 304.689, 305.584, 306.51, 307.468] }],
-		finalHit: 300.45,
-		youtube: "https://www.youtube.com/watch?v=8SKOE_SFINA",
-		spotify: "https://open.spotify.com/track/68ph2GFUoZMw5vj2MjwtJ1",
-		apple: "https://music.apple.com/us/album/anima-memoria/6794317290?i=6794317294",
-		scale: 1,
-		xOffset: -2350,
-		yOffset: -2500,
-	},
-	{
-		date: "2022-07-10",
-		name: "Anima EuphoriA",
-		image: "assets/latestRelease/AnimaEuphoriA3000.png",
-		cover: "assets/images/covers/anima-euphoria.jpg",
-		audio: "assets/latestRelease/Anima EuphoriA.mp3",
-		bpm: 120,
-		beatOffset: 0.004,
-		choruses: [[64, 80], [128, 144]],
-		drops: [16, 112],
-		bassy: [[113, 128]],
-		finalHit: 160.03,
-		youtube: "https://www.youtube.com/watch?v=EgQXvosQ9pE",
-		spotify: "https://open.spotify.com/track/5TnPuEwpLFYjTFJeEFlh55",
-		apple: "https://music.apple.com/us/album/anima-euphoria-feat-nikki-simmons/6796596236?i=6796596239",
-		scale: 1,
-		xOffset: -550,
-		yOffset: -1750,
-	},
-	{
-		date: "2022-11-20",
-		name: "Dreams",
-		image: "assets/latestRelease/PortadaDreams4.PNG",
-		cover: "assets/images/covers/dreams.jpg",
-		audio: "assets/latestRelease/Dreams.mp3",
-		bpm: 130,
-		beatOffset: 0.002,
-		choruses: [[90, 120]],
-		drops: [5.54],
-		finalHit: 126.73,
-		youtube: "https://www.youtube.com/watch?v=YeJzRmBI3_w",
-		spotify: "https://open.spotify.com/track/4wi5hs2Dy4gStomYwm7RJ3",
-		apple: "https://music.apple.com/us/album/dreams-feat-%E6%98%A5%E6%9D%A5/6797209939?i=6797209942",
-		scale: 1,
-		xOffset: -2700,
-		yOffset: -600,
-	},
-	{
-		date: "2023-05-30",
-		name: "Estrellita Radiante",
-		image: "assets/latestRelease/EstrellitaRadiante.png",
-		cover: "assets/images/covers/estrellita-radiante.jpg",
-		audio: "assets/latestRelease/Estrellita Radiante.mp3",
-		bpm: 130,
-		beatOffset: 0.002,
-		choruses: [[48, 70], [90, 120]],
-		drops: [48, 90.46],
-		finalHit: 123.48,
-		youtube: "https://www.youtube.com/watch?v=zidZRMA4XK4",
-		spotify: "https://open.spotify.com/track/6nB99cN9l7mvOpTcZdKQwa",
-		apple: "https://music.apple.com/us/album/estrellita-radiante-feat-nekane/6798237318?i=6798237323",
-		scale: 1,
-		xOffset: -1300,
-		yOffset: -2000,
-	},
-	{
-		date: "2023-08-23",
-		name: "Summer Sunrise",
-		image: "assets/latestRelease/SummerSunrise.png",
-		cover: "assets/images/covers/summer-sunrise.jpg",
-		audio: "assets/latestRelease/Summer Sunrise (Remix).mp3",
-		bpm: 90,
-		beatOffset: 0.028,
-		choruses: [[170, 213]],
-		drops: [149.36],
-		transitions: [{ start: 214, end: 221.5, beats: [214.055, 214.719, 215.358, 215.974, 216.569, 217.146, 217.706, 218.25, 218.813, 219.401, 220.018, 220.668, 221.356] }],
-		finalHit: 213.39,
-		youtube: "https://www.youtube.com/watch?v=0nM-oybwcG0",
-		spotify: "https://open.spotify.com/track/2gLXh6SduGpcKWy9Hww6rt",
-		apple: "https://music.apple.com/us/album/summer-sunrise/6792710335?i=6792710349",
-		scale: 1,
-		xOffset: -2700,
-		yOffset: -1400,
-	},
-	{
-		date: "2024-02-16",
-		name: "A Star in the Sky",
-		image: "assets/latestRelease/A Star in the Sky.png",
-		cover: "assets/images/covers/a-star-in-the-sky.jpg",
-		audio: "assets/latestRelease/A Star in the Sky.mp3",
-		bpm: 90,
-		beatOffset: 0.05,
-		choruses: [[101, 112], [208, 229], [368, 416]],
-		drops: [8.05],
-		transitions: [{ start: 494, end: 503.3, beats: [494.016, 494.695, 495.428, 496.234, 497.137, 498.18, 499.452, 500.819, 502.117] }],
-		finalHit: 499.23,
-		youtube: "https://www.youtube.com/watch?v=1UNWBtjoAaE",
-		spotify: "https://open.spotify.com/track/5dkXD5N2JClgB3OWN7uXGF",
-		apple: "https://music.apple.com/us/album/a-star-in-the-sky-feat-nekane-nikki-simmons-serena/6798127012?i=6798127017",
-		scale: 1,
-		xOffset: -1250,
-		yOffset: -830,
-	},
-	{
-		date: "2024-05-13",
-		name: "Nana de los Lirios",
-		image: "assets/latestRelease/NanaDeLosLirios.png",
-		cover: "assets/images/covers/nana-de-los-lirios.jpg",
-		audio: "assets/latestRelease/Nana de los Lirios.mp3",
-		bpm: 90,
-		beatOffset: 0.028,
-		choruses: [[44, 87]],
-		drops: [12.03],
-		bassy: [[29, 44]],
-		transitions: [{ start: 0.3, end: 9, beats: [1.159, 2.04, 2.887, 3.704, 4.494, 5.255, 5.992, 6.705, 7.396, 8.069, 8.723] }, { start: 98, end: 120.9, beats: [98.033, 98.721, 99.427, 100.152, 100.899, 101.668, 102.463, 103.285, 104.139, 105.026, 105.954, 106.925, 107.949, 109.034, 110.191, 111.364, 112.514, 113.643, 114.75, 115.839, 116.909, 117.961, 118.997, 120.016] }],
-		finalHit: 115.83,
-		youtube: "https://www.youtube.com/watch?v=BNVNj7ihmHI",
-		spotify: "https://open.spotify.com/track/1u0tiVfDtClWVrtdFPi60l",
-		apple: "https://music.apple.com/us/album/nana-de-los-lirios/1745926206?i=1745926211",
-		scale: 1,
-		xOffset: -1980,
-		yOffset: -1800,
-	},
-	{
-		date: "2024-06-06",
-		name: "Parasites",
-		image: "assets/latestRelease/parasites_2 3000.png",
-		cover: "assets/images/covers/parasites.jpg",
-		audio: "assets/latestRelease/Parasites.mp3",
-		bpm: 150,
-		beatOffset: 0.028,
-		choruses: [[13, 38], [64, 90], [185, 212]],
-		drops: [9.63, 48.03, 171.23, 227.23],
-		finalHit: 223.65,
-		youtube: "https://www.youtube.com/watch?v=dbTAHNilLw0",
-		spotify: "https://open.spotify.com/track/4ShFsw2COXPPeHAisX8tGp",
-		apple: "https://music.apple.com/us/album/parasites/1745943392?i=1745943394",
-		scale: 1,
-		xOffset: -600,
-		yOffset: -1900,
-	},
-	{
-		date: "2024-12-29",
-		name: "Limitless Skies",
-		image: "assets/latestRelease/limitless skies fondo_con_logo_2650x2650(final).png",
-		cover: "assets/images/covers/limitless-skies.jpg",
-		audio: "assets/latestRelease/Limitless Skies (Official Version).mp3",
-		bpm: 90,
-		beatOffset: 0.012,
-		choruses: [[33, 76], [97, 140], [199, 244]],
-		drops: [4.01],
-		bassy: [[76, 97], [178, 199]],
-		tempoChanges: [{ start: 177.2, bpm: 90, beatOffset: 0.32 }, { start: 243.45, bpm: 90, beatOffset: 0.07 }],
-		transitions: [{ start: 268.9, end: 284.6, beats: [269.364, 270.119, 270.94, 271.727, 272.531, 273.425, 274.191, 274.963, 275.73, 276.574, 277.309, 278.124, 278.87, 279.636, 280.414, 281.259, 282.153, 282.71, 283.636] }],
-		finalHit: 284.27,
-		youtube: "https://www.youtube.com/watch?v=O0JgaLK2QOQ",
-		spotify: "https://open.spotify.com/track/6Z8pT0yROu8tqQLMyMxVN4",
-		apple: "https://music.apple.com/us/album/limitless-skies/1785747961?i=1785747969",
-		scale: 1,
-		xOffset: -1100,
-		yOffset: -1800,
-	},
-	{
-		date: "2025-03-20",
-		name: "Collapsed Palace",
-		image: "assets/latestRelease/Collapsed Palace FINAL.jpg",
-		cover: "assets/images/covers/collapsed-palace.jpg",
-		audio: "assets/latestRelease/CollapsedPalace.mp3",
-		bpm: 200,
-		beatOffset: 0.022,
-		choruses: [[41, 70], [117, 156]],
-		drops: [7.22, 40.82, 117.62],
-		finalHit: 175.26,
-		youtube: "https://www.youtube.com/watch?v=C6lXttGfy2k",
-		spotify: "https://open.spotify.com/track/3ueI4hE4AfK0zpufN51ozu",
-		apple: "https://music.apple.com/us/album/collapsed-palace/1800674157?i=1800674163",
-		scale: 1,
-		xOffset: 0,
-		yOffset: -600,
-	},
-	{
-		date: "2025-07-31",
-		name: "My Anima",
-		image: "assets/latestRelease/My Anima.PNG",
-		cover: "assets/images/covers/my-anima.jpg",
-		audio: "assets/latestRelease/My Anima.mp3",
-		bpm: 140,
-		beatOffset: 0.046,
-		tempoChanges: [{ start: 206.2, bpm: 127, beatOffset: 200.266 }],
-		choruses: [[55, 110], [137, 178], [260, 290]],
-		drops: [6.9],
-		bassy: [[224, 260]],
-		transitions: [{ start: 200, end: 212, beats: [200.191, 200.622, 201.052, 201.482, 201.911, 202.34, 202.769, 203.197, 203.624, 204.052, 204.479, 204.905, 205.331, 205.757, 206.182, 206.608, 207.039, 207.473, 207.912, 208.355, 208.803, 209.256, 209.713, 210.175, 210.642, 211.115, 211.593] }],
-		finalHit: 297.6,
-		youtube: "https://www.youtube.com/watch?v=3H4nwlDepsY",
-		spotify: "https://open.spotify.com/track/5sEbvhi2UubWw6YDPDrqch",
-		apple: "https://music.apple.com/us/album/my-anima/1827407065?i=1827407066",
-		scale: 1,
-		xOffset: -600,
-		yOffset: -1750,
-	},
-	{
-		date: "2026-01-29",
-		name: "We Will Meet Again",
-		image: "assets/latestRelease/We will meet again fondo.PNG",
-		cover: "assets/images/covers/we-will-meet-again.jpg",
-		audio: "assets/latestRelease/We Will Meet Again.mp3",
-		bpm: 120,
-		beatOffset: 0.142,
-		choruses: [[80, 114], [130, 178], [195, 227]],
-		drops: [16.14],
-		finalHit: 248.16,
-		youtube: "https://www.youtube.com/watch?v=5t0BF1Ao-Fw",
-		spotify: "https://open.spotify.com/track/3fJMbRa3IfF6H2A6e4FKZK",
-		apple: "https://music.apple.com/us/album/we-will-meet-again/1866155282?i=1866155283",
-		scale: 1,
-		xOffset: -1800,
-		yOffset: -1450,
-	},
+const songFolders = [
+	"AnimaMemoria",
+	"AnimaEuphoria",
+	"Dreams",
+	"EstrellitaRadiante",
+	"SummerSunrise",
+	"AStarInTheSky",
+	"NanaDeLosLirios",
+	"Parasites",
+	"LimitlessSkies",
+	"CollapsedPalace",
+	"MyAnima",
+	"WeWillMeetAgain",
+	"DrivingIntoStarlight",
 ];
 
-const musicOnlyData = [
-	{
-		date: "2026-07-18",
-		name: "Driving Into Starlight",
-		cover: "assets/images/covers/driving-into-starlight.jpg",
-		audio: "assets/latestRelease/Driving Into Starlight.mp3",
-		bpm: 110,
-		beatOffset: 0.539,
-		choruses: [[45, 79], [114, 149], [184, 219]],
-		finalHit: 228.04,
-		youtube: "https://www.youtube.com/watch?v=eJ_QEjIQ-0E",
-		spotify: "https://open.spotify.com/track/451Vef9ShYe0FimR97NqFI",
-		apple: "https://music.apple.com/us/album/driving-into-starlight/6791543739?i=6791543743",
-	},
-];
+let timelineData = [];
+let releaseData = [];
+let releasedData = [];
+let upcomingData = [];
+
+function getReleaseTime(item) {
+	const time = Date.parse(item.date);
+	return Number.isNaN(time) ? 0 : time;
+}
+
+const songNumbers = ["bpm", "beatOffset", "finalHit", "scale", "xOffset", "yOffset"];
+const songTexts = ["date", "youtube", "spotify", "apple", "audio", "cover"];
+const songLists = {
+	choruses: (span) => isSpan(span),
+	bassy: (span) => isSpan(span),
+	drops: (drop) => isNumber(drop),
+	tempoChanges: (change) => Boolean(change) && isNumber(change.start) && isNumber(change.bpm) && change.bpm > 0 && isNumber(change.beatOffset),
+	transitions: (zone) => Boolean(zone) && isNumber(zone.start) && isNumber(zone.end) && Array.isArray(zone.beats) && zone.beats.every(isNumber),
+};
+
+function isNumber(value) {
+	return typeof value === "number" && Number.isFinite(value);
+}
+
+function isSpan(span) {
+	return Array.isArray(span) && isNumber(span[0]) && isNumber(span[1]) && span[0] <= span[1];
+}
+
+function cleanSong(song, folder) {
+	if (!song || typeof song !== "object" || typeof song.name !== "string" || !song.name.trim()) return null;
+	const clean = { ...song };
+	songNumbers.forEach((key) => {
+		if (key in clean && !isNumber(clean[key])) delete clean[key];
+	});
+	if (clean.bpm <= 0) delete clean.bpm;
+	if (clean.scale <= 0) delete clean.scale;
+	songTexts.forEach((key) => {
+		if (key in clean && (typeof clean[key] !== "string" || !clean[key].trim())) delete clean[key];
+	});
+	Object.entries(songLists).forEach(([key, isValid]) => {
+		if (key in clean) clean[key] = Array.isArray(clean[key]) ? clean[key].filter(isValid) : [];
+	});
+	if ("credits" in clean && (!clean.credits || typeof clean.credits !== "object")) delete clean.credits;
+	return { audio: `assets/songs/${folder}/${folder}.mp3`, cover: `assets/images/covers/${folder}.jpg`, beatOffset: 0, ...clean, folder };
+}
+
+function loadSong(folder) {
+	return fetch(`assets/songs/${folder}/song.json`)
+		.then((response) => (response.ok ? response.json() : null))
+		.then((song) => cleanSong(song, folder))
+		.catch(() => null);
+}
+
+const songsReady = Promise.all(songFolders.map(loadSong)).then((songs) => {
+	const loaded = songs.filter(Boolean);
+	releaseData = loaded.slice().sort((a, b) => getReleaseTime(a) - getReleaseTime(b));
+	timelineData = releaseData.slice();
+	releasedData = releaseData.filter((item) => getReleaseTime(item) <= Date.now());
+	upcomingData = releaseData.filter((item) => getReleaseTime(item) > Date.now());
+});
+
+const peopleURL = "assets/people/people.json";
+
+let peopleData = {};
+
+function isLink(url) {
+	return typeof url === "string" && /^https:\/\//.test(url);
+}
+
+function cleanPeople(data) {
+	const people = {};
+	Object.entries(data && typeof data === "object" ? data : {}).forEach(([id, person]) => {
+		if (!person || typeof person.name !== "string" || !person.name.trim()) return;
+		const profiles = {};
+		Object.entries(person.profiles && typeof person.profiles === "object" ? person.profiles : {}).forEach(([key, url]) => {
+			if (isLink(url)) profiles[key] = url;
+		});
+		people[id] = { name: person.name, link: isLink(person.link) ? person.link : profiles.twitter || "", profiles };
+	});
+	return people;
+}
+
+const peopleReady = fetch(peopleURL)
+	.then((response) => (response.ok ? response.json() : {}))
+	.catch(() => ({}))
+	.then((data) => {
+		peopleData = cleanPeople(data);
+	});

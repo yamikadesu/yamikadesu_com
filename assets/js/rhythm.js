@@ -1,5 +1,5 @@
 const rhythmKey = "yamikadesu-rhythm";
-const rhythmGoal = 5;
+const rhythmGoal = 3;
 const rhythmMilestone = 10;
 
 const rhythmLevels = {
@@ -699,10 +699,15 @@ function endRhythm() {
 	rhythmBox.parentElement.classList.remove("is-bass");
 	rhythmBox.classList.add("is-ending");
 	showRecordState();
+	if (!isStageBowing()) holdRhythm(hold);
+}
+
+function holdRhythm(time) {
+	clearTimeout(rhythmHold);
 	rhythmHold = setTimeout(() => {
 		resetRhythm();
 		rhythmSong = null;
-	}, hold);
+	}, time);
 }
 
 function allowFlashNotice() {
@@ -742,6 +747,15 @@ function showFlashNotice() {
 	const bottom = header ? header.getBoundingClientRect().bottom : 0;
 	if (bottom > 0) notice.style.top = `${Math.round(bottom + 8)}px`;
 	document.body.appendChild(notice);
+	const volume = document.querySelector(".preview-volume");
+	if (!volume) return;
+	const parts = [volume, volume.querySelector(".preview-volume-panel")].filter((part) => part && part.getBoundingClientRect().width && getComputedStyle(part).visibility !== "hidden" && getComputedStyle(part).opacity !== "0");
+	if (!parts.length) return;
+	const box = notice.getBoundingClientRect();
+	const left = Math.min(...parts.map((part) => part.getBoundingClientRect().left));
+	const right = Math.max(...parts.map((part) => part.getBoundingClientRect().right));
+	const lowest = Math.max(...parts.map((part) => part.getBoundingClientRect().bottom));
+	if (box.right > left && box.left < right && notice.offsetTop < lowest + 8) notice.style.top = `${Math.round(lowest + 8)}px`;
 }
 
 function startRhythm() {
@@ -954,7 +968,10 @@ function initRhythm(signal) {
 	heartButton.addEventListener("keydown", (event) => {
 		if (!event.repeat && (event.key === "Enter" || event.key === " ")) tapRhythm(event.timeStamp);
 	}, { signal });
-	signal.addEventListener("abort", resetRhythm);
+	signal.addEventListener("abort", () => {
+		resetRhythm();
+		document.querySelectorAll(".flash-notice").forEach((notice) => notice.remove());
+	});
 }
 
 previewAudio.addEventListener("loadstart", allowFlashNotice);

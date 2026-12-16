@@ -1,0 +1,42 @@
+{
+	"name": "Anima EuphoriA",
+	"date": "2022-07-10",
+	"bpm": 120,
+	"beatOffset": 0.004,
+	"choruses": [[64, 80], [128, 144]],
+	"drops": [16, 112],
+	"bassy": [[113, 128]],
+	"finalHit": 160.03,
+	"youtube": "https://www.youtube.com/watch?v=EgQXvosQ9pE",
+	"spotify": "https://open.spotify.com/track/5TnPuEwpLFYjTFJeEFlh55",
+	"apple": "https://music.apple.com/us/album/anima-euphoria-feat-nikki-simmons/6796596236?i=6796596239",
+	"scale": 1,
+	"xOffset": -550,
+	"yOffset": -1750,
+	"credits": {
+		"music": [
+			{
+				"role": "creditWriting",
+				"people": ["yamikaDesu"]
+			},
+			{
+				"role": "creditVocals",
+				"people": ["nikkiSimmons"]
+			}
+		],
+		"art": [
+			{
+				"role": "creditCoverArt",
+				"people": ["ragedK9"]
+			},
+			{
+				"role": "creditHeart",
+				"people": ["damadafoz"]
+			},
+			{
+				"role": "creditCharacters",
+				"people": ["maika"]
+			}
+		]
+	}
+}

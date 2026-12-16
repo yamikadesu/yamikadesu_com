@@ -1,56 +1,34 @@
 const stageLevels = { deep: 200 };
 
-const stageTiming = { leave: 1600, back: 2400, rebuild: 2200, typing: 70 };
+const stageTiming = { leave: 1600, back: 2400, rebuild: 2200, typing: 70, bow: 11000, credits: 900, scroll: 900, creditsWait: 4000 };
+
+const stageTap = { double: 400, reach: 40, slop: 12 };
+
+const stageCreditsFloor = 0.62;
+
+const stageCreditsComfort = 0.85;
 
 const stageSvg = "http://www.w3.org/2000/svg";
 
 const stageSprites = {
-	tentacles: { frames: 28, cols: 7, rows: 4, time: 2.24 },
-	eye: { frames: 21, cols: 7, rows: 3, time: 1.89 },
-	"dreams-fly": { frames: 38, cols: 8, rows: 5, time: 3.04 },
-	"kevin-grab": { frames: 7, cols: 7, rows: 1, time: 0.91 },
-	"watcher-eye": { frames: 11, cols: 11, rows: 1, time: 2.93 },
+	"common/tentacles": { frames: 28, cols: 7, rows: 4, time: 2.24 },
+	"common/eye": { frames: 21, cols: 7, rows: 3, time: 1.89 },
+	"common/dreamsFly": { frames: 38, cols: 8, rows: 5, time: 3.04 },
+	"common/kevinGrab": { frames: 7, cols: 7, rows: 1, time: 0.91 },
+	"common/watcherEye": { frames: 11, cols: 11, rows: 1, time: 2.93 },
 };
 
-const stageColors = { kevin: "#c26bff", khaos: "#ff2fa8" };
+const stageCirclesURL = "assets/images/stage/common/circles.json";
+
+const stageCircleDefault = { x: 0.5, y: 0.5, size: 1 };
+
+let stageCircles = null;
 
 const stageEyes = { lust: [0.48, 0.495, 0.5, 0.18, -4], lux: [0.395, 0.51, 0.46, 0.18, 6] };
 
-const stageStickers = {
-	"dis-map": 1.6031,
-	"dis-bulb": 0.7357,
-	"dis-sunglasses": 2.2635,
-	"dis-photocam": 1.2649,
-	"dis-ball": 0.9922,
-	"dis-luggage": 0.5344,
-	"dis-photos": 0.8277,
-	"dis-tickets": 1.0304,
-	"dis-airplane": 1.9611,
-	"dis-steering": 0.9568,
-	"dis-starlight": 1.4685,
-	"dis-vinyl": 1.0072,
-	"dis-globe": 1.5613,
-	"dis-roadsign": 0.9167,
-};
+const stagePolaroid = { image: "DrivingIntoStarlight/disPolaroid", ratio: 0.7524, window: [0.0759, 0.0381, 0.9272, 0.6762] };
 
-const stageLogos = {
-	"anima-memoria": 6.7901,
-	"anima-euphoria": 1.9115,
-	dreams: 3.2164,
-	"estrellita-radiante": 2.4444,
-	"summer-sunrise": 1.7635,
-	"a-star-in-the-sky": 3.5144,
-	parasites: 1.0442,
-	"limitless-skies": 1.4615,
-	"collapsed-palace": 2.0308,
-	"my-anima": 1.7365,
-	"we-will-meet-again": 2.4499,
-	"driving-into-starlight": 2.8871,
-};
-
-const stagePolaroid = { image: "dis-polaroid", ratio: 0.7524, window: [0.0759, 0.0381, 0.9272, 0.6762] };
-
-const stageCar = { image: "dis-minicar", ratio: 1.0361 };
+const stageCar = { image: "DrivingIntoStarlight/disMinicar", ratio: 1.0361 };
 
 const stageScenes = {
 	stars: { every: 650, spawn: spawnStageTwinkle },
@@ -79,7 +57,7 @@ const stageFalling = ".site-logo, .site-nav > a, .site-tools, .section-title, .l
 
 const stageVanishing = ".site-logo, .site-nav > a, .site-tools, .section-title, .latest-release > *, .section-subtitle, #discography > li";
 
-const stageLayers = { back: null, front: null, mid: null, cast: null, over: null };
+const stageLayers = { back: null, front: null, mid: null, cast: null, over: null, info: null };
 
 let stageMode = false;
 let stageScene = null;
@@ -98,6 +76,11 @@ let stageCollapseTimer = 0;
 let stageRun = 0;
 let isStageDeep = false;
 let isStageBowed = false;
+let stageBowUntil = 0;
+let stageBowSong = null;
+let stageBowCast = [];
+let stageBowTimer = 0;
+let stageBowLeft = 0;
 let stageShownSong = null;
 let stageBigUntil = 0;
 let isStageLive = false;
@@ -110,6 +93,12 @@ let stageBuiltData = null;
 const stageBackdropFailed = new Set();
 
 const stagePageAnimations = new Set();
+
+const stageBowHolds = new Set();
+
+let stageBowTap = null;
+
+let stageBowPress = null;
 
 const stageLives = new WeakMap();
 
@@ -144,6 +133,15 @@ function getStageUrl(name) {
 
 function getStageImage(name) {
 	return `url("${getStageUrl(name)}")`;
+}
+
+function getStageCharacterColor(id) {
+	return getComputedStyle(document.documentElement).getPropertyValue(`--stage-${id}`).trim();
+}
+
+function getStagePair(cue, stage = getStageData()) {
+	const named = getStageList(cue && cue.who);
+	return (named.length ? named : getStageList(stage.cameo)).slice(0, 2);
 }
 
 function getStageData() {
@@ -185,7 +183,7 @@ function getStageLayer(kind) {
 	let layer = stageLayers[kind];
 	if (!layer || !layer.isConnected) {
 		layer = createElement("div", `stage stage-${kind}`);
-		layer.setAttribute("aria-hidden", "true");
+		if (kind !== "info") layer.setAttribute("aria-hidden", "true");
 		const page = heartButton.closest("main");
 		((kind === "mid" || kind === "cast") && page ? page : document.body).appendChild(layer);
 		stageLayers[kind] = layer;
@@ -286,6 +284,14 @@ function cancelStagePage(isGentle) {
 
 function quietStage() {
 	stageRun++;
+	clearTimeout(stageBowTimer);
+	stageBowUntil = 0;
+	stageBowSong = null;
+	stageBowCast = [];
+	stageBowHolds.clear();
+	if (stageScene) stageScene.classList.remove("is-bowing");
+	if (rhythmBox) rhythmBox.classList.remove("is-credits");
+	unlinkStageCast();
 	stageMeet = null;
 	stageSingerShown = null;
 	restoreStageCursor();
@@ -325,34 +331,43 @@ function addStagePath(svg, path, className) {
 	return element;
 }
 
-function preloadStage(data) {
+function getStageFolder(song) {
+	return song.folder || getSongFile(song.name);
+}
+
+function getStageLogo(stage) {
+	return typeof stage.logo === "number" && stage.logo > 0 ? stage.logo : 0;
+}
+
+function preloadStage(data, song) {
 	const stage = data.stage && typeof data.stage === "object" ? data.stage : {};
 	const names = new Set();
-	if (typeof data.name === "string") names.add(`aura-${getSongSlug(data.name)}`);
-	if (typeof data.name === "string" && stageLogos[getSongSlug(data.name)]) names.add(`logo-${getSongSlug(data.name)}`);
+	names.add(`${getStageFolder(song)}/aura`);
+	if (getStageLogo(stage)) names.add(`${getStageFolder(song)}/logo`);
 	if (stage.backdrop) names.add(stage.backdrop);
+	if (typeof stage.cover === "string") names.add(stage.cover);
 	getStageList(stage.ambient).forEach((name) => {
-		if (name === "tentacles" || name === "eye") names.add(name);
-		if (name === "watchers") names.add("watcher-eye");
-		if (name === "skyline") ["building-1", "building-2", "building-3"].forEach((building) => names.add(building));
-		if (name === "cloudbank") getStageList(stage.clouds).concat(stage.clouds ? [] : ["cloud-pink", "cloud-white", "cloud-blue"]).forEach((cloud) => names.add(cloud));
-		if (name === "perch") names.add("estrellita-yami");
+		if (name === "tentacles" || name === "eye") names.add(`common/${name}`);
+		if (name === "watchers") names.add("common/watcherEye");
+		if (name === "skyline") ["common/building1", "common/building2", "common/building3"].forEach((building) => names.add(building));
+		if (name === "cloudbank") getStageList(stage.clouds).concat(stage.clouds ? [] : ["common/cloudPink", "common/cloudWhite", "common/cloudBlue"]).forEach((cloud) => names.add(cloud));
+		if (name === "perch") names.add("common/estrellitaYami");
 	});
 	(data.cues || []).forEach((cue) => {
 		if (cue.image && cue.image !== "heart") names.add(cue.image);
-		if (cue.effect === "heartbeat") names.add(cue.image || "memoria-heart");
-		if (cue.effect === "tentacles" || cue.effect === "eye") names.add(cue.effect);
-		if (cue.effect === "flyby") names.add("dreams-fly");
-		if (cue.effect === "grab") names.add("kevin-grab");
-		if (cue.effect === "watchers") names.add("watcher-eye");
+		if (cue.effect === "heartbeat") names.add(cue.image || "common/memoriaHeart");
+		if (cue.effect === "tentacles" || cue.effect === "eye") names.add(`common/${cue.effect}`);
+		if (cue.effect === "flyby") names.add("common/dreamsFly");
+		if (cue.effect === "grab") names.add("common/kevinGrab");
+		if (cue.effect === "watchers") names.add("common/watcherEye");
 		if (cue.effect === "polaroid") names.add(stagePolaroid.image);
 		if (cue.effect === "drive") names.add(stageCar.image);
-		if (cue.effect === "meet") ["circle-yami", "circle-lust"].forEach((circle) => names.add(circle));
-		if (cue.effect === "clouds") getStageList(stage.clouds).concat(stage.clouds ? [] : ["cloud-pink", "cloud-white", "cloud-blue"]).forEach((cloud) => names.add(cloud));
-		if (cue.effect === "skyline") ["building-1", "building-2", "building-3"].forEach((building) => names.add(building));
+		if (cue.effect === "meet" || cue.effect === "connect") getStagePair(cue, stage).forEach((id) => names.add(`common/circle${getCharacterFile(id)}`));
+		if (cue.effect === "clouds") getStageList(stage.clouds).concat(stage.clouds ? [] : ["common/cloudPink", "common/cloudWhite", "common/cloudBlue"]).forEach((cloud) => names.add(cloud));
+		if (cue.effect === "skyline") ["common/building1", "common/building2", "common/building3"].forEach((building) => names.add(building));
 	});
-	getStageList(stage.cameo).concat((data.cues || []).map((cue) => cue.who).filter(Boolean)).forEach((id) => names.add(`circle-${id}`));
-	(data.lines || []).forEach((line) => getStageList(line.singers).forEach((id) => names.add(`circle-${id}`)));
+	getStageList(stage.cameo).concat((data.cues || []).map((cue) => cue.who).filter(Boolean)).forEach((id) => names.add(`common/circle${getCharacterFile(id)}`));
+	(data.lines || []).forEach((line) => getStageList(line.singers).forEach((id) => names.add(`common/circle${getCharacterFile(id)}`)));
 	names.forEach((name) => {
 		const image = new Image();
 		image.src = `assets/images/stage/${name}.webp`;
@@ -369,8 +384,8 @@ function createStageBadge(id, className) {
 	const character = characterData.find((item) => item.id === id);
 	const badge = createElement("span", className);
 	badge.dataset.id = id;
-	badge.style.backgroundImage = getStageImage(`circle-${id}`);
-	const color = stageColors[id] || (character && character.color);
+	badge.style.backgroundImage = getStageImage(`common/circle${getCharacterFile(id)}`);
+	const color = getStageCharacterColor(id) || (character && character.color);
 	if (color) badge.style.setProperty("--badge-color", color);
 	return badge;
 }
@@ -454,7 +469,7 @@ function spawnStageEmber(scene) {
 }
 
 function spawnStageWatcher(scene) {
-	const sprite = stageSprites["watcher-eye"];
+	const sprite = stageSprites["common/watcherEye"];
 	const life = sprite.time * 1000 + 300;
 	const watcher = addStagePiece(scene, "stage-sprite stage-watcher", life);
 	const heart = (getHeartCenter().y / window.innerHeight) * 100;
@@ -479,7 +494,7 @@ function spawnStageWatcher(scene) {
 	watcher.style.top = `${((place.y / window.innerHeight) * 100).toFixed(1)}%`;
 	watcher.style.setProperty("--size", `${size.toFixed(2)}rem`);
 	watcher.style.setProperty("--tilt", `${Math.round(getStageRandom(-10, 10))}deg`);
-	playStageSprite(watcher, "watcher-eye");
+	playStageSprite(watcher, "common/watcherEye");
 	watcher.animate([{ opacity: 0 }, { opacity: 1, offset: 0.06 }, { opacity: 1, offset: 0.92 }, { opacity: 0 }], { duration: life, fill: "forwards" });
 }
 
@@ -505,7 +520,7 @@ function spawnStagePetal(scene) {
 function spawnStageNote(scene) {
 	const center = getHeartCenter();
 	const note = addStagePiece(scene, "stage-note", 4400);
-	const names = ["note-eighth", "note-double", "notes-two"];
+	const names = ["noteEighth", "noteDouble", "notesTwo"];
 	note.style.setProperty("--icon", getLyricsIcon(names[Math.floor(Math.random() * names.length)]));
 	note.style.left = `${(center.x + getStageRandom(-0.42, 0.42) * window.innerWidth).toFixed(0)}px`;
 	note.style.top = `${(center.y + getStageRandom(-60, 140)).toFixed(0)}px`;
@@ -515,7 +530,7 @@ function spawnStageNote(scene) {
 
 function getStageClouds() {
 	const own = getStageList(getStageData().clouds);
-	return own.length ? own : ["cloud-pink", "cloud-white", "cloud-blue"];
+	return own.length ? own : ["common/cloudPink", "common/cloudWhite", "common/cloudBlue"];
 }
 
 function buildStageCloudbank(scene) {
@@ -538,7 +553,9 @@ function canPlayStageVideo() {
 
 function buildStagePerch(scene) {
 	const perch = createElement("span", "stage-perch");
-	perch.style.backgroundImage = getStageImage("estrellita-yami");
+	const art = createElement("span", "stage-perch-art");
+	art.style.backgroundImage = getStageImage("common/estrellitaYami");
+	perch.appendChild(art);
 	scene.appendChild(perch);
 }
 
@@ -552,9 +569,9 @@ function spawnStageHeart(scene) {
 }
 
 function sweepStageTentacles(parent) {
-	const sweep = addStagePiece(parent, "stage-sprite is-tentacles", stageSprites.tentacles.time * 1000 + 200);
-	playStageSprite(sweep, "tentacles");
-	sweep.animate([{ opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 1 }], { duration: stageSprites.tentacles.time * 1000, fill: "forwards" });
+	const sweep = addStagePiece(parent, "stage-sprite is-tentacles", stageSprites["common/tentacles"].time * 1000 + 200);
+	playStageSprite(sweep, "common/tentacles");
+	sweep.animate([{ opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 1 }], { duration: stageSprites["common/tentacles"].time * 1000, fill: "forwards" });
 }
 
 function spawnStageConstellation() {
@@ -575,7 +592,7 @@ function spawnStageDebris(scene) {
 
 function getStageCovers() {
 	const covers = [...document.querySelectorAll("#discography img")].map((image) => image.currentSrc || image.src).filter(Boolean);
-	return covers.length ? covers : ["assets/images/covers/anima-memoria.jpg"];
+	return covers.length ? covers : ["assets/images/covers/AnimaMemoria.jpg"];
 }
 
 function buildStageFilm(scene) {
@@ -598,7 +615,7 @@ function buildStageSkyline(scene) {
 	const count = 7;
 	for (let index = 0; index < count; index++) {
 		const building = createElement("span", "stage-building");
-		building.style.backgroundImage = getStageImage(`building-${(index % 3) + 1}`);
+		building.style.backgroundImage = getStageImage(`common/building${(index % 3) + 1}`);
 		building.style.left = `${((index / (count - 1)) * 100).toFixed(1)}%`;
 		building.style.setProperty("--height", `${Math.round(getStageRandom(26, 44))}vh`);
 		building.style.setProperty("--delay", `${(Math.abs(index - (count - 1) / 2) * 0.14).toFixed(2)}s`);
@@ -635,7 +652,7 @@ function buildStageEye(scene) {
 	const eye = createElement("span", "stage-sprite is-eye");
 	placeStageAtHeart(eye);
 	scene.appendChild(eye);
-	playStageSprite(eye, "eye", { delay: 300 });
+	playStageSprite(eye, "common/eye", { delay: 300 });
 	return eye;
 }
 
@@ -838,8 +855,22 @@ function syncStageData() {
 	enterStage();
 }
 
+function showStageBowCover() {
+	if (!stageBowSong || !stageBack) return;
+	const data = lyricsData && lyricsData.name === stageBowSong.name ? getStageData() : {};
+	const plain = typeof data.cover === "string" && !stageBackdropFailed.has(data.cover) ? data.cover : "";
+	const cover = typeof stageBowSong.cover === "string" && !stageBackdropFailed.has(stageBowSong.cover) ? stageBowSong.cover : "";
+	if (plain) showStageBackdrop(stageBack, plain).classList.add("is-cover");
+	else if (cover) showStageBackdrop(stageBack, cover, new URL(cover, document.baseURI).href).classList.add("is-cover");
+}
+
 function ensureStageBackdrop() {
-	if (!stageMode || !stageBack || !rhythmSong) return;
+	if (!stageMode || !stageBack) return;
+	if (isStageBowing()) {
+		showStageBowCover();
+		return;
+	}
+	if (!rhythmSong) return;
 	const time = getSongTime(performance.now());
 	const current = stageBackdrops.get(stageBack);
 	const isShown = current && current.isConnected && !current.classList.contains("is-leaving");
@@ -853,12 +884,12 @@ function ensureStageBackdrop() {
 	}
 }
 
-function showStageBackdrop(parent, name) {
+function showStageBackdrop(parent, name, url = getStageUrl(name)) {
 	const current = stageBackdrops.get(parent);
 	if (current && current.isConnected && !current.classList.contains("is-leaving") && current.dataset.name === name) return current;
 	const backdrop = createElement("div", "stage-backdrop");
 	backdrop.dataset.name = name;
-	backdrop.style.backgroundImage = getStageImage(name);
+	backdrop.style.backgroundImage = `url("${url}")`;
 	parent.appendChild(backdrop);
 	stageBackdrops.set(parent, backdrop);
 	const image = new Image();
@@ -876,7 +907,7 @@ function showStageBackdrop(parent, name) {
 		});
 		showStagePiece(backdrop);
 	};
-	image.src = getStageUrl(name);
+	image.src = url;
 	(image.decode ? image.decode() : Promise.resolve()).then(show, () => {
 		if (image.complete && image.naturalWidth) {
 			show();
@@ -940,7 +971,7 @@ function leaveStageArt(element, tilt) {
 
 function showStageSticker(cue, hold) {
 	const isHeart = cue.image === "heart";
-	const ratio = isHeart ? 164 / 192 : stageStickers[cue.image] || 1;
+	const ratio = isHeart ? 164 / 192 : typeof cue.ratio === "number" && cue.ratio > 0 ? cue.ratio : 1;
 	const layer = getStageLayer("mid");
 	const sticker = createElement("span", "stage-sticker");
 	sticker.style.backgroundImage = isHeart ? `url("${getStageHeartImage()}")` : getStageImage(cue.image);
@@ -1098,7 +1129,7 @@ function followStageSingers(line) {
 	showStageCameo(stageScene || getStageLayer("mid"), singers[0], getStageSingerSide(singers[0]), 3500);
 }
 
-function connectStageLine(hold) {
+function connectStageLine(hold, cue) {
 	const glow = createElement("span", "stage-connect");
 	const duration = Math.max(1.8, hold) * 1000;
 	glow.style.setProperty("--connect-color", getStageAccent());
@@ -1109,7 +1140,7 @@ function connectStageLine(hold) {
 		{ clipPath: "inset(-2rem)", opacity: 1, offset: 0.8 },
 		{ clipPath: "inset(-2rem)", opacity: 0 },
 	], { duration, easing: "ease-in-out", fill: "forwards" }).addEventListener("finish", () => glow.remove());
-	["yami", "lust"].forEach((id, index) => {
+	getStagePair(cue).forEach((id, index) => {
 		const present = findStageCameo(id);
 		if (!present) showStageCameo(stageScene || getStageLayer("mid"), id, index ? "right" : "left", duration);
 		else if (stageLives.has(present)) keepStageCameo(present, duration);
@@ -1127,7 +1158,7 @@ function meetStageCircles(cue, isResume) {
 	const half = getStageMeetReach(cue, fontSize);
 	const colors = [];
 	document.querySelectorAll(".stage-mid > .stage-sticker:not(.is-across), .stage-mid > .stage-polaroid").forEach((piece) => leaveStageArt(piece, Number(piece.dataset.tilt) || 0));
-	["yami", "lust"].forEach((id, index) => {
+	getStagePair(cue).forEach((id, index) => {
 		const side = index ? "right" : "left";
 		const present = findStageCameo(id);
 		const cameo = present || showStageCameo(layer, id, side, duration);
@@ -1224,8 +1255,13 @@ function isStageEarned() {
 	return rhythmCount >= rhythmGoal;
 }
 
+function isStageDataKnown() {
+	const name = rhythmSong && rhythmSong.name;
+	return !name || lyricsCache.has(name) || lyricsFailed.has(name);
+}
+
 function isStageWanted() {
-	if (!isStageEarned()) return false;
+	if (!isStageEarned() || !isStageDataKnown()) return false;
 	const start = getStageData().start;
 	return !Number.isFinite(start) || getSongTime(performance.now()) >= start;
 }
@@ -1243,59 +1279,476 @@ function getStageCastBox(parent) {
 	return box.width ? box : null;
 }
 
-function showStageBow(text, parent, life) {
+function showStageBow(text, parent, life, logo, reserve = 0) {
 	const center = getHeartCenter();
-	const slug = getSongSlug(text);
-	const ratio = stageLogos[slug];
+	const ratio = logo ? logo.ratio : 0;
 	const title = createElement("span", ratio ? "stage-bow is-logo" : "stage-bow", ratio ? "" : text);
+	const textTop = Math.max(64, center.y - Math.min(window.innerHeight * 0.24, 210) - reserve);
+	let top = textTop;
 	if (ratio) {
+		const image = new Image();
+		image.addEventListener("error", () => {
+			title.classList.remove("is-logo");
+			title.style.removeProperty("width");
+			title.style.removeProperty("aspect-ratio");
+			title.style.removeProperty("background-image");
+			title.textContent = text;
+			title.style.setProperty("--bow-gap", `${(textTop - center.y).toFixed(0)}px`);
+		}, { once: true });
+		image.src = getStageUrl(logo.image);
 		const fontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
-		const room = center.y - heartButton.getBoundingClientRect().height / 2 - fontSize * 1.2;
+		const band = getStageBand();
+		const room = center.y - heartButton.getBoundingClientRect().height / 2 - fontSize * 1.2 - reserve;
 		const cast = getStageCastBox(parent);
 		const gap = fontSize * 2.4;
 		const besideWidth = cast ? Math.max(0, window.innerWidth - 2 * (cast.right + gap)) : window.innerWidth;
-		const besideHeight = Math.max(fontSize * 4, Math.min(window.innerHeight * 0.3, fontSize * 15, room - 12));
+		const besideHeight = Math.max(fontSize * 4, Math.min(window.innerHeight * 0.3, fontSize * 15, room - band - 12));
 		const beside = { width: Math.min(window.innerWidth * 0.84, fontSize * 36, besideHeight * ratio, besideWidth), bottom: room };
-		const aboveBottom = cast ? cast.top - gap : room;
-		const aboveHeight = Math.min(window.innerHeight * 0.3, fontSize * 15, aboveBottom - 24);
+		const aboveBottom = cast ? Math.min(cast.top - gap, room) : room;
+		const aboveHeight = Math.min(window.innerHeight * 0.3, fontSize * 15, aboveBottom - band - 24);
 		const above = { width: Math.min(window.innerWidth * 0.84, fontSize * 36, aboveHeight * ratio), bottom: aboveBottom };
-		const spot = aboveHeight >= fontSize * 5 ? above : beside;
-		const width = Math.max(fontSize * 4 * ratio * 0.6, spot.width);
+		const smallest = fontSize * 4 * ratio * 0.6;
+		const spot = aboveHeight >= fontSize * 5 || above.width > Math.max(beside.width, smallest) ? above : beside;
+		const width = Math.max(smallest, spot.width);
 		title.style.width = `${width.toFixed(0)}px`;
 		title.style.aspectRatio = ratio;
-		title.style.backgroundImage = getStageImage(`logo-${slug}`);
-		title.style.top = `${Math.max(width / ratio / 2 + 12, spot.bottom - width / ratio / 2).toFixed(0)}px`;
-	} else {
-		title.style.top = `${Math.max(64, center.y - Math.min(window.innerHeight * 0.24, 210)).toFixed(0)}px`;
+		title.style.backgroundImage = getStageImage(logo.image);
+		top = Math.max(band + width / ratio / 2 + 12, spot.bottom - width / ratio / 2);
 	}
+	title.style.setProperty("--bow-gap", `${(top - center.y).toFixed(0)}px`);
 	parent.appendChild(title);
+	placeStageAtHeart(title);
 	showStagePiece(title);
-	setTimeout(() => leaveStagePiece(title), life);
+	if (life) setTimeout(() => leaveStagePiece(title), life);
 }
 
-function bowStage() {
+function getCreditGroups(credits) {
+	if (!credits || typeof credits !== "object") return [];
+	return ["music", "art"].map((group) => (Array.isArray(credits[group]) ? credits[group] : []).map((item) => ({
+		role: item && typeof item.role === "string" ? item.role : "",
+		people: (item && Array.isArray(item.people) ? item.people : []).map((id) => peopleData[id]).filter(Boolean),
+	})).filter((item) => item.role && item.people.length)).filter((items) => items.length);
+}
+
+function getStageCredits(song) {
+	return song && getCreditGroups(song.credits).length ? song.credits : null;
+}
+
+function buildStageCredits(credits) {
+	const box = createElement("div", "stage-credits");
+	const top = createElement("div", "stage-credits-top");
+	const close = createElement("button", "stage-credits-close");
+	close.type = "button";
+	close.dataset.label = "closeCredits";
+	close.setAttribute("aria-label", getText("closeCredits"));
+	close.appendChild(createIcon("close"));
+	close.addEventListener("click", closeStageBow);
+	top.append(createElement("span", "stage-credits-timer"), close);
+	box.appendChild(top);
+	getCreditGroups(credits).forEach((items) => {
+		const list = createElement("ul", "stage-credits-list");
+		items.forEach((item) => {
+			const row = createElement("li", "stage-credit");
+			const role = createElement("span", "stage-credit-role", hasText(item.role) ? getText(item.role) : item.role);
+			const names = createElement("span", "stage-credit-names");
+			if (hasText(item.role)) role.dataset.text = item.role;
+			item.people.forEach((person, index) => {
+				const name = createElement(person.link ? "a" : "span", "stage-credit-name", person.name);
+				if (person.link) {
+					name.href = person.link;
+					name.target = "_blank";
+					name.rel = "noopener";
+				}
+				if (index) names.append(index === item.people.length - 1 ? " & " : ", ");
+				names.appendChild(name);
+			});
+			row.append(role, names);
+			list.appendChild(row);
+		});
+		box.appendChild(list);
+	});
+	return box;
+}
+
+function getStageLyricLines() {
+	return lyricsBox ? [...lyricsBox.children].filter((line) => !line.classList.contains("is-leaving")) : [];
+}
+
+function getStageCreditsSpot(isAfterLyrics) {
+	const fontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+	const heart = heartButton.getBoundingClientRect();
+	const cast = getStageCastBox(getStageLayer("cast"));
+	const lines = isAfterLyrics ? getStageLyricLines().map((line) => line.getBoundingClientRect().bottom) : [];
+	const top = Math.max(heart.bottom, ...lines) + fontSize * 1.2;
+	if (!cast || cast.bottom <= top) return { top, width: 0 };
+	const width = window.innerWidth - 2 * (cast.right + fontSize * 1.5);
+	if (width >= fontSize * 30) return { top, width };
+	return { top: cast.bottom + fontSize * 1.2, width: 0 };
+}
+
+function sizeStageCredits(box, spot) {
+	box.style.removeProperty("width");
+	box.style.removeProperty("--credits-scale");
+	if (spot.width) box.style.width = `${Math.min(spot.width, box.getBoundingClientRect().width).toFixed(0)}px`;
+}
+
+function getStageBand() {
+	const bars = stageScene && stageScene.querySelector(".stage-bars");
+	return bars ? parseFloat(getComputedStyle(bars, "::after").height) || 0 : 0;
+}
+
+function getStageCreditsRoom(top) {
+	const fontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+	return window.innerHeight - top - getStageBand() - fontSize * 0.8;
+}
+
+function getStageBowShift(credits) {
+	const fontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+	const center = getHeartCenter();
+	const cast = getStageCastBox(getStageLayer("cast"));
+	const half = heartButton.getBoundingClientRect().height / 2;
+	const highest = (cast ? center.y - cast.top + fontSize * 2.4 : half + fontSize * 1.2) + getStageBand() + fontSize * 7;
+	const tightest = half + getStageBand() + fontSize * 6;
+	let lowest = window.innerHeight - getStageBand() - fontSize * 2;
+	let floor = lowest;
+	if (credits) {
+		const box = buildStageCredits(credits);
+		const spot = getStageCreditsSpot(true);
+		const room = getStageCreditsRoom(spot.top);
+		box.style.visibility = "hidden";
+		getStageLayer("info").appendChild(box);
+		sizeStageCredits(box, spot);
+		box.style.setProperty("--credits-scale", stageCreditsComfort);
+		lowest = center.y - (box.offsetHeight - room);
+		box.style.setProperty("--credits-scale", stageCreditsFloor);
+		floor = center.y - (box.offsetHeight - room);
+		box.remove();
+	}
+	const wanted = highest <= lowest ? Math.min(Math.max(center.y, highest), lowest) : highest <= floor ? highest : Math.max(floor, tightest);
+	const shift = Math.max(-window.scrollY, Math.min(document.documentElement.scrollHeight - window.innerHeight - window.scrollY, center.y - wanted));
+	return Math.abs(shift) < fontSize ? 0 : shift;
+}
+
+function fitStageCredits(box, top) {
+	const room = getStageCreditsRoom(top);
+	box.style.removeProperty("--credits-scale");
+	if (box.offsetHeight <= room) return true;
+	let low = stageCreditsFloor;
+	let high = 1;
+	for (let step = 0; step < 6; step++) {
+		const middle = (low + high) / 2;
+		box.style.setProperty("--credits-scale", middle.toFixed(3));
+		if (box.offsetHeight <= room) {
+			low = middle;
+		} else {
+			high = middle;
+		}
+	}
+	box.style.setProperty("--credits-scale", low.toFixed(3));
+	return box.offsetHeight <= room;
+}
+
+function showStageCredits(credits) {
+	if (rhythmBox) rhythmBox.classList.add("is-credits");
+	const box = buildStageCredits(credits);
+	box.style.transition = "none";
+	getStageLayer("info").appendChild(box);
+	let spot = getStageCreditsSpot(true);
+	sizeStageCredits(box, spot);
+	if (!fitStageCredits(box, spot.top)) {
+		spot = getStageCreditsSpot(false);
+		sizeStageCredits(box, spot);
+		fitStageCredits(box, spot.top);
+	}
+	box.style.setProperty("--credits-gap", `${(spot.top - getHeartCenter().y).toFixed(0)}px`);
+	box.style.setProperty("--credits-time", `${Math.max(0, stageBowUntil - performance.now()).toFixed(0)}ms`);
+	box.getBoundingClientRect();
+	box.style.removeProperty("transition");
+	box.addEventListener("pointerenter", (event) => {
+		if (event.pointerType === "mouse") holdStageBow("hover");
+	});
+	box.addEventListener("pointerleave", (event) => {
+		if (event.pointerType === "mouse") freeStageBow("hover");
+	});
+	box.addEventListener("pointerdown", () => holdStageBow("pin"));
+	box.addEventListener("focusin", () => holdStageBow("focus"));
+	box.addEventListener("focusout", (event) => {
+		if (!box.contains(event.relatedTarget)) freeStageBow("focus");
+	});
+	placeStageAtHeart(box);
+	showStagePiece(box);
+	linkStageCast();
+	showStagePlatforms();
+}
+
+function showStagePlatforms() {
+	if (!stageBowSong || !platformKeys.some((key) => stageBowSong[key])) return;
+	const layer = getStageLayer("info");
+	const list = createPlatformList(stageBowSong, true);
+	list.classList.add("stage-platforms");
+	list.addEventListener("pointerenter", (event) => {
+		if (event.pointerType === "mouse") holdStageBow("platforms");
+	});
+	list.addEventListener("pointerleave", (event) => {
+		if (event.pointerType === "mouse") freeStageBow("platforms");
+	});
+	list.addEventListener("focusin", () => holdStageBow("focus"));
+	list.addEventListener("focusout", (event) => {
+		if (!list.contains(event.relatedTarget)) freeStageBow("focus");
+	});
+	layer.appendChild(list);
+	const follow = () => {
+		if (!list.isConnected) return;
+		const heart = heartButton.getBoundingClientRect();
+		const origin = layer.getBoundingClientRect();
+		const fontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+		const title = document.querySelector(".stage-bow:not(.is-leaving)");
+		const lowest = heart.top - fontSize * 1.2 - list.offsetHeight;
+		const top = title ? Math.min(lowest, title.getBoundingClientRect().bottom + fontSize * 0.8) : lowest;
+		list.style.left = `${(heart.left + heart.width / 2 - origin.left).toFixed(1)}px`;
+		list.style.top = `${(top - origin.top).toFixed(1)}px`;
+		requestAnimationFrame(follow);
+	};
+	follow();
+}
+
+function isStageFraction(value, top) {
+	return typeof value === "number" && Number.isFinite(value) && value > 0 && value <= top;
+}
+
+function loadStageCircles() {
+	if (stageCircles) return;
+	stageCircles = {};
+	fetch(stageCirclesURL)
+		.then((response) => (response.ok ? response.json() : {}))
+		.then((data) => {
+			Object.entries(data && typeof data === "object" ? data : {}).forEach(([name, circle]) => {
+				if (circle && isStageFraction(circle.x, 1) && isStageFraction(circle.y, 1) && isStageFraction(circle.size, 1.5)) stageCircles[name] = circle;
+			});
+		})
+		.catch(() => {});
+}
+
+function getStageCircle(id) {
+	return (stageCircles && stageCircles[getCharacterFile(id)]) || stageCircleDefault;
+}
+
+function linkStageCast() {
+	const layer = getStageLayer("info");
+	loadStageCircles();
+	stageBowCast.forEach((id) => {
+		const character = characterData.find((item) => item.id === id);
+		const cameo = findStageCameo(id);
+		if (!character || !cameo) return;
+		const link = createElement("a", "stage-cameo-link");
+		link.href = `yamiproject.html#${id}`;
+		link.dataset.id = id;
+		link.setAttribute("aria-label", hasText("characterLink") ? getText("characterLink", { name: character.name }) : character.name);
+		const hover = (isOn, reason) => {
+			cameo.classList.toggle("is-hovered", isOn);
+			if (isOn) holdStageBow(reason);
+			else freeStageBow(reason);
+		};
+		link.addEventListener("pointerenter", () => hover(true, "cameo"));
+		link.addEventListener("pointerleave", () => hover(false, "cameo"));
+		link.addEventListener("focus", () => hover(true, "focus"));
+		link.addEventListener("blur", () => hover(false, "focus"));
+		layer.appendChild(link);
+		const follow = () => {
+			if (!link.isConnected) return;
+			if (!cameo.isConnected || cameo.classList.contains("is-leaving")) {
+				link.remove();
+				return;
+			}
+			const box = cameo.getBoundingClientRect();
+			const origin = layer.getBoundingClientRect();
+			const circle = getStageCircle(id);
+			const size = box.width * circle.size;
+			link.style.left = `${(box.left - origin.left + box.width * circle.x - size / 2).toFixed(1)}px`;
+			link.style.top = `${(box.top - origin.top + box.height * circle.y - size / 2).toFixed(1)}px`;
+			link.style.width = `${size.toFixed(1)}px`;
+			link.style.height = `${size.toFixed(1)}px`;
+			requestAnimationFrame(follow);
+		};
+		follow();
+	});
+}
+
+function unlinkStageCast() {
+	document.querySelectorAll(".stage-cameo-link, .stage-platforms").forEach((link) => link.remove());
+	document.querySelectorAll(".stage-cameo.is-hovered").forEach((cameo) => cameo.classList.remove("is-hovered"));
+}
+
+function waitStageCredits(credits, since) {
+	if (!isStageBowing()) return;
+	if (getStageLyricLines().length && performance.now() - since < stageTiming.creditsWait) {
+		stretchStageBow(150);
+		laterStage(() => waitStageCredits(credits, since), 150);
+		return;
+	}
+	const meeting = partStageMeet();
+	if (meeting) {
+		stretchStageBow(meeting);
+		laterStage(() => waitStageCredits(credits, since), meeting);
+		return;
+	}
+	showStageCredits(credits);
+}
+
+function partStageMeet() {
+	let left = 0;
+	document.querySelectorAll(".stage .stage-cameo").forEach((cameo) => {
+		const move = stageMeetMoves.get(cameo);
+		if (!move || move.playState !== "running") return;
+		const length = move.effect.getComputedTiming().duration;
+		const frames = move.effect.getKeyframes();
+		const back = frames.length > 2 ? frames[frames.length - 2].computedOffset * length : length;
+		move.currentTime = Math.max(move.currentTime, back);
+		left = Math.max(left, length - move.currentTime + 50);
+	});
+	stageMeet = null;
+	return left;
+}
+
+function stretchStageBow(time) {
+	if (stageBowUntil === Infinity) return;
+	stageBowUntil += time;
+	clearTimeout(stageBowTimer);
+	stageBowTimer = setTimeout(endStageBow, stageBowUntil - performance.now());
+}
+
+function isStageBowing() {
+	if (!stageBowSong || performance.now() >= stageBowUntil) return false;
+	if (!previewSource) return true;
+	return previewSource === stageBowSong.audio && previewAudio.currentTime >= stageBowSong.finalHit - 1;
+}
+
+function holdStageBow(reason) {
+	if (!isStageBowing() || stageBowHolds.has(reason)) return;
+	if (!stageBowHolds.size) {
+		clearTimeout(stageBowTimer);
+		stageBowLeft = stageBowUntil - performance.now();
+		stageBowUntil = Infinity;
+		document.querySelectorAll(".stage-credits").forEach((box) => box.classList.add("is-held"));
+	}
+	stageBowHolds.add(reason);
+}
+
+function freeStageBow(reason) {
+	if (!stageBowHolds.delete(reason) || stageBowHolds.size || !stageBowSong) return;
+	stageBowUntil = performance.now() + stageBowLeft;
+	stageBowTimer = setTimeout(endStageBow, stageBowLeft);
+	document.querySelectorAll(".stage-credits").forEach((box) => box.classList.remove("is-held"));
+}
+
+function endStageBow() {
+	const cast = stageBowCast;
+	clearTimeout(stageBowTimer);
+	stageBowUntil = 0;
+	stageBowSong = null;
+	stageBowTap = null;
+	stageBowPress = null;
+	stageBowCast = [];
+	stageBowHolds.clear();
+	if (stageScene) stageScene.classList.remove("is-bowing");
+	if (rhythmBox) rhythmBox.classList.remove("is-credits");
+	unlinkStageCast();
+	document.querySelectorAll(".stage-bow, .stage-credits").forEach(leaveStagePiece);
+	cast.forEach((id, index) => {
+		const cameo = findStageCameo(id);
+		if (cameo) setTimeout(() => releaseStageCameo(cameo, "bow"), index * 250);
+	});
+	if (rhythmBox && rhythmBox.classList.contains("is-ending")) holdRhythm(0);
+	followStage();
+}
+
+function cutStageBow() {
+	if (stageBowSong && !isStageBowing()) endStageBow();
+}
+
+function closeStageBow() {
+	if (stageBowSong) endStageBow();
+}
+
+function closeStageBowFrom(event) {
+	if (!stageBowSong || event.target.closest(".stage-credits, .stage-cameo-link, .stage-platforms, .divider, .lyrics, .preview-volume")) return;
+	if (event.type === "wheel") {
+		endStageBow();
+		return;
+	}
+	if (event.type === "touchmove") {
+		if (event.touches.length !== 1) {
+			stageBowPress = null;
+			return;
+		}
+		const touch = event.touches[0];
+		if (stageBowPress && Math.hypot(touch.clientX - stageBowPress.x, touch.clientY - stageBowPress.y) > stageTap.slop) endStageBow();
+		return;
+	}
+	if (!event.isPrimary) return;
+	const now = performance.now();
+	const isDouble = Boolean(stageBowTap) && now - stageBowTap.time < stageTap.double && Math.hypot(event.clientX - stageBowTap.x, event.clientY - stageBowTap.y) < stageTap.reach;
+	stageBowPress = { x: event.clientX, y: event.clientY };
+	stageBowTap = isDouble ? null : { time: now, x: event.clientX, y: event.clientY };
+	if (!isDouble) return;
+	endStageBow();
+	setTimeout(() => window.getSelection().removeAllRanges(), 0);
+}
+
+function showStageBowing(credits) {
+	if (!isStageBowing()) return;
+	if (stageScene) stageScene.classList.add("is-bowing");
+	showStageBowCover();
 	const data = getStageData();
 	const front = getStageLayer("over");
 	const time = rhythmSong ? getSongTime(performance.now()) : 0;
-	const cast = getStageList(data.bow || data.cameo).filter((id) => !isStageGone(id, time)).slice(0, 2);
-	if (lyricsData && lyricsData.name) showStageBow(lyricsData.name, front, 4800);
+	const cast = (data.bow ? getStageList(data.bow) : getStageList(data.cameo).filter((id) => !isStageGone(id, time))).slice(0, 2);
+	stageBowCast = cast;
+	stageBigUntil = Math.max(stageBigUntil, stageBowUntil);
+	if (stageWord) leaveStagePiece(stageWord);
+	stageWord = null;
+	const name = (lyricsData && lyricsData.name) || stageBowSong.name;
+	const ratio = getStageLogo(data);
+	const reserve = platformKeys.some((key) => stageBowSong[key]) ? parseFloat(getComputedStyle(document.documentElement).fontSize) * 3.6 : 0;
+	if (name) showStageBow(name, front, 0, ratio ? { image: `${getStageFolder(stageBowSong)}/logo`, ratio } : null, reserve);
 	cast.forEach((id, index) => {
 		const present = findStageCameo(id);
 		if (present) {
 			if (present.closest(".stage-scene")) getStageLayer("cast").appendChild(present);
 			holdStageCameo(present, "bow");
-			setTimeout(() => releaseStageCameo(present, "bow"), 4700 + index * 250);
 			return;
 		}
 		laterStage(() => {
-			const again = findStageCameo(id);
-			if (again) {
-				keepStageCameo(again, 4200);
-			} else {
-				showStageCameo(getStageLayer("cast"), id, index ? "right" : "left", 4200);
-			}
+			if (!isStageBowing()) return;
+			holdStageCameo(findStageCameo(id) || showStageCameo(getStageLayer("cast"), id, index ? "right" : "left", 0), "bow");
 		}, 500 + index * 250);
 	});
+	if (!credits) return;
+	laterStage(() => waitStageCredits(credits, performance.now()), stageTiming.credits);
+}
+
+function bowStage() {
+	const credits = getStageCredits(rhythmSong);
+	const shift = getStageBowShift(credits);
+	stageBowUntil = performance.now() + stageTiming.bow;
+	stageBowSong = rhythmSong;
+	stageBowTap = null;
+	stageBowPress = null;
+	clearTimeout(stageBowTimer);
+	stageBowTimer = setTimeout(endStageBow, stageTiming.bow);
+	if (!shift) {
+		showStageBowing(credits);
+		return;
+	}
+	let isShown = false;
+	const show = () => {
+		if (isShown) return;
+		isShown = true;
+		showStageBowing(credits);
+	};
+	window.addEventListener("scrollend", show, { once: true });
+	setTimeout(show, stageTiming.scroll);
+	window.scrollBy({ top: shift, behavior: reducedMotion ? "instant" : "smooth" });
 }
 
 function followStage() {
@@ -1312,7 +1765,7 @@ function followStage() {
 	isStageLive = isLive;
 	const isWanted = isStageWanted();
 	if (isWanted && !stageMode) enterStage();
-	if (!isWanted && stageMode) leaveStage();
+	if (!isWanted && stageMode && !isStageBowing()) leaveStage();
 	syncStageData();
 	ensureStageLasting();
 	ensureStageBackdrop();
@@ -1374,7 +1827,7 @@ function enterStage() {
 	stageShownSong = rhythmSong;
 	if (rhythmSong) {
 		const aura = createElement("span", "stage-aura");
-		aura.style.backgroundImage = getStageImage(`aura-${getSongSlug(rhythmSong.name)}`);
+		aura.style.backgroundImage = getStageImage(`${getStageFolder(rhythmSong)}/aura`);
 		stageBack.prepend(aura);
 	}
 	const backdrop = getStageBackdropAt(getSongTime(performance.now()));
@@ -1455,6 +1908,11 @@ function stopStage() {
 	stageMode = false;
 	isStageDeep = false;
 	isStageBowed = false;
+	clearTimeout(stageBowTimer);
+	stageBowUntil = 0;
+	stageBowSong = null;
+	stageBowCast = [];
+	stageBowHolds.clear();
 	isStageLive = false;
 	stageShownSong = null;
 	cancelAnimationFrame(stageFollowFrame);
@@ -1881,7 +2339,7 @@ function playStageCue(cue) {
 	if (cue.effect === "polaroid" && cue.image) showStagePolaroid(cue, hold);
 	if (cue.effect === "drive") driveStageCar(hold);
 	if (cue.effect === "meet") meetStageCircles(cue, false);
-	if (cue.effect === "connect") connectStageLine(hold);
+	if (cue.effect === "connect") connectStageLine(hold, cue);
 	if (cue.effect === "cursor") setStageCursor(hold);
 	if (cue.effect === "tentacles") sweepStageTentacles(getStageLayer("mid"));
 	if (cue.effect === "frame") strikeStageFrame();
@@ -1891,20 +2349,20 @@ function playStageCue(cue) {
 		for (let index = 0; index < count; index++) laterStage(() => spawnStageWatcher(parent), (index / count) * hold * 1000);
 	}
 	if (cue.effect === "flyby") {
-		const time = stageSprites["dreams-fly"].time * 1000;
+		const time = stageSprites["common/dreamsFly"].time * 1000;
 		const parent = stageBack || getStageLayer("mid");
 		let fly;
 		if (canPlayStageVideo()) {
 			fly = createElement("video", "stage-sprite is-flyby is-video");
 			fly.muted = true;
 			fly.playsInline = true;
-			fly.src = new URL("assets/images/stage/dreams-fly.webm", document.baseURI).href;
+			fly.src = new URL("assets/images/stage/common/dreamsFly.webm", document.baseURI).href;
 			parent.appendChild(fly);
 			fly.play().catch(() => {});
 			setTimeout(() => fly.remove(), time + 200);
 		} else {
 			fly = addStagePiece(parent, "stage-sprite is-flyby", time + 200);
-			playStageSprite(fly, "dreams-fly");
+			playStageSprite(fly, "common/dreamsFly");
 		}
 		fly.animate([{ opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }], { duration: time, fill: "forwards" });
 	}
@@ -1916,7 +2374,7 @@ function playStageCue(cue) {
 			parent.appendChild(scrim);
 		}, hold + 1.9, true);
 		const eye = holder.firstElementChild;
-		laterStage(() => eye.isConnected && playStageSprite(eye, "eye", { direction: "reverse" }), hold * 1000);
+		laterStage(() => eye.isConnected && playStageSprite(eye, "common/eye", { direction: "reverse" }), hold * 1000);
 	}
 	const isShown = (className) => Boolean(stageScene && stageScene.querySelector(`.${className}`));
 	const isLasting = Boolean(cue.stay && stageScenes[cue.effect] && stageScenes[cue.effect].build);
@@ -1929,7 +2387,7 @@ function playStageCue(cue) {
 	if (cue.effect === "heartbeat") {
 		const heart = addStagePiece(front, "stage-heartbeat", (hold + 1) * 1000);
 		placeStageAtHeart(heart);
-		heart.style.backgroundImage = getStageImage(cue.image || "memoria-heart");
+		heart.style.backgroundImage = getStageImage(cue.image || "common/memoriaHeart");
 		heart.classList.add("is-art");
 		heart.style.setProperty("--period", `${(rhythmSong ? getPeriod(getSongTime(performance.now())) : 0.5).toFixed(3)}s`);
 		heart.style.setProperty("--hold", `${hold.toFixed(2)}s`);
@@ -1946,9 +2404,9 @@ function playStageCue(cue) {
 	}
 	if (cue.effect === "puppet") pullStageStrings(hold, cue.who);
 	if (cue.effect === "grab") {
-		const time = stageSprites["kevin-grab"].time * 1000;
+		const time = stageSprites["common/kevinGrab"].time * 1000;
 		const grab = addStagePiece(getStageLayer("mid"), "stage-sprite is-grab", time * 3 + 900);
-		playStageSprite(grab, "kevin-grab", { iterations: 3 });
+		playStageSprite(grab, "common/kevinGrab", { iterations: 3 });
 		grab.animate([{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { duration: time * 3 + 800, fill: "forwards" });
 	}
 	if (cue.effect === "crack") crackStageScreen(hold);
@@ -1989,5 +2447,12 @@ function cheerStage() {
 function initStage(signal) {
 	window.addEventListener("scroll", askStageHeart, { passive: true, signal });
 	window.addEventListener("resize", askStageHeart, { signal });
+	["play", "seeked", "loadstart"].forEach((name) => previewAudio.addEventListener(name, cutStageBow, { signal }));
+	document.addEventListener("pointerdown", closeStageBowFrom, { signal });
+	window.addEventListener("wheel", closeStageBowFrom, { passive: true, signal });
+	window.addEventListener("touchmove", closeStageBowFrom, { passive: true, signal });
+	document.addEventListener("keydown", (event) => {
+		if (event.key === "Escape") closeStageBow();
+	}, { signal });
 	signal.addEventListener("abort", stopStage);
 }

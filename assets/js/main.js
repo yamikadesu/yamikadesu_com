@@ -1,16 +1,18 @@
+const siteOwner = "yamikaDesu";
+
 const socialData = {
-	youtube: { name: "YouTube", icon: "youtube-alt", link: "https://www.youtube.com/c/yamikadesu" },
-	spotify: { name: "Spotify", icon: "spotify", link: "https://open.spotify.com/artist/0MNjBbWyyQQtJtDIRn2930" },
-	apple: { name: "Apple Music", icon: "apple", link: "https://music.apple.com/us/artist/yamikadesu/1594208065" },
-	bandcamp: { name: "Bandcamp", icon: "bandcamp", link: "https://yamikadesu.bandcamp.com" },
-	soundcloud: { name: "SoundCloud", icon: "soundcloud", link: "https://soundcloud.com/yamikadesu" },
-	twitter: { name: "Twitter", icon: "twitter", link: "https://twitter.com/YamikaDesu" },
-	bluesky: { name: "Bluesky", icon: "bluesky", link: "https://bsky.app/profile/yamikadesu.com" },
-	telegram: { name: "Telegram", icon: "telegram", link: "https://t.me/yamipalace" },
-	instagram: { name: "Instagram", icon: "instagram", link: "https://www.instagram.com/yamikadesu" },
-	tiktok: { name: "TikTok", icon: "tiktok", link: "https://www.tiktok.com/@yamikadesu" },
-	patreon: { name: "Patreon", icon: "patreon", link: "https://www.patreon.com/YamikaDesu" },
-	kofi: { name: "Ko-fi", icon: "ko-fi", link: "https://ko-fi.com/yamikadesu" },
+	youtube: { name: "YouTube", icon: "youtube-alt" },
+	spotify: { name: "Spotify", icon: "spotify" },
+	apple: { name: "Apple Music", icon: "apple" },
+	bandcamp: { name: "Bandcamp", icon: "bandcamp" },
+	soundcloud: { name: "SoundCloud", icon: "soundcloud" },
+	twitter: { name: "Twitter", icon: "twitter" },
+	bluesky: { name: "Bluesky", icon: "bluesky" },
+	telegram: { name: "Telegram", icon: "telegram" },
+	instagram: { name: "Instagram", icon: "instagram" },
+	tiktok: { name: "TikTok", icon: "tiktok" },
+	patreon: { name: "Patreon", icon: "patreon" },
+	kofi: { name: "Ko-fi", icon: "ko-fi" },
 };
 
 const platformKeys = ["youtube", "spotify", "apple"];
@@ -28,41 +30,26 @@ const prefetchData = [
 	"about.html",
 	"music.html",
 	"yamiproject.html",
-	"assets/css/home.css",
-	"assets/css/about.css",
-	"assets/css/music.css",
-	"assets/css/project.css",
-	"assets/css/latestRelease.css",
-	"assets/js/releases.js",
-	"assets/js/latestRelease.js",
-	"assets/js/music.js",
-	"assets/js/characters.js",
-	"assets/js/project.js",
-	"assets/images/hero.jpg",
-	"assets/images/yami-badge.webp",
+	"assets/css/home.css?v=058d7244",
+	"assets/css/about.css?v=80d01962",
+	"assets/css/music.css?v=07f3b060",
+	"assets/css/rhythm.css?v=539bb38e",
+	"assets/css/lyrics.css?v=31b304af",
+	"assets/css/stage.css?v=460c72ca",
+	"assets/css/project.css?v=a8c18405",
+	"assets/css/play.css?v=f6d5cbab",
+	"assets/js/releases.js?v=a92fe27a",
+	"assets/js/play.js?v=99d0c0a2",
+	"assets/js/music.js?v=611b6aed",
+	"assets/js/characters.js?v=6cbc3a90",
+	"assets/js/project.js?v=3e263286",
+	"assets/images/site/hero.jpg",
+	"assets/images/site/yamiBadge.webp",
 	"assets/images/hearts/pink.png",
 ];
 
-const coverNames = [
-	"anima-memoria",
-	"anima-euphoria",
-	"dreams",
-	"estrellita-radiante",
-	"summer-sunrise",
-	"a-star-in-the-sky",
-	"nana-de-los-lirios",
-	"parasites",
-	"limitless-skies",
-	"collapsed-palace",
-	"my-anima",
-	"we-will-meet-again",
-	"driving-into-starlight",
-];
-
-const characterNames = ["envy", "gluttony", "greed", "lucero", "lust", "pride", "sloth", "wrath", "lux", "khaos", "yami", "ego"];
-
 const revealStagger = 125;
-const tooltipSelector = ".preview-speaker, .preview-panel-button, .heart-jump, .cover-stop, .reload-icon, .theme-toggle, .language-toggle, .social-icons a, .platform-icons a";
+const tooltipSelector = ".preview-speaker, .preview-panel-button, .heart-jump, .cover-stop, .reload-icon, .theme-toggle, .language-toggle, .social-icons a, .platform-icons a, .stage-credits-close, .stage-cameo-link";
 const tooltipDelay = 350;
 const tooltipGap = 8;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -72,6 +59,7 @@ const tooltip = document.createElement("div");
 
 let tooltipTarget = null;
 let tooltipTimer = null;
+let tooltipFrame = 0;
 
 const revealObserver = new IntersectionObserver((entries) => {
 	const now = performance.now();
@@ -99,16 +87,52 @@ function createElement(tag, className, text) {
 	return element;
 }
 
+function getCharacterFile(id) {
+	return id.charAt(0).toUpperCase() + id.slice(1);
+}
+
+function getSongFile(name) {
+	return name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’]/g, "").split(/[^A-Za-z0-9]+/).filter(Boolean).map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join("");
+}
+
+function setLink(link, name, url) {
+	if (!name) return;
+	link.textContent = name;
+	if (!url) {
+		["href", "target", "rel"].forEach((attribute) => link.removeAttribute(attribute));
+		return;
+	}
+	link.href = url;
+	link.target = "_blank";
+	link.rel = "noopener";
+}
+
+function fillLinks(root = document) {
+	if (typeof releaseData === "undefined" || typeof peopleData === "undefined") return;
+	root.querySelectorAll("a[data-song]").forEach((link) => {
+		const song = releaseData.find((item) => item.folder === link.dataset.song);
+		if (song) setLink(link, song.name, song.youtube);
+	});
+	root.querySelectorAll("a[data-person]").forEach((link) => {
+		const person = peopleData[link.dataset.person];
+		if (person) setLink(link, person.name, person.link);
+	});
+}
+
+function markMissingImage(image) {
+	if (image instanceof HTMLImageElement && image.getAttribute("src")) image.classList.add("is-missing");
+}
+
 function createIcon(name) {
 	const icon = createElement("span", "icon");
-	icon.innerHTML = `<svg aria-hidden="true"><use href="assets/icons.svg#${name}"></use></svg>`;
+	icon.innerHTML = `<svg aria-hidden="true"><use href="assets/images/icons.svg#${name}"></use></svg>`;
 	return icon;
 }
 
 function createSocialLink(key, link) {
 	const social = socialData[key];
 	const element = createElement("a", `is-${key}`);
-	element.href = link || social.link;
+	element.href = link || getOwnerProfile(key);
 	element.target = "_blank";
 	element.rel = "noopener";
 	element.setAttribute("aria-label", social.name);
@@ -116,9 +140,15 @@ function createSocialLink(key, link) {
 	return element;
 }
 
+function getOwnerProfile(key) {
+	const owner = typeof peopleData === "undefined" ? null : peopleData[siteOwner];
+	return (owner && owner.profiles[key]) || "";
+}
+
 function renderSocialIcons() {
 	document.querySelectorAll("[data-social]").forEach((list) => {
-		list.dataset.social.split(" ").forEach((key) => {
+		list.innerHTML = "";
+		list.dataset.social.split(" ").filter((key) => socialData[key] && getOwnerProfile(key)).forEach((key) => {
 			const listItem = createElement("li");
 			listItem.appendChild(createSocialLink(key));
 			list.appendChild(listItem);
@@ -153,6 +183,7 @@ function saveVolume(value) {
 function formatDate(dateString) {
 	const months = getText("months");
 	const date = new Date(`${dateString}T00:00:00`);
+	if (!Array.isArray(months) || Number.isNaN(date.getTime())) return dateString || "";
 	const day = date.getDate().toString().padStart(2, "0");
 	return `${day} ${months[date.getMonth()]} ${date.getFullYear()}`;
 }
@@ -235,9 +266,9 @@ function afterLoad(callback) {
 }
 
 function prefetchSite() {
-	prefetchFiles(prefetchData
-		.concat(coverNames.map((name) => `assets/images/covers/${name}.jpg`))
-		.concat(characterNames.map((name) => `assets/project/characters/${name}.webp`)));
+	charactersReady.then(() => prefetchFiles(prefetchData
+		.concat(releaseData.map((song) => song.cover))
+		.concat(characterData.map(getCharacterImage))));
 }
 
 function getTooltipText(element) {
@@ -267,11 +298,22 @@ function showTooltip(element) {
 	tooltipTarget = element;
 	tooltip.textContent = text;
 	tooltip.classList.add("is-visible");
+	cancelAnimationFrame(tooltipFrame);
+	followTooltip();
+}
+
+function followTooltip() {
+	if (!tooltipTarget || !tooltipTarget.isConnected) {
+		hideTooltip();
+		return;
+	}
 	placeTooltip();
+	tooltipFrame = requestAnimationFrame(followTooltip);
 }
 
 function hideTooltip() {
 	clearTimeout(tooltipTimer);
+	cancelAnimationFrame(tooltipFrame);
 	tooltipTarget = null;
 	tooltip.classList.remove("is-visible");
 }
@@ -302,11 +344,21 @@ document.addEventListener("pointerdown", hideTooltip);
 window.addEventListener("scroll", hideTooltip, { passive: true });
 document.addEventListener("translate", () => {
 	if (tooltipTarget) showTooltip(tooltipTarget);
+	fillLinks();
 });
 
+document.addEventListener("error", (event) => markMissingImage(event.target), true);
+document.addEventListener("load", (event) => {
+	if (event.target instanceof HTMLImageElement) event.target.classList.remove("is-missing");
+}, true);
+document.querySelectorAll("img").forEach((image) => {
+	if (image.complete && !image.naturalWidth) markMissingImage(image);
+});
 document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
 document.getElementById("language-toggle").addEventListener("click", toggleLanguage);
-translatePage();
-renderSocialIcons();
+languageReady.then(() => {
+	translatePage();
+	document.dispatchEvent(new Event("translate"));
+});
 observeReveal();
 afterLoad(prefetchSite);

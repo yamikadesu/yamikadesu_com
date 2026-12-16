@@ -1,0 +1,50 @@
+{
+	"name": "Nana de los Lirios",
+	"date": "2024-05-13",
+	"bpm": 90,
+	"beatOffset": 0.028,
+	"choruses": [[44, 87]],
+	"drops": [12.03],
+	"bassy": [[29, 44]],
+	"transitions": [
+		{
+			"start": 0.3,
+			"end": 9,
+			"beats": [1.159, 2.04, 2.887, 3.704, 4.494, 5.255, 5.992, 6.705, 7.396, 8.069, 8.723]
+		},
+		{
+			"start": 98,
+			"end": 120.9,
+			"beats": [98.033, 98.721, 99.427, 100.152, 100.899, 101.668, 102.463, 103.285, 104.139, 105.026, 105.954, 106.925, 107.949, 109.034, 110.191, 111.364, 112.514, 113.643, 114.75, 115.839, 116.909, 117.961, 118.997, 120.016]
+		}
+	],
+	"finalHit": 112.51,
+	"youtube": "https://www.youtube.com/watch?v=BNVNj7ihmHI",
+	"spotify": "https://open.spotify.com/track/1u0tiVfDtClWVrtdFPi60l",
+	"apple": "https://music.apple.com/us/album/nana-de-los-lirios/1745926206?i=1745926211",
+	"scale": 1,
+	"xOffset": -1980,
+	"yOffset": -1800,
+	"credits": {
+		"music": [
+			{
+				"role": "creditWriting",
+				"people": ["yamikaDesu"]
+			}
+		],
+		"art": [
+			{
+				"role": "creditCoverImage",
+				"people": ["ragedK9"]
+			},
+			{
+				"role": "creditRender",
+				"people": ["pacifistCaramel", "vismok"]
+			},
+			{
+				"role": "creditCharacters",
+				"people": ["maika"]
+			}
+		]
+	}
+}
