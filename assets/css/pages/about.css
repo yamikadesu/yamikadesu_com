@@ -46,13 +46,6 @@
 	width: 100%;
 }
 
-.about-art .sparkle {
-	--size: 1.4rem;
-	top: 8%;
-	right: 4%;
-	background: var(--color-cyan);
-}
-
 @media (max-width: 720px) {
 	.about {
 		grid-template-columns: 1fr;

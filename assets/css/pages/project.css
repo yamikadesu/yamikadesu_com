@@ -114,26 +114,12 @@
 }
 
 .character-name {
-	display: flex;
-	align-items: flex-start;
-	gap: 0.6rem;
 	font-family: var(--font-title);
 	font-size: clamp(2.6rem, 6vw, 4.25rem);
 	font-weight: 400;
 	line-height: 1;
 	letter-spacing: var(--tracking-title);
 	text-transform: uppercase;
-}
-
-.character-name::after {
-	content: "";
-	flex-shrink: 0;
-	width: 1.1rem;
-	height: 1.1rem;
-	background: var(--character-color);
-	-webkit-mask: var(--sparkle-mask) center / contain no-repeat;
-	mask: var(--sparkle-mask) center / contain no-repeat;
-	animation: twinkle 3.6s ease-in-out infinite;
 }
 
 .character-quote {
@@ -273,12 +259,6 @@
 
 	.song-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.character-name::after {
-		animation: none;
 	}
 }
 

@@ -21,20 +21,6 @@
 	border-radius: 0.5rem;
 }
 
-.hero-art .sparkle-top {
-	--size: 1.6rem;
-	top: -0.9rem;
-	right: -0.9rem;
-}
-
-.hero-art .sparkle-bottom {
-	--size: 1rem;
-	bottom: -0.6rem;
-	left: 1.5rem;
-	background: var(--color-cyan);
-	animation-delay: -1.8s;
-}
-
 .hero-info {
 	display: flex;
 	flex-direction: column;

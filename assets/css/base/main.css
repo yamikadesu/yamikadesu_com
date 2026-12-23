@@ -973,29 +973,6 @@ button.cover {
 	}
 }
 
-.sparkle {
-	position: absolute;
-	width: var(--size, 1rem);
-	height: var(--size, 1rem);
-	background: var(--color-pink);
-	-webkit-mask: var(--sparkle-mask) center / contain no-repeat;
-	mask: var(--sparkle-mask) center / contain no-repeat;
-	animation: twinkle 3.6s ease-in-out infinite;
-	pointer-events: none;
-}
-
-@keyframes twinkle {
-	0%,
-	100% {
-		opacity: 1;
-		transform: scale(1) rotate(0deg);
-	}
-	50% {
-		opacity: 0.45;
-		transform: scale(0.7) rotate(20deg);
-	}
-}
-
 img.is-missing {
 	opacity: 0 !important;
 }
@@ -1285,9 +1262,5 @@ main :has(> img.is-missing) {
 		opacity: 1;
 		transform: none;
 		transition: none;
-	}
-
-	.sparkle {
-		animation: none;
 	}
 }
