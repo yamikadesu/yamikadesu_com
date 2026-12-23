@@ -39,7 +39,6 @@
 		{ "start": 232.5, "end": 235.84, "effect": "road" },
 		{ "start": 235.48, "end": 238.46, "effect": "focus" },
 		{ "start": 240.7, "end": 243.22, "effect": "hush" },
-		{ "start": 245.72, "end": 247.0, "effect": "page" },
 		{ "start": 255.4, "end": 260.5, "effect": "heartbeat", "image": "common/memoriaHeart" },
 		{ "start": 257.94, "end": 259.66, "effect": "bloom" },
 		{ "start": 264.7, "end": 268.92, "effect": "rain", "icon": "sparkle" },

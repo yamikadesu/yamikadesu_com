@@ -1,6 +1,7 @@
 {
 	"name": "A Star in the Sky",
 	"date": "2024-02-16",
+	"coverLarge": "assets/images/covers/AStarInTheSkyLarge.webp",
 	"bpm": 90,
 	"beatOffset": 0.05,
 	"choruses": [[101, 112], [208, 229], [368, 416]],

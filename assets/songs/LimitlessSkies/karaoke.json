@@ -5,13 +5,11 @@
 	"cues": [
 		{ "start": 28.56, "end": 30.7, "effect": "comet" },
 		{ "start": 44.26, "end": 47.68, "effect": "cameo", "who": "lux", "side": "left" },
-		{ "start": 45.0, "end": 45.98, "effect": "page" },
 		{ "start": 46.3, "end": 49.62, "effect": "spotlight" },
 		{ "start": 55.96, "end": 57.22, "effect": "zoom" },
 		{ "start": 60.48, "end": 61.26, "effect": "paint" },
 		{ "start": 73.32, "end": 75.46, "effect": "wave", "hit": true },
 		{ "start": 75.08, "end": 76.76, "effect": "align" },
-		{ "start": 109.02, "end": 110.14, "effect": "page" },
 		{ "start": 124.44, "end": 125.22, "effect": "paint" },
 		{ "start": 137.3, "end": 139.32, "effect": "wave", "hit": true },
 		{ "start": 138.94, "end": 139.78, "effect": "align" },
@@ -19,7 +17,6 @@
 		{ "start": 164.06, "end": 166.62, "effect": "focus" },
 		{ "start": 186.96, "end": 190.46, "effect": "spotlight" },
 		{ "start": 197.58, "end": 202.38, "effect": "rain", "icon": "sparkle" },
-		{ "start": 210.58, "end": 211.74, "effect": "page" },
 		{ "start": 226.08, "end": 226.88, "effect": "paint" },
 		{ "start": 238.92, "end": 241.08, "effect": "wave", "hit": true },
 		{ "start": 240.7, "end": 243.95, "effect": "align" }

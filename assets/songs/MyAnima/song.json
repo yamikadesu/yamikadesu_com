@@ -1,6 +1,7 @@
 {
 	"name": "My Anima",
 	"date": "2025-07-31",
+	"coverLarge": "assets/images/covers/MyAnimaLarge.webp",
 	"bpm": 140,
 	"beatOffset": 0.046,
 	"tempoChanges": [

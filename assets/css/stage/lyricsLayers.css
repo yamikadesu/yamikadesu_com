@@ -1,0 +1,157 @@
+.lyrics-tint {
+	position: fixed;
+	inset: 0;
+	z-index: var(--layer-tint);
+	-webkit-mask-image: radial-gradient(ellipse min(46rem, 80vw) 6.5rem at var(--cx, 50%) var(--cy, 60%), transparent 45%, #000 80%);
+	mask-image: radial-gradient(ellipse min(46rem, 80vw) 6.5rem at var(--cx, 50%) var(--cy, 60%), transparent 45%, #000 80%);
+	background: var(--tint, #d93636);
+	mix-blend-mode: color;
+	pointer-events: none;
+	opacity: 0;
+	animation: lyrics-tint var(--hold) ease both;
+}
+
+.lyrics-tint::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--tint, #d93636);
+	mix-blend-mode: multiply;
+	opacity: 0.22;
+}
+
+.lyrics-rain {
+	position: fixed;
+	inset: 0;
+	z-index: var(--layer-rain);
+	overflow: hidden;
+	pointer-events: none;
+	animation: lyrics-rain-life calc(var(--hold) + 4.5s) linear both;
+}
+
+.lyrics-drop {
+	position: absolute;
+	top: -3rem;
+	left: var(--left);
+	width: var(--size);
+	height: var(--size);
+	background: var(--rain-color);
+	-webkit-mask: var(--icon) center / contain no-repeat;
+	mask: var(--icon) center / contain no-repeat;
+	filter: drop-shadow(0 0 0.3rem var(--rain-color));
+	opacity: 0;
+	animation: lyrics-rain-fall var(--time) cubic-bezier(0.35, 0, 0.65, 1) var(--wait) both;
+}
+
+:root:not([data-theme="dark"]) .lyrics-tint.is-spotlight {
+	background: radial-gradient(ellipse 38rem 16rem at var(--cx, 50%) var(--cy, 60%), transparent 25%, rgba(40, 30, 50, 0.45) 75%);
+}
+
+.lyrics-tint.is-hush {
+	background: radial-gradient(ellipse 30rem 9rem at var(--cx, 50%) var(--cy, 60%), rgba(5, 3, 8, 0.2) 0 35%, #050308 85%);
+	mix-blend-mode: normal;
+	animation-name: lyrics-hush;
+}
+
+.lyrics-tint.is-hush::after {
+	display: none;
+}
+
+.lyrics-tint.is-bloom {
+	-webkit-mask-image: radial-gradient(ellipse min(64rem, 96vw) 18rem at var(--cx, 50%) var(--cy, 60%), rgb(0 0 0 / 0.45), #000);
+	mask-image: radial-gradient(ellipse min(64rem, 96vw) 18rem at var(--cx, 50%) var(--cy, 60%), rgb(0 0 0 / 0.45), #000);
+	background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--tint, #ffffff) 55%, #ffffff), transparent 70%);
+	mix-blend-mode: screen;
+	animation-name: lyrics-bloom;
+}
+
+.lyrics-tint.is-bloom::after,
+.lyrics-tint.is-spotlight::after {
+	display: none;
+}
+
+.lyrics-tint.is-spotlight {
+	background: radial-gradient(ellipse 38rem 16rem at var(--cx, 50%) var(--cy, 60%), transparent 25%, rgba(5, 3, 8, 0.78) 75%);
+	mix-blend-mode: normal;
+	animation-name: lyrics-hush;
+}
+
+.lyrics-drop.is-petal {
+	border-radius: 70% 0;
+	background: color-mix(in srgb, var(--rain-color) 55%, #ffffff);
+	-webkit-mask: none;
+	mask: none;
+	width: calc(var(--size) * 0.75);
+	height: calc(var(--size) * 0.52);
+	filter: drop-shadow(0 0 0.2rem rgba(255, 255, 255, 0.6));
+}
+
+@keyframes lyrics-tint {
+	0% {
+		opacity: 0;
+	}
+	12%,
+	80% {
+		opacity: 0.85;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes lyrics-hush {
+	0% {
+		opacity: 0;
+	}
+	20%,
+	85% {
+		opacity: 0.55;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes lyrics-bloom {
+	0% {
+		opacity: 0;
+	}
+	15% {
+		opacity: 0.7;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes lyrics-rain-life {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes lyrics-rain-fall {
+	0% {
+		opacity: 0;
+		transform: translate(0, 0) rotate(0deg);
+	}
+	10% {
+		opacity: 0.9;
+	}
+	85% {
+		opacity: 0.9;
+	}
+	100% {
+		opacity: 0;
+		transform: translate(var(--sway), calc(100vh + 6rem)) rotate(var(--spin));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lyrics-rain {
+		display: none;
+	}
+}

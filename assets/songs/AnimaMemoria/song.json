@@ -1,6 +1,7 @@
 {
 	"name": "Anima MemoriA",
 	"date": "2021-12-29",
+	"coverLarge": "assets/images/covers/AnimaMemoriaLarge.webp",
 	"bpm": 120,
 	"beatOffset": 0.016,
 	"choruses": [[104, 136], [258, 282]],

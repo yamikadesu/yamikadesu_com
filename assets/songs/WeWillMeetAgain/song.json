@@ -1,6 +1,7 @@
 {
 	"name": "We Will Meet Again",
 	"date": "2026-01-29",
+	"coverLarge": "assets/images/covers/WeWillMeetAgainLarge.webp",
 	"bpm": 120,
 	"beatOffset": 0.142,
 	"choruses": [[80, 114], [130, 178], [195, 227]],

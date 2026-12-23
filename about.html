@@ -7,62 +7,68 @@
 		<meta name="color-scheme" content="light dark" />
 		<meta name="description" data-content="aboutIntro" content="Hi! I'm Yami, a Spanish music producer and programmer who loves to create cute songs." />
 		<meta property="og:site_name" content="YamikaDesu" />
-		<meta property="og:title" content="About YamikaDesu" />
+		<meta property="og:title" data-content="aboutTitle" content="About · YamikaDesu" />
 		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://yamikadesu.com/about.html" />
+		<link rel="canonical" href="https://yamikadesu.com/about.html" />
 		<meta property="og:description" data-content="aboutIntro" content="Hi! I'm Yami, a Spanish music producer and programmer who loves to create cute songs." />
 		<meta property="og:image" content="https://yamikadesu.com/assets/images/site/share.jpg" />
 		<meta name="twitter:card" content="summary_large_image" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500..700&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Nothing+You+Could+Do&family=Petrona:ital,wght@0,300..600;1,300..500&display=swap" rel="stylesheet" />
+		<link rel="preload" href="assets/lang/en.json?v=cd128751" as="fetch" crossorigin />
+		<link rel="preload" href="assets/lang/es.json?v=2312aef7" as="fetch" crossorigin />
+		<link rel="preload" href="assets/songs/songs.json?v=ae5dbbc9" as="fetch" crossorigin />
+		<link rel="preload" href="assets/data/characters.json?v=30609ea7" as="fetch" crossorigin />
+		<link rel="preload" href="assets/data/people.json?v=1500e341" as="fetch" crossorigin />
+		<link rel="stylesheet" href="assets/css/base/fonts.css?v=3b8e23f6" />
 		<link rel="icon" type="image/png" href="assets/images/site/favicon.png" />
 		<link rel="apple-touch-icon" href="assets/images/site/appleTouchIcon.png" />
-		<link rel="stylesheet" href="assets/css/main.css?v=9c71b4a3" />
-		<link rel="stylesheet" href="assets/css/about.css?v=80d01962" data-page-style />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css?v=d8e688c9" /></noscript>
-		<script src="assets/js/theme.js?v=ba62cfd3"></script>
-		<script src="assets/js/language.js?v=c62fec26"></script>
+		<link rel="stylesheet" href="assets/css/base/main.css?v=b1f94ef9" />
+		<link rel="stylesheet" href="assets/css/pages/about.css?v=16b4213d" data-page-style />
+		<noscript><link rel="stylesheet" href="assets/css/base/noscript.css?v=d8e688c9" /></noscript>
+		<script src="assets/js/core/theme.js?v=1ffbf319"></script>
+		<script src="assets/js/core/languageStart.js?v=f583e0ca"></script>
 	</head>
 	<body data-page="about">
 		<div id="page">
+			<a href="#main" class="button skip-link" data-text="skipToContent" data-sound data-sky>Skip to content</a>
 			<canvas id="sky" class="sky" aria-hidden="true"></canvas>
 			<div class="preview-volume">
-				<button id="preview-speaker" class="preview-speaker" type="button" aria-label="Mute"><svg viewBox="0 0 24 24"></svg></button>
+				<button id="preview-speaker" class="float-button preview-speaker" type="button" aria-label="Mute" data-label="mute" data-sound data-tooltip><svg viewBox="0 0 24 24"></svg></button>
 				<div class="preview-volume-panel">
 					<div class="preview-volume-slider">
 						<input type="range" id="preview-volume-range" class="preview-volume-range" aria-label="Volume" data-label="volume" min="0" max="100" value="100" />
 					</div>
-					<button id="preview-effects" class="preview-panel-button preview-effects" type="button" aria-label="Sound effects" data-label="effects" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M5 4v15l4-3.7 2.7 6 2.4-1.1-2.7-5.9h5.6z"/><path class="effects-wave" d="M13.5 3.5a5 5 0 0 1 3.5 3.5M15.5 0.8a8.5 8.5 0 0 1 6 6"/><path class="effects-off" d="M15 2.5l5 5M20 2.5l-5 5"/></svg></button>
-					<button id="preview-pause" class="preview-panel-button preview-pause" type="button" aria-label="Pause the song"><svg viewBox="0 0 24 24"><path d="M7 6h3.5v12H7zM13.5 6H17v12h-3.5z"/></svg></button>
-					<button id="preview-restart" class="preview-panel-button preview-restart" type="button" aria-label="Back to the start" data-label="restartSong"><svg viewBox="0 0 24 24"><path d="M6 6h2.2v12H6zM9.6 12 18 6.2v11.6z"/></svg></button>
+					<button id="preview-effects" class="float-button preview-panel-button preview-effects" type="button" aria-label="Sound effects" data-label="effects" aria-pressed="true" data-sound data-tooltip><svg viewBox="0 0 24 24"><path d="M5 4v15l4-3.7 2.7 6 2.4-1.1-2.7-5.9h5.6z"/><path class="effects-wave" d="M13.5 3.5a5 5 0 0 1 3.5 3.5M15.5 0.8a8.5 8.5 0 0 1 6 6"/><path class="effects-off" d="M15 2.5l5 5M20 2.5l-5 5"/></svg></button>
+					<button id="preview-pause" class="float-button preview-panel-button preview-pause" type="button" aria-label="Pause the song (K)" data-label="pauseSong" data-sound data-tooltip><svg viewBox="0 0 24 24"><path d="M7 6h3.5v12H7zM13.5 6H17v12h-3.5z"/></svg></button>
+					<button id="preview-restart" class="float-button preview-panel-button preview-restart" type="button" aria-label="Back to the start" data-label="restartSong" data-sound data-tooltip><svg viewBox="0 0 24 24"><path d="M6 6h2.2v12H6zM9.6 12 18 6.2v11.6z"/></svg></button>
 				</div>
 			</div>
 			<header class="site-header">
-				<a href="index.html" class="site-logo"><img src="assets/images/site/logo.png" alt="YamikaDesu" width="1400" height="357" /></a>
-				<nav class="site-nav">
-					<a href="index.html" data-text="home">Home</a>
-					<a href="about.html" class="is-active" data-text="about">About</a>
-					<a href="music.html" data-text="music">Music</a>
-					<a href="yamiproject.html">Yami's Project</a>
+				<a href="index.html" class="site-logo"><img src="assets/images/site/logo.webp" alt="YamikaDesu" width="1400" height="357" /></a>
+				<nav class="site-nav" aria-label="Main menu" data-label="mainMenu">
+					<a href="index.html" data-text="home" data-sound data-sky>Home</a>
+					<a href="about.html" aria-current="page" data-text="about" data-sound data-sky>About</a>
+					<a href="music.html" data-text="music" data-sound data-sky>Music</a>
+					<a href="yamiproject.html" data-sound data-sky>Yami's Project</a>
 					<div class="site-tools">
-						<button id="language-toggle" class="language-toggle" type="button" aria-label="Change language" data-label="changeLanguage"><span lang="en">EN</span><span lang="es">ES</span></button>
-						<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" data-label="toggleTheme">
+						<button id="language-toggle" class="language-toggle" type="button" aria-label="EN ES, change language" data-label="changeLanguage" data-tip="changeLanguageTip" data-sound="language" data-tooltip="Change language"><span lang="en">EN</span> <span lang="es">ES</span></button>
+						<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" data-label="toggleTheme" data-sound="theme" data-sky data-tooltip>
 							<svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
 							<svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
 						</button>
 					</div>
 				</nav>
 			</header>
-			<main>
+			<main id="main">
 				<section class="section about">
 					<div class="about-info">
 						<h1 class="section-title" data-reveal="fade-left" data-text="about">About</h1>
 						<div class="about-text" data-stagger="fade-left" data-delay="250">
 							<p data-text="aboutIntro">Hi! I'm Yami, a Spanish music producer and programmer who loves to create cute songs.</p>
-							<p data-html="aboutMusic">Since 2020 I have been producing music, exploring different genres to keep improving. Some of my notable tracks are <a data-song="Parasites" href="https://www.youtube.com/watch?v=dbTAHNilLw0" target="_blank" rel="noopener">Parasites</a>, <a data-song="CollapsedPalace" href="https://www.youtube.com/watch?v=C6lXttGfy2k" target="_blank" rel="noopener">Collapsed Palace</a> and <a data-song="EstrellitaRadiante" href="https://www.youtube.com/watch?v=zidZRMA4XK4" target="_blank" rel="noopener">Estrellita Radiante</a>. My dream is to create music that touches people's hearts and conveys a variety of emotions.</p>
+							<p data-html="aboutMusic">I've been making music since 2020, trying out different genres to keep getting better. Some of my best-known songs are <a data-song="Parasites" href="https://www.youtube.com/watch?v=dbTAHNilLw0" target="_blank" rel="noopener">Parasites</a>, <a data-song="CollapsedPalace" href="https://www.youtube.com/watch?v=C6lXttGfy2k" target="_blank" rel="noopener">Collapsed Palace</a> and <a data-song="EstrellitaRadiante" href="https://www.youtube.com/watch?v=zidZRMA4XK4" target="_blank" rel="noopener">Estrellita Radiante</a>. My dream is to make music that reaches people's hearts and makes them feel all kinds of emotions.</p>
 							<p data-html="aboutAlbum">I also took part in <a data-person="ourSummerDreams" href="https://en.wikifur.com/wiki/Our_Summer_Dreams_(album)" target="_blank" rel="noopener">Our Summer Dreams</a>, a collaborative album with <a data-person="yonKaGor" href="https://en.wikifur.com/wiki/YonKaGor" target="_blank" rel="noopener">YonKaGor</a> and other furry musicians, with my song <a data-song="DrivingIntoStarlight" href="https://www.youtube.com/watch?v=eJ_QEjIQ-0E" target="_blank" rel="noopener">Driving Into Starlight</a>.</p>
-							<p data-html="aboutProject">Most of my songs are part of <a href="yamiproject.html">Yami's Project</a>, a mini-universe of characters where the deadly sins clash with the light and darkness, with stories told through music.</p>
-							<p data-text="aboutCode">With over 10 years of experience, I specialize in engine, VR and multiplatform programming. I have developed VR technology and worked on games for different video game companies.</p>
+							<p data-html="aboutProject">Most of my songs are part of <a href="yamiproject.html">Yami's Project</a>, a story about the deadly sins that I tell song by song.</p>
+							<p data-text="aboutCode">Besides music, I love programming.</p>
 						</div>
 					</div>
 					<figure class="about-art" data-reveal="fade-up" data-delay="250">
@@ -91,18 +97,30 @@
 				</div>
 			</footer>
 		</div>
-		<script src="assets/js/main.js?v=9b278d8f"></script>
-		<script src="assets/js/sky.js?v=4242eb98"></script>
-		<script src="assets/js/sound.js?v=56eebe44"></script>
-		<script src="assets/js/player.js?v=215f1267"></script>
-		<script src="assets/js/releases.js?v=a92fe27a"></script>
-		<script src="assets/js/characters.js?v=6cbc3a90"></script>
-		<script src="assets/js/play.js?v=99d0c0a2"></script>
-		<script src="assets/js/music.js?v=611b6aed"></script>
-		<script src="assets/js/lyrics.js?v=0d5b9c42"></script>
-		<script src="assets/js/stage.js?v=bb9b8b16"></script>
-		<script src="assets/js/rhythm.js?v=4d2b4c75"></script>
-		<script src="assets/js/project.js?v=3e263286"></script>
-		<script src="assets/js/router.js?v=bea22f14"></script>
+		<script type="module" fetchpriority="low" src="assets/js/core/router.js?v=653015e7"></script>
+		<script type="module" fetchpriority="low" src="assets/js/pages/project.js?v=060b6ac3"></script>
+		<script type="module" fetchpriority="low" src="assets/js/player/rhythm.js?v=a3bb0b00"></script>
+		<script type="module" fetchpriority="low" src="assets/js/stage/stage.js?v=9081dd17"></script>
+		<script type="module" fetchpriority="low" src="assets/js/stage/stageBow.js?v=16b60381"></script>
+		<script type="module" fetchpriority="low" src="assets/js/stage/stageCues.js?v=71a62799"></script>
+		<script type="module" fetchpriority="low" src="assets/js/stage/stageScenes.js?v=37ac398e"></script>
+		<script type="module" fetchpriority="low" src="assets/js/stage/stageCast.js?v=02251f2b"></script>
+		<script type="module" fetchpriority="low" src="assets/js/stage/stageCore.js?v=82b749a5"></script>
+		<script type="module" fetchpriority="low" src="assets/js/stage/lyrics.js?v=9a149ddd"></script>
+		<script type="module" fetchpriority="low" src="assets/js/stage/effects.js?v=c6263163"></script>
+		<script type="module" fetchpriority="low" src="assets/js/pages/music.js?v=c1a5f7e5"></script>
+		<script type="module" fetchpriority="low" src="assets/js/pages/play.js?v=4471e01d"></script>
+		<script type="module" fetchpriority="low" src="assets/js/player/records.js?v=6c41ea4f"></script>
+		<script type="module" fetchpriority="low" src="assets/js/player/tempo.js?v=24a47ade"></script>
+		<script type="module" fetchpriority="low" src="assets/js/data/characters.js?v=a49b7938"></script>
+		<script type="module" fetchpriority="low" src="assets/js/data/people.js?v=bfdd0750"></script>
+		<script type="module" fetchpriority="low" src="assets/js/data/releases.js?v=bf387c88"></script>
+		<script type="module" fetchpriority="low" src="assets/js/player/player.js?v=8d530a4b"></script>
+		<script type="module" fetchpriority="low" src="assets/js/core/sound.js?v=9708e477"></script>
+		<script type="module" fetchpriority="low" src="assets/js/core/sky.js?v=897cd44f"></script>
+		<script type="module" fetchpriority="low" src="assets/js/core/color.js?v=d44276c2"></script>
+		<script type="module" fetchpriority="low" src="assets/js/core/main.js?v=ca7c558b"></script>
+		<script type="module" fetchpriority="low" src="assets/js/core/hooks.js?v=8071e840"></script>
+		<script type="module" async src="assets/js/core/language.js?v=f72adf9a"></script>
 	</body>
 </html>

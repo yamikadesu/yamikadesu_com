@@ -1,6 +1,7 @@
 {
 	"name": "Anima EuphoriA",
 	"date": "2022-07-10",
+	"coverLarge": "assets/images/covers/AnimaEuphoriaLarge.webp",
 	"bpm": 120,
 	"beatOffset": 0.004,
 	"choruses": [[64, 80], [128, 144]],

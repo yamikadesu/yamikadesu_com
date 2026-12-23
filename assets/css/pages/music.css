@@ -1,0 +1,175 @@
+.section:first-child {
+	padding-top: 2.5rem;
+}
+
+.discography {
+	padding-top: 2.5rem;
+}
+
+@property --glow-1 {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: transparent;
+}
+
+@property --glow-2 {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: transparent;
+}
+
+@property --divider-color {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: transparent;
+}
+
+main.is-shaking {
+	animation: rhythm-shake 0.32s linear;
+}
+
+main {
+	z-index: var(--layer-page-raised);
+}
+
+.is-bending,
+.is-bending * {
+	pointer-events: none;
+}
+
+.preview-speaker.is-calling {
+	animation: stage-calling 1.6s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.preview-speaker.is-calling {
+		animation: none;
+	}
+}
+
+.focused-song {
+	display: grid;
+	grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+	align-items: center;
+	gap: 3.5rem;
+	margin-top: 1.5rem;
+}
+
+.focused-title {
+	margin: 0.9rem 0 0.2rem;
+	font-family: var(--font-display);
+	font-size: clamp(2rem, 4vw, 2.9rem);
+	font-weight: 600;
+	line-height: 1.15;
+}
+
+.focused-date {
+	color: var(--color-muted);
+}
+
+.platform-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 2rem;
+}
+
+.platform-links a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	padding: 0.7rem 1.15rem;
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-pill);
+	background: var(--color-bg);
+	font-size: 0.9rem;
+	transition: background-color 0.4s ease, border-color var(--duration-ui) ease, color var(--duration-ui) ease;
+}
+
+.platform-links a:hover {
+	border-color: var(--brand, var(--color-pink));
+	color: var(--brand, var(--color-pink));
+}
+
+.platform-links .icon {
+	width: 1.15rem;
+	height: 1.15rem;
+}
+
+.release-card .cover-frame::after {
+	content: "";
+	position: absolute;
+	inset: -0.4rem;
+	border: 2px solid var(--color-pink);
+	border-radius: 0.8rem;
+	opacity: 0;
+	scale: 0.96;
+	pointer-events: none;
+	transition: opacity 0.4s ease, scale 0.4s ease;
+}
+
+.release-card.is-focused .cover-frame::after {
+	opacity: 1;
+	scale: 1;
+}
+
+::view-transition-group(focused-cover) {
+	z-index: var(--layer-cover-move);
+	animation-duration: 0.7s;
+	animation-timing-function: var(--ease-out);
+}
+
+:root.is-focusing::view-transition-old(root),
+:root.is-focusing::view-transition-new(root) {
+	animation-duration: 0.45s;
+}
+
+.release-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 2.75rem 1.75rem;
+	margin-top: 2rem;
+}
+
+.release-name {
+	margin-top: 0.85rem;
+	font-family: var(--font-display);
+	font-size: 1.1rem;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.release-date {
+	margin-top: 0.15rem;
+	color: var(--color-muted);
+	font-size: 0.85rem;
+}
+
+@media (max-width: 960px), (max-width: 1200px) and (orientation: portrait) {
+	.focused-song {
+		grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+		gap: 2.5rem;
+	}
+
+	.release-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 640px) {
+	.focused-song {
+		grid-template-columns: 1fr;
+		gap: 1.75rem;
+	}
+
+	.release-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 2rem 1rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	main.is-shaking {
+		animation: none;
+	}
+}

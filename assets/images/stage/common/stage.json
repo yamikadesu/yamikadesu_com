@@ -1,0 +1,24 @@
+{
+	"art": {
+		"tentacles": ["common/tentacles"],
+		"eye": ["common/eye"],
+		"watchers": ["common/watcherEye"],
+		"flyby": ["common/dreamsFly"],
+		"grab": ["common/kevinGrab"],
+		"heartbeat": ["common/memoriaHeart"],
+		"perch": ["common/estrellitaYami"],
+		"skyline": ["common/building1", "common/building2", "common/building3"],
+		"clouds": ["common/cloudPink", "common/cloudWhite", "common/cloudBlue"]
+	},
+	"sprites": {
+		"common/tentacles": { "frames": 28, "cols": 7, "rows": 4, "time": 2.24 },
+		"common/eye": { "frames": 21, "cols": 7, "rows": 3, "time": 1.89 },
+		"common/dreamsFly": { "frames": 38, "cols": 8, "rows": 5, "time": 3.04 },
+		"common/kevinGrab": { "frames": 7, "cols": 7, "rows": 1, "time": 0.91 },
+		"common/watcherEye": { "frames": 11, "cols": 11, "rows": 1, "time": 2.93 }
+	},
+	"eyes": {
+		"lust": { "x": 0.48, "y": 0.495, "width": 0.5, "height": 0.18, "turn": -4 },
+		"lux": { "x": 0.395, "y": 0.51, "width": 0.46, "height": 0.18, "turn": 6 }
+	}
+}

@@ -1,6 +1,7 @@
 {
 	"name": "Estrellita Radiante",
 	"date": "2023-05-30",
+	"coverLarge": "assets/images/covers/EstrellitaRadianteLarge.webp",
 	"bpm": 130,
 	"beatOffset": 0.002,
 	"choruses": [[48, 70], [90, 120]],

@@ -1,6 +1,7 @@
 {
 	"name": "Summer Sunrise",
 	"date": "2023-08-23",
+	"coverLarge": "assets/images/covers/SummerSunriseLarge.webp",
 	"bpm": 90,
 	"beatOffset": 0.028,
 	"choruses": [[170, 213]],

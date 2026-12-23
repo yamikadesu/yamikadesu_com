@@ -1,6 +1,7 @@
 {
 	"name": "Dreams",
 	"date": "2022-11-20",
+	"coverLarge": "assets/images/covers/DreamsLarge.webp",
 	"bpm": 130,
 	"beatOffset": 0.002,
 	"choruses": [[90, 120]],

@@ -1,0 +1,209 @@
+@property --stage-orbit {
+	syntax: "<angle>";
+	inherits: false;
+	initial-value: 0deg;
+}
+
+body.is-stage .site-footer {
+	--stage-delay: 0.4s;
+}
+
+body.is-stage-return .site-header {
+	--stage-delay: 0.4s;
+}
+
+:root[data-theme="dark"] body.is-stage .lyrics .lyrics-line {
+	--lyrics-border: color-mix(in srgb, var(--heart-color) 22%, #07050c);
+}
+
+.stage {
+	--stage-band: 7vh;
+	position: fixed;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.stage-back {
+	z-index: var(--layer-stage-back);
+}
+
+.stage-front {
+	z-index: var(--layer-stage-front);
+}
+
+.stage-mid {
+	z-index: var(--layer-stage-mid);
+}
+
+.stage-cast {
+	z-index: var(--layer-stage-cast);
+	clip-path: inset(0);
+	transition: clip-path 1.3s var(--ease-in-out);
+}
+
+.stage-over {
+	z-index: var(--layer-stage-over);
+}
+
+.stage-info {
+	z-index: var(--layer-stage-over);
+	overflow: clip;
+}
+
+.stage-scene {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transition: opacity 1.4s ease;
+}
+
+body.is-stage .heart-jump {
+	opacity: 0;
+	visibility: hidden;
+}
+
+body.is-stage .rhythm-grade {
+	-webkit-backdrop-filter: grayscale(0.45) contrast(1.12);
+	backdrop-filter: grayscale(0.45) contrast(1.12);
+}
+
+body.is-stage .rhythm-grade.is-color {
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	mix-blend-mode: color;
+}
+
+body.is-stage .rhythm-grade.is-color.is-on {
+	opacity: 0.5;
+}
+
+body.is-stage .stage-cast {
+	clip-path: inset(var(--stage-band) 0);
+}
+
+.stage-scene.is-on {
+	opacity: 1;
+}
+
+.stage-scene.is-leaving {
+	opacity: 0;
+	transition-duration: 1s;
+}
+
+body.is-stage :is(.site-header, main > .section, .site-footer),
+body.is-stage-return :is(.site-header, main > .section, .site-footer) {
+	transition: opacity 1.1s ease var(--stage-delay, 0s), translate 1.3s var(--ease-in-out) var(--stage-delay, 0s), scale 1.3s var(--ease-in-out) var(--stage-delay, 0s), filter 1.1s ease var(--stage-delay, 0s);
+}
+
+body.is-stage-return :is(.site-header, main > .section, .site-footer) {
+	transition-timing-function: ease, cubic-bezier(0.22, 1.2, 0.36, 1), cubic-bezier(0.22, 1.2, 0.36, 1), ease;
+}
+
+body.is-stage :is(.site-header, main > .section, .site-footer) {
+	opacity: 0;
+	pointer-events: none;
+}
+
+body.is-stage .site-header {
+	translate: 0 -2.5rem;
+}
+
+body.is-stage main > .section {
+	scale: 0.96;
+	filter: blur(4px);
+}
+
+body.is-stage main > .section:first-child {
+	--stage-delay: 0.15s;
+	translate: 0 -3rem;
+}
+
+body.is-stage main > .section:last-child {
+	--stage-delay: 0.3s;
+	translate: 0 3rem;
+}
+
+body.is-stage-return main > .section:first-child {
+	--stage-delay: 0.2s;
+}
+
+body.is-stage .preview-volume {
+	opacity: 0.2;
+	transition: opacity 0.6s ease;
+}
+
+body.is-stage .preview-volume:hover,
+body.is-stage .preview-volume:focus-within,
+body.is-stage .preview-volume.is-open {
+	opacity: 1;
+}
+
+body.is-stage.is-collapsed :is(.site-header, main > .section) {
+	opacity: 1;
+	translate: none;
+	scale: none;
+	filter: none;
+}
+
+body.is-collapsed #page {
+	overflow: clip;
+}
+
+body.is-collapsed :is(.site-logo, .site-nav > a, .site-tools, .section-title, .focused-song > *, .section-subtitle, #discography > li, .link-group) {
+	translate: var(--fall-x, 0) var(--fall-y, 120vh);
+	rotate: var(--fall-turn, 0deg);
+	pointer-events: none;
+	transition: translate 1.4s cubic-bezier(0.55, 0, 0.9, 0.45) var(--fall-delay, 0s), rotate 1.4s cubic-bezier(0.55, 0, 0.9, 0.45) var(--fall-delay, 0s);
+}
+
+body.is-rebuilding :is(.site-logo, .site-nav > a, .site-tools, .section-title, .focused-song > *, .section-subtitle, #discography > li, .link-group) {
+	transition: translate 1.2s cubic-bezier(0.22, 1.25, 0.36, 1) var(--fall-delay, 0s), rotate 1.2s cubic-bezier(0.22, 1.25, 0.36, 1) var(--fall-delay, 0s);
+}
+
+body.is-stage .lyrics::after {
+	opacity: 1;
+}
+
+@keyframes stage-calling {
+	0%,
+	100% {
+		scale: 1;
+		rotate: 0deg;
+		box-shadow: 0 0 0 0 transparent;
+	}
+	15%,
+	45%,
+	75% {
+		scale: 1.25;
+		rotate: -10deg;
+		box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--color-pink) 35%, transparent);
+	}
+	30%,
+	60% {
+		scale: 1.1;
+		rotate: 10deg;
+	}
+}
+
+@media (min-width: 1100px) {
+	body.is-stage .lyrics {
+		--lyrics-scale: 1.22;
+		width: calc(90% / 1.22);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.is-stage :is(.site-header, main > .section, .site-footer) {
+		translate: none;
+		scale: none;
+		filter: none;
+	}
+
+	body.is-collapsed :is(.site-logo, .site-nav > a, .site-tools, .section-title, .focused-song > *, .section-subtitle, #discography > li, .link-group) {
+		translate: none;
+		rotate: none;
+		opacity: 0;
+		transition: opacity 0.6s ease;
+	}
+}

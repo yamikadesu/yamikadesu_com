@@ -1,6 +1,7 @@
 {
 	"name": "Parasites",
 	"date": "2024-06-06",
+	"coverLarge": "assets/images/covers/ParasitesLarge.webp",
 	"bpm": 150,
 	"beatOffset": 0.028,
 	"choruses": [[13, 38], [64, 90], [185, 212]],

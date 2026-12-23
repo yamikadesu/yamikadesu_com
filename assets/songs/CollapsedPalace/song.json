@@ -1,6 +1,7 @@
 {
 	"name": "Collapsed Palace",
 	"date": "2025-03-20",
+	"coverLarge": "assets/images/covers/CollapsedPalaceLarge.webp",
 	"bpm": 200,
 	"beatOffset": 0.022,
 	"choruses": [[41, 70], [117, 156]],

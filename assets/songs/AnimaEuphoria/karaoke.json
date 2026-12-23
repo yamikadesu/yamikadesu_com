@@ -18,7 +18,6 @@
 		{ "start": 117.3, "end": 117.6, "effect": "frame" },
 		{ "start": 130.7, "end": 132.38, "effect": "glitch" },
 		{ "start": 134.18, "end": 135.0, "effect": "bloom" },
-		{ "start": 137.6, "end": 139.04, "effect": "page" },
 		{ "start": 146.56, "end": 147.78, "effect": "spark" },
 		{ "start": 148.9, "end": 149.78, "effect": "bolt" },
 		{ "start": 148.9, "end": 152.38, "effect": "embers" },

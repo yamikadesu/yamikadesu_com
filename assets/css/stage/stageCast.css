@@ -1,0 +1,203 @@
+.stage-cameo[data-row="top"] {
+	--row: -58%;
+}
+
+.stage-cameo[data-row="bottom"] {
+	--row: 58%;
+}
+
+.stage-badge,
+.stage-cameo {
+	position: absolute;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: contain;
+	filter: drop-shadow(0 0 0.7rem color-mix(in srgb, var(--badge-color, var(--stage-color)) 70%, transparent));
+	opacity: 0;
+}
+
+.stage-badge {
+	left: 0;
+	top: 0;
+	width: 4.6rem;
+	height: 4.6rem;
+	margin: -2.3rem;
+	scale: 0.4;
+	transform: rotate(calc(var(--angle, 0deg) + var(--stage-orbit, 0deg))) translateX(min(15rem, 38vw)) rotate(calc(-1 * (var(--angle, 0deg) + var(--stage-orbit, 0deg))));
+	transition: opacity 0.5s ease, scale 0.6s var(--ease-spring);
+	animation: stage-orbit 26s linear infinite;
+}
+
+.stage-cameo {
+	width: clamp(5.5rem, 16vw, 13rem);
+	aspect-ratio: 1;
+	filter: drop-shadow(0 0 1.4rem color-mix(in srgb, var(--badge-color, var(--stage-color)) 65%, transparent));
+	translate: var(--cameo-x) calc(-50% - var(--stack, 0px) + var(--row, 0%) + var(--cameo-shift, 0px));
+	transition: opacity 0.9s ease, translate 1.1s var(--ease-out), filter var(--duration-ui) ease;
+}
+
+.stage-cameo-link {
+	position: absolute;
+	border-radius: 50%;
+	pointer-events: auto;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.stage-sticker,
+.stage-polaroid {
+	position: absolute;
+	filter: drop-shadow(0 0 0.1rem color-mix(in srgb, var(--stage-color) 55%, #ffffff)) drop-shadow(0 0.5rem 0.9rem rgb(5 3 8 / 0.35));
+}
+
+.stage-sticker,
+.stage-polaroid-frame,
+.stage-drive {
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: contain;
+}
+
+.stage-polaroid-photo {
+	position: absolute;
+	background-position: center;
+	background-size: cover;
+}
+
+.stage-polaroid-frame {
+	position: absolute;
+	inset: 0;
+	background-size: 100% 100%;
+}
+
+.stage-connect {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 50%;
+	z-index: var(--layer-base);
+	height: 3px;
+	translate: 0 -50%;
+	border-radius: 3px;
+	background: linear-gradient(90deg, var(--connect-color), var(--color-text), var(--connect-color));
+	box-shadow: 0 0 0.6rem color-mix(in srgb, var(--connect-color) 70%, transparent), 0 0 1.4rem color-mix(in srgb, var(--connect-color) 45%, transparent);
+	pointer-events: none;
+}
+
+.stage-drive {
+	position: absolute;
+	left: 0;
+	bottom: 50%;
+	z-index: var(--layer-base);
+	width: clamp(3.4rem, 7vw, 5.2rem);
+	background-position: center bottom;
+	transform-origin: 50% 100%;
+	pointer-events: none;
+	filter: drop-shadow(0 0.25rem 0.35rem rgb(5 3 8 / 0.35));
+}
+
+.stage-cameo[data-side="left"] {
+	--cameo-x: -12rem;
+	left: 6vw;
+}
+
+.stage-cameo[data-look="blind"]::after {
+	content: "";
+	position: absolute;
+	left: calc(var(--eyes-x) * 100%);
+	top: calc(var(--eyes-y) * 100%);
+	width: calc(var(--eyes-w) * 100%);
+	height: calc(var(--eyes-h) * 100%);
+	translate: -50% -50%;
+	rotate: var(--eyes-turn, 0deg);
+	border-radius: 50%;
+	background: radial-gradient(closest-side, #07050a 52%, rgb(7 5 10 / 0.8) 70%, rgb(7 5 10 / 0) 100%);
+	filter: blur(0.3rem);
+}
+
+.stage-cameo[data-side="right"] {
+	--cameo-x: 12rem;
+	right: 6vw;
+}
+
+.stage-badge.is-on {
+	opacity: 1;
+	scale: 1;
+}
+
+.stage-cameo.is-hovered {
+	filter: brightness(1.12) drop-shadow(0 0 2rem color-mix(in srgb, var(--badge-color, var(--stage-color)) 90%, transparent));
+}
+
+.stage-cameo-link:focus-visible {
+	outline: 0.15rem solid var(--color-text);
+	outline-offset: 0.3rem;
+}
+
+.stage-cameo[data-look="blind"] {
+	filter: grayscale(1) drop-shadow(0 0 1.2rem rgb(150 150 160 / 0.45));
+}
+
+.stage-cameo.is-on {
+	--cameo-x: 0rem;
+	opacity: 1;
+	animation: stage-bob 4s ease-in-out infinite;
+}
+
+@keyframes stage-orbit {
+	to {
+		--stage-orbit: 360deg;
+	}
+}
+
+@keyframes stage-bob {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-0.6rem);
+	}
+}
+
+@media (max-width: 699px), (max-width: 1200px) and (orientation: portrait) {
+	.stage-cameo {
+		width: var(--cameo-narrow);
+	}
+
+	.stage-cameo[data-row="top"] {
+		--row: -104%;
+	}
+
+	.stage-cameo[data-row="bottom"] {
+		--row: 0%;
+	}
+
+	.stage-cameo[data-look="blind"]::after {
+		filter: blur(0.12rem);
+	}
+
+	.stage-cameo[data-side="left"] {
+		left: 2vw;
+	}
+
+	.stage-cameo[data-side="right"] {
+		right: 2vw;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stage-backdrop,
+	.stage-cameo.is-on,
+	.stage-word,
+	.stage-badge,
+	.stage-grid::before {
+		animation: none;
+	}
+
+	.stage-cameo,
+	.stage-cameo[data-side] {
+		--cameo-x: 0rem;
+		transition: opacity 0.9s ease;
+	}
+}

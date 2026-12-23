@@ -1,6 +1,7 @@
 {
 	"name": "Nana de los Lirios",
 	"date": "2024-05-13",
+	"coverLarge": "assets/images/covers/NanaDeLosLiriosLarge.webp",
 	"bpm": 90,
 	"beatOffset": 0.028,
 	"choruses": [[44, 87]],

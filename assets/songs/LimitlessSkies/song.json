@@ -1,6 +1,7 @@
 {
 	"name": "Limitless Skies",
 	"date": "2024-12-29",
+	"coverLarge": "assets/images/covers/LimitlessSkiesLarge.webp",
 	"bpm": 90,
 	"beatOffset": 0.012,
 	"choruses": [[33, 76], [97, 140], [199, 244]],

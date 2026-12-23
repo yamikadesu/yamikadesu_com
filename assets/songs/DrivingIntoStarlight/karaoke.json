@@ -1,7 +1,7 @@
 {
 	"name": "Driving Into Starlight",
 	"palette": { "accent": "#ffd36e", "second": "#8fc4ff" },
-	"stage": { "ambient": ["road", "stars"], "cameo": ["yami", "lust"], "backdropOpacity": 0.6, "logo": 2.8871, "cover": "DrivingIntoStarlight/cover" },
+	"stage": { "ambient": ["road", "stars"], "cameo": ["yami", "lust"], "backdropOpacity": 0.6, "logo": 2.8871, "cover": "DrivingIntoStarlight/cover", "polaroid": { "image": "DrivingIntoStarlight/disPolaroid", "ratio": 0.7524, "window": [0.0759, 0.0381, 0.9272, 0.6762] }, "car": { "image": "DrivingIntoStarlight/disMinicar", "ratio": 1.0361 } },
 	"cues": [
 		{ "start": 10.34, "end": 11.58, "effect": "backdrop", "image": "DrivingIntoStarlight/disPedal", "stay": true },
 		{ "start": 10.88, "end": 14.8, "effect": "drive" },
